@@ -82,6 +82,7 @@
 .dtv-p2-title .accent-orange {
     background: linear-gradient(135deg, var(--dtv-orange-400, #FF9640), var(--dtv-orange-600, #E8650A));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
