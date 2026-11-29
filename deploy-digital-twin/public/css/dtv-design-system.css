@@ -1,0 +1,675 @@
+/**
+ * Digital Twin Verse (DTV) — Centralized SaaS Design System
+ * Version: 2.2.0
+ * Architecture: Design Tokens, Typography Scale, 8px Spacing, Card System, Button System, Provenance Badges
+ */
+
+:root {
+  /* =========================================================================
+     1. COLOR SYSTEM (Restrained Premium SaaS Palette)
+     ========================================================================= */
+  --dtv-bg-primary: #F8FAFC;          /* Main page background */
+  --dtv-bg-surface: #FFFFFF;          /* Card and modal surface */
+  --dtv-bg-surface-secondary: #F1F5F9;/* Hover states, sub-cards */
+  --dtv-bg-surface-tertiary: #E2E8F0; /* Muted containers */
+  --dtv-bg-dark: #0F172A;             /* Selective dark product showcase */
+  --dtv-bg-dark-surface: #1E293B;     /* Sub-surface in dark showcase */
+
+  /* Text Colors */
+  --dtv-text-primary: #0F172A;        /* Slate 900 (High contrast, headers, body) */
+  --dtv-text-secondary: #475569;      /* Slate 600 (Supporting copy, labels) */
+  --dtv-text-muted: #64748B;          /* Slate 500 (Timestamps, metadata, hints) */
+  --dtv-text-inverse: #FFFFFF;        /* Text on dark surfaces or primary buttons */
+  --dtv-text-inverse-muted: #94A3B8;  /* Muted text on dark surfaces */
+
+  /* Brand Colors */
+  --dtv-brand-primary: #4F46E5;       /* Indigo 600 (Primary CTAs, active states) */
+  --dtv-brand-hover: #4338CA;         /* Indigo 700 (Primary hover) */
+  --dtv-brand-secondary: #6366F1;     /* Indigo 500 (Secondary accents) */
+  --dtv-brand-subtle: #EEF2FF;        /* Indigo 50 (Selected chips, light highlights) */
+  --dtv-brand-border: #C7D2FE;        /* Indigo 200 */
+
+  /* Borders & Dividers */
+  --dtv-border-default: #E2E8F0;      /* Slate 200 */
+  --dtv-border-strong: #CBD5E1;       /* Slate 300 */
+  --dtv-border-focus: #4F46E5;        /* Accessible focus indicator */
+
+  /* Feedback & Functional Status Colors */
+  --dtv-success: #15803D;             /* Green 700 */
+  --dtv-success-bg: #F0FDF4;          /* Green 50 */
+  --dtv-success-border: #BBF7D0;      /* Green 200 */
+
+  --dtv-warning: #B45309;             /* Amber 700 */
+  --dtv-warning-bg: #FFFBEB;          /* Amber 50 */
+  --dtv-warning-border: #FDE68A;      /* Amber 200 */
+
+  --dtv-danger: #B91C1C;              /* Red 700 */
+  --dtv-danger-bg: #FEF2F2;           /* Red 50 */
+  --dtv-danger-border: #FECACA;       /* Red 200 */
+
+  --dtv-info: #0369A1;                /* Sky 700 */
+  --dtv-info-bg: #F0F9FF;             /* Sky 50 */
+  --dtv-info-border: #BAE6FD;         /* Sky 200 */
+
+  /* =========================================================================
+     2. 8px-BASED SPACING SYSTEM
+     ========================================================================= */
+  --dtv-space-1: 4px;
+  --dtv-space-2: 8px;
+  --dtv-space-3: 12px;
+  --dtv-space-4: 16px;
+  --dtv-space-5: 20px;
+  --dtv-space-6: 24px;
+  --dtv-space-8: 32px;
+  --dtv-space-10: 40px;
+  --dtv-space-12: 48px;
+  --dtv-space-16: 64px;
+  --dtv-space-20: 80px;
+
+  /* =========================================================================
+     3. RADII & ELEVATION
+     ========================================================================= */
+  --dtv-radius-xs: 4px;
+  --dtv-radius-sm: 6px;
+  --dtv-radius-md: 10px;
+  --dtv-radius-lg: 14px;
+  --dtv-radius-xl: 20px;
+  --dtv-radius-full: 9999px;
+
+  --dtv-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --dtv-shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --dtv-shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+  --dtv-shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+
+  /* =========================================================================
+     4. TYPOGRAPHY SYSTEM
+     ========================================================================= */
+  --dtv-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dtv-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* =========================================================================
+   BASE & RESET ENHANCEMENTS
+   ========================================================================= */
+body.dtv-saas-body {
+  font-family: var(--dtv-font-sans);
+  background-color: var(--dtv-bg-primary);
+  color: var(--dtv-text-primary);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible Container */
+.dtv-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--dtv-space-4);
+  padding-right: var(--dtv-space-4);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .dtv-container {
+    padding-left: var(--dtv-space-8);
+    padding-right: var(--dtv-space-8);
+  }
+}
+
+/* =========================================================================
+   TYPOGRAPHY HIERARCHY
+   ========================================================================= */
+.dtv-display {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--dtv-text-primary);
+  margin-top: 0;
+  margin-bottom: var(--dtv-space-4);
+}
+
+.dtv-h1 {
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--dtv-text-primary);
+  margin-top: 0;
+  margin-bottom: var(--dtv-space-4);
+}
+
+.dtv-h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dtv-text-primary);
+  margin-top: 0;
+  margin-bottom: var(--dtv-space-3);
+}
+
+.dtv-h3 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--dtv-text-primary);
+  margin-top: 0;
+  margin-bottom: var(--dtv-space-2);
+}
+
+.dtv-lead {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--dtv-text-secondary);
+  margin-top: 0;
+  margin-bottom: var(--dtv-space-6);
+}
+
+.dtv-body {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--dtv-text-secondary);
+  margin-top: 0;
+  margin-bottom: var(--dtv-space-3);
+}
+
+.dtv-caption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--dtv-text-muted);
+}
+
+.dtv-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dtv-space-2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  color: var(--dtv-brand-primary);
+  margin-bottom: var(--dtv-space-2);
+}
+
+.dtv-data {
+  font-family: var(--dtv-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================================================
+   BUTTON SYSTEM (Universal Accessible States)
+   ========================================================================= */
+.dtv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dtv-space-2);
+  font-family: var(--dtv-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.75rem 1.35rem;
+  min-height: 44px; /* Minimum accessible touch target */
+  border-radius: var(--dtv-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.dtv-btn:focus-visible {
+  outline: 2px solid var(--dtv-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Primary Button */
+.dtv-btn-primary {
+  background-color: var(--dtv-brand-primary);
+  color: var(--dtv-text-inverse);
+  box-shadow: var(--dtv-shadow-sm);
+}
+.dtv-btn-primary:hover {
+  background-color: var(--dtv-brand-hover);
+  box-shadow: var(--dtv-shadow-md);
+  transform: translateY(-1px);
+  color: var(--dtv-text-inverse);
+}
+.dtv-btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--dtv-shadow-sm);
+}
+.dtv-btn-primary:disabled {
+  background-color: var(--dtv-bg-surface-tertiary);
+  color: var(--dtv-text-muted);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary Button */
+.dtv-btn-secondary {
+  background-color: var(--dtv-bg-surface);
+  color: var(--dtv-text-primary);
+  border-color: var(--dtv-border-strong);
+  box-shadow: var(--dtv-shadow-sm);
+}
+.dtv-btn-secondary:hover {
+  background-color: var(--dtv-bg-surface-secondary);
+  border-color: var(--dtv-text-muted);
+  transform: translateY(-1px);
+}
+.dtv-btn-secondary:active {
+  transform: translateY(0);
+}
+.dtv-btn-secondary:disabled {
+  background-color: var(--dtv-bg-surface);
+  border-color: var(--dtv-border-default);
+  color: var(--dtv-text-muted);
+  cursor: not-allowed;
+}
+
+/* Tertiary / Ghost Button */
+.dtv-btn-ghost {
+  background-color: transparent;
+  color: var(--dtv-text-secondary);
+}
+.dtv-btn-ghost:hover {
+  background-color: var(--dtv-bg-surface-secondary);
+  color: var(--dtv-text-primary);
+}
+.dtv-btn-ghost:active {
+  background-color: var(--dtv-bg-surface-tertiary);
+}
+
+/* Destructive Button */
+.dtv-btn-danger {
+  background-color: var(--dtv-danger);
+  color: var(--dtv-text-inverse);
+}
+.dtv-btn-danger:hover {
+  background-color: #991B1B;
+}
+
+/* Button Sizing */
+.dtv-btn-sm {
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.875rem;
+  min-height: 36px;
+  border-radius: var(--dtv-radius-sm);
+}
+.dtv-btn-lg {
+  font-size: 1.0625rem;
+  padding: 0.875rem 1.75rem;
+  min-height: 48px;
+  border-radius: var(--dtv-radius-lg);
+}
+
+/* =========================================================================
+   CARD SYSTEM
+   ========================================================================= */
+.dtv-card {
+  background-color: var(--dtv-bg-surface);
+  border: 1px solid var(--dtv-border-default);
+  border-radius: var(--dtv-radius-lg);
+  padding: var(--dtv-space-6);
+  box-shadow: var(--dtv-shadow-sm);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.dtv-card-interactive {
+  cursor: pointer;
+}
+.dtv-card-interactive:hover {
+  border-color: var(--dtv-border-strong);
+  box-shadow: var(--dtv-shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Metric / KPI Card */
+.dtv-metric-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--dtv-space-5);
+  background: var(--dtv-bg-surface);
+  border: 1px solid var(--dtv-border-default);
+  border-radius: var(--dtv-radius-md);
+}
+.dtv-metric-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dtv-text-secondary);
+  margin-bottom: var(--dtv-space-1);
+}
+.dtv-metric-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--dtv-text-primary);
+  margin-bottom: var(--dtv-space-2);
+}
+.dtv-metric-footer {
+  font-size: 0.775rem;
+  color: var(--dtv-text-muted);
+}
+
+/* =========================================================================
+   PROVENANCE & VERIFICATION BADGES (Empirical Trust System)
+   ========================================================================= */
+.dtv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dtv-space-1);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--dtv-radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dtv-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Provenance Tiers */
+.dtv-prov-self {
+  background-color: var(--dtv-bg-surface-secondary);
+  color: var(--dtv-text-secondary);
+  border-color: var(--dtv-border-default);
+}
+.dtv-prov-activity {
+  background-color: var(--dtv-warning-bg);
+  color: var(--dtv-warning);
+  border-color: var(--dtv-warning-border);
+}
+.dtv-prov-project {
+  background-color: var(--dtv-brand-subtle);
+  color: var(--dtv-brand-primary);
+  border-color: var(--dtv-brand-border);
+}
+.dtv-prov-validated {
+  background-color: var(--dtv-success-bg);
+  color: var(--dtv-success);
+  border-color: var(--dtv-success-border);
+}
+
+/* Explicit Sample / Demo Data Notice */
+.dtv-sample-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--dtv-radius-xs);
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* =========================================================================
+   FORM CONTROLS (Clean, Predictable, High-Contrast)
+   ========================================================================= */
+.dtv-input,
+.dtv-select {
+  width: 100%;
+  font-family: var(--dtv-font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.875rem;
+  border-radius: var(--dtv-radius-md);
+  border: 1px solid var(--dtv-border-strong);
+  background-color: var(--dtv-bg-surface);
+  color: var(--dtv-text-primary);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dtv-input:focus,
+.dtv-select:focus {
+  outline: none;
+  border-color: var(--dtv-brand-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.dtv-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dtv-text-primary);
+  margin-bottom: var(--dtv-space-1);
+}
+
+/* =========================================================================
+   ACCESSIBLE EMPTY STATES
+   ========================================================================= */
+.dtv-empty-state {
+  text-align: center;
+  padding: var(--dtv-space-10) var(--dtv-space-6);
+  background-color: var(--dtv-bg-surface);
+  border: 1px dashed var(--dtv-border-strong);
+  border-radius: var(--dtv-radius-lg);
+  box-sizing: border-box;
+}
+.dtv-empty-icon {
+  font-size: 2.25rem;
+  color: var(--dtv-brand-primary);
+  margin-bottom: var(--dtv-space-3);
+  display: inline-block;
+}
+.dtv-empty-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--dtv-text-primary);
+  margin-bottom: var(--dtv-space-2);
+}
+.dtv-empty-desc {
+  font-size: 0.875rem;
+  color: var(--dtv-text-secondary);
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--dtv-space-5);
+  line-height: 1.55;
+}
+
+/* =========================================================================
+   PRODUCT SHOWCASE DARK SECTION (Calibrated for High Contrast)
+   ========================================================================= */
+.dtv-dark-showcase {
+  background-color: var(--dtv-bg-dark);
+  color: var(--dtv-text-inverse);
+  padding: var(--dtv-space-16) 0;
+  border-top: 1px solid #1E293B;
+  border-bottom: 1px solid #1E293B;
+}
+.dtv-dark-showcase .dtv-card {
+  background-color: var(--dtv-bg-dark-surface);
+  border-color: #334155;
+  color: var(--dtv-text-inverse);
+}
+.dtv-dark-showcase .dtv-h2,
+.dtv-dark-showcase .dtv-h3 {
+  color: var(--dtv-text-inverse);
+}
+.dtv-dark-showcase .dtv-body,
+.dtv-dark-showcase .dtv-lead {
+  color: var(--dtv-text-inverse-muted);
+}
+
+/* =========================================================================
+   SAAS WORKSPACE LAYOUT & SIDEBAR ARCHITECTURE
+   ========================================================================= */
+.dtv-workspace-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--dtv-bg-primary);
+}
+
+.dtv-sidebar {
+  width: 260px;
+  background-color: var(--dtv-bg-surface);
+  border-right: 1px solid var(--dtv-border-default);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 100;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dtv-sidebar-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--dtv-border-default);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dtv-sidebar-brand {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--dtv-text-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dtv-sidebar-nav {
+  padding: 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.dtv-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--dtv-radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--dtv-text-secondary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+  min-height: 40px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.dtv-sidebar-item:hover {
+  background-color: var(--dtv-bg-surface-secondary);
+  color: var(--dtv-text-primary);
+}
+
+.dtv-sidebar-item.active {
+  background-color: var(--dtv-brand-subtle);
+  color: var(--dtv-brand-primary);
+  font-weight: 700;
+}
+
+.dtv-sidebar-item i {
+  font-size: 1.25rem;
+}
+
+.dtv-sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--dtv-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dtv-workspace-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dtv-bg-primary);
+}
+
+.dtv-workspace-content {
+  padding: 2rem 2.5rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Roadmap 4-State Indicators */
+.dtv-roadmap-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: var(--dtv-radius-xs);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.dtv-roadmap-completed {
+  background: var(--dtv-success-bg);
+  color: var(--dtv-success);
+  border: 1px solid var(--dtv-success-border);
+}
+.dtv-roadmap-inprogress {
+  background: var(--dtv-brand-subtle);
+  color: var(--dtv-brand-primary);
+  border: 1px solid var(--dtv-brand-border);
+}
+.dtv-roadmap-available {
+  background: var(--dtv-bg-surface-secondary);
+  color: var(--dtv-text-secondary);
+  border: 1px solid var(--dtv-border-default);
+}
+.dtv-roadmap-locked {
+  background: var(--dtv-bg-surface-tertiary);
+  color: var(--dtv-text-muted);
+  border: 1px solid var(--dtv-border-default);
+}
+
+/* Responsive Collapsible Sidebar */
+@media (max-width: 1023px) {
+  .dtv-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--dtv-shadow-xl);
+  }
+  .dtv-sidebar.open {
+    transform: translateX(0);
+  }
+  .dtv-workspace-content {
+    padding: 1.25rem;
+  }
+}
+

@@ -123,6 +123,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="/dist/main.ec205e06.css?v=097aa6ebccdd3c24">
     <link rel="stylesheet" href="/css/premium-theme.css?v=dark-fix2">
+    <link rel="stylesheet" href="/css/dtv-design-system.css?v=saas-2.2">
     <link rel="stylesheet" href="/css/dtv-homepage-intelligence.css?v=p2-live">
 
 
@@ -581,7 +582,7 @@
 
                 <!-- Go Premium -->
                 <button type="button" onclick="openPricingPage(); return false;" class="dtv-btn dtv-btn-primary"><i
-                        class="ph-fill dtv-icon ph-diamond"></i> Placement Pass</button>
+                        class="ph-fill dtv-icon ph-diamond"></i> Growth Pass</button>
 
                 <!-- Account -->
                 <div class="account-menu" id="nav-account-wrap">
@@ -597,9 +598,7 @@
                             onclick="openLoginGate(); hideAccountMenu()">Sign In</button>
                         <button class="acc-item" id="nav-account-signup"
                             onclick="openLoginGate('signup'); hideAccountMenu()">Create Account</button>
-                        <button class="acc-item" id="nav-account-admindb"
-                            onclick="openAdminDashboard(); hideAccountMenu()"
-                            style="display:none; color:#f5a94e;">Developer DB</button>
+                        <!-- Developer DB button removed from public markup -->
                         <button class="acc-item logout" id="nav-account-logout"
                             onclick="if (doLogout()) hideAccountMenu()">Log Out</button>
                     </div>
@@ -610,11 +609,10 @@
         <div class="hbg" id="hbg" onclick="togMenu()"><span></span><span></span><span></span></div>
     </nav>
     <div class="mob" id="mob">
-        <a href="/genesis" style="color: var(--dtv-orange-500); font-weight: 700; font-size: 1.15rem;" onclick="togMenu()">✨ 10-Min Placement Diagnostic</a>
+        <a href="/genesis" style="color: var(--dtv-orange-500); font-weight: 700; font-size: 1.15rem;" onclick="togMenu()">Diagnostic (Genesis™)</a>
         <button type="button" id="mob-signin" onclick="openLoginGate(); togMenu()" class="btn-reset">Sign In</button>
         <button type="button" id="mob-signup" onclick="openLoginGate('signup'); togMenu()" class="btn-reset">Sign Up (5-Day Trial)</button>
-        <button type="button" id="mob-admindb" onclick="openAdminDashboard(); togMenu()"
-            style="display:none; color:#f5a94e;" class="btn-reset">Developer DB</button>
+        <!-- Developer DB button removed from mobile markup -->
         <button type="button" id="mob-logout" onclick="if (doLogout()) togMenu()" class="btn-reset">Log Out</button>
         <div id="mob-account-link-code"
             style="display:none; padding: 1rem 1.5rem; color:#a78bfa; font-size: 1.1rem; font-weight: 600; cursor:default;">
@@ -644,7 +642,7 @@
         <a href="#how" onclick="togMenu()" data-workspace="public">ℹ️ How It Works</a>
         <button type="button" onclick="openPricingPage(); togMenu(); return false;" class="btn-reset"
             style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: #e88c2a; width: 100%; text-align: left; font-size: 1.1rem; font-weight: 700;"><i
-                class="ph-fill dtv-icon ph-diamond"></i> Placement Pass (₹199)</button>
+                class="ph-fill dtv-icon ph-diamond"></i> Growth Pass (₹199)</button>
         <button type="button" onclick="openAnalyzer(); togMenu();" class="btn-reset"
             style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: var(--wh, #fff); width: 100%; text-align: left; font-size: 1.1rem; font-weight: 600;"><i
                 class="ph-fill dtv-icon ph-brain"></i>
@@ -960,1736 +958,597 @@
     <!-- ████████  MAIN PAGE  ████████ -->
     <div id="page-main" class="page active">
 
-        <!-- HERO -->
-        <section id="hero" class="sec" data-workspace="public">
-            <div class="hero-shell">
-                <div class="hero-copy rv" style="max-width: 880px; margin: 0 auto; text-align: center;">
-                    <div class="dtv-badge" style="display: inline-flex; align-items: center; margin-bottom: 1.25rem;">
-                        <span class="bdot"></span>
-                        <span style="font-size: 0.85rem; font-weight: 600;">Digital Twin Verse • Student Intelligence Engine (P2 Live)</span>
+        <!-- ========================================================================
+             SECTION 1: HERO
+             ======================================================================== -->
+        <section id="hero" class="dtv-hero-section sec" data-workspace="public">
+            <div class="dtv-container" style="text-align: center; max-width: 960px; margin: 0 auto; padding-top: 3.5rem; padding-bottom: 3rem;">
+                <div class="dtv-badge" style="background: var(--dtv-brand-subtle); color: var(--dtv-brand-primary); border: 1px solid var(--dtv-brand-border); margin-bottom: 1.25rem; font-size: 0.8125rem; padding: 0.35rem 0.85rem;">
+                    <span class="dtv-badge-dot" style="background: var(--dtv-brand-primary);"></span>
+                    <span>Digital Twin Verse • Student Intelligence SaaS</span>
+                </div>
+
+                <h1 class="dtv-display" style="margin-bottom: 1.25rem;">
+                    Your Potential Is More Than Marks.
+                </h1>
+
+                <p class="dtv-lead" style="max-width: 760px; margin: 0 auto 2rem auto; color: var(--dtv-text-secondary);">
+                    Discover your strengths, identify skill gaps, build practical capabilities and turn your learning into real opportunities.
+                </p>
+
+                <!-- Dual Calls to Action -->
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem;">
+                    <a href="/student-dashboard.html" class="dtv-btn dtv-btn-primary dtv-btn-lg" id="hero-cta-explore">
+                        <i class="ph-bold dtv-icon ph-squares-four"></i> Explore Student Experience
+                    </a>
+                    <a href="/genesis" class="dtv-btn dtv-btn-secondary dtv-btn-lg" id="hero-cta-discover">
+                        <i class="ph-bold dtv-icon ph-lightning" style="color: #F59E0B;"></i> Discover Your Potential
+                    </a>
+                </div>
+
+                <!-- Product Interface Preview (Authentic Workspace Mockup) -->
+                <div class="dtv-card" style="padding: 1.5rem; border-radius: var(--dtv-radius-xl); box-shadow: var(--dtv-shadow-xl); background: var(--dtv-bg-surface); text-align: left; border: 1px solid var(--dtv-border-strong);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--dtv-border-default); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #EF4444;"></div>
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #F59E0B;"></div>
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: #10B981;"></div>
+                            <span style="font-size: 0.8125rem; font-weight: 600; color: var(--dtv-text-muted); margin-left: 0.5rem;">app.digitaltwinvrs.com/student-dashboard</span>
+                        </div>
+                        <span class="dtv-sample-pill">Interactive Product Preview</span>
                     </div>
 
-                    <h1 class="hero-h fluid-text" style="font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem;">
-                        Your Potential Is More Than Marks.<br>
-                        <span class="serif amb" style="background: linear-gradient(135deg, var(--dtv-orange-400), var(--dtv-orange-600)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Discover, Build &amp; Prove Your True Capability.</span>
-                    </h1>
-
-                    <p class="hero-sub" style="font-size: 1.15rem; color: var(--dtv-text-secondary); max-width: 720px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
-                        From Class 5 through University, standard exams only test memory. Digital Twin Verse builds an adaptive intelligence model of your cognitive strengths, skill deficits, real-world projects, and next best actions.
-                    </p>
-
-                    <!-- DUAL CALL TO ACTION (STUDENT EXPERIENCE & DIAGNOSTIC) -->
-                    <div class="dtv-hero-dual-cta" style="justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                        <a href="/student-dashboard.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('hero_explore_student_experience', '/student-dashboard.html');" class="dtv-btn dtv-btn-primary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;" aria-label="Explore the New Student Experience">
-                            <i class="ph-fill dtv-icon ph-squares-four" style="color: #ffffff;"></i> Explore the New Student Experience
-                        </a>
-                        <a href="/genesis" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('hero_discover_learning_potential', '/genesis');" class="dtv-btn dtv-btn-secondary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;" aria-label="Discover Your Learning Potential">
-                            <i class="ph-fill dtv-icon ph-lightning" style="color: var(--dtv-orange-400);"></i> Discover Your Learning Potential
-                        </a>
-                    </div>
-
-                    <!-- REAL FUNCTIONALITY TRUST BAR (P2 VERIFIED CAPABILITIES) -->
-                    <div class="dtv-hero-trust-bar">
-                        <div class="dtv-trust-card">
-                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-brain"></i></div>
-                            <div>
-                                <div class="dtv-trust-title">Adaptive Intelligence Model</div>
-                                <p class="dtv-trust-desc">4-tier provenance-backed profiling measuring velocity, comprehension, and mastery.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+                        <!-- Next Best Action Preview Card -->
+                        <div style="background: var(--dtv-bg-surface-secondary); padding: 1.25rem; border-radius: var(--dtv-radius-md); border-left: 4px solid var(--dtv-brand-primary);">
+                            <span class="dtv-label" style="color: var(--dtv-brand-primary);">Active Milestone • Next Best Action</span>
+                            <h4 style="margin: 0.35rem 0 0.5rem 0; font-size: 1.05rem; font-weight: 700; color: var(--dtv-text-primary);">Implement Redis Cache Layer</h4>
+                            <p style="margin: 0 0 0.75rem 0; font-size: 0.8125rem; color: var(--dtv-text-secondary); line-height: 1.45;">
+                                Target role requires sub-10ms query latency. Resolving this deficit elevates your Cloud Architecture index by +14%.
+                            </p>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--dtv-text-muted);">
+                                <span>Est. Time: 45 mins</span>
+                                <span style="font-weight: 600; color: var(--dtv-success);">+12% Readiness</span>
                             </div>
                         </div>
-                        <div class="dtv-trust-card">
-                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-chart-polar"></i></div>
-                            <div>
-                                <div class="dtv-trust-title">Skill Gap &amp; Next Action</div>
-                                <p class="dtv-trust-desc">Deterministic 6-part Next Best Action algorithm eliminating guesswork in your daily study.</p>
+
+                        <!-- Skill Gap Radar Preview Card -->
+                        <div style="background: var(--dtv-bg-surface-secondary); padding: 1.25rem; border-radius: var(--dtv-radius-md); border-left: 4px solid #F59E0B;">
+                            <span class="dtv-label" style="color: #B45309;">Verified Skill Provenance</span>
+                            <h4 style="margin: 0.35rem 0 0.5rem 0; font-size: 1.05rem; font-weight: 700; color: var(--dtv-text-primary);">Distributed Systems &amp; Cache</h4>
+                            <div style="display: flex; gap: 0.35rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
+                                <span class="dtv-badge dtv-prov-self">Self-Declared</span>
+                                <span class="dtv-badge dtv-prov-activity">Activity-Based</span>
+                                <span class="dtv-badge dtv-prov-project">Project-Verified</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+                                <span style="color: var(--dtv-text-secondary);">Target Gap to Baseline:</span>
+                                <span style="font-weight: 700; color: var(--dtv-danger);">-32% Deficit</span>
                             </div>
                         </div>
-                        <div class="dtv-trust-card">
-                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-rocket-launch"></i></div>
-                            <div>
-                                <div class="dtv-trust-title">Real Proof of Work</div>
-                                <p class="dtv-trust-desc">Portfolio project milestones and opportunity matching verified by industry standards.</p>
+
+                        <!-- Longitudinal Growth Preview Card -->
+                        <div style="background: var(--dtv-bg-surface-secondary); padding: 1.25rem; border-radius: var(--dtv-radius-md); border-left: 4px solid var(--dtv-success);">
+                            <span class="dtv-label" style="color: var(--dtv-success);">Growth Intelligence</span>
+                            <h4 style="margin: 0.35rem 0 0.5rem 0; font-size: 1.05rem; font-weight: 700; color: var(--dtv-text-primary);">Learning Velocity Model</h4>
+                            <p style="margin: 0 0 0.75rem 0; font-size: 0.8125rem; color: var(--dtv-text-secondary); line-height: 1.45;">
+                                Longitudinal tracking across 6-month trajectory predicts placement milestone arrival 28 days ahead of cohort average.
+                            </p>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--dtv-text-muted);">
+                                <span>30-Day Velocity: <strong style="color: var(--dtv-success);">1.35x Pace</strong></span>
+                                <span>P2 Verified Engine</span>
                             </div>
                         </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- TICKER -->
-        <div class="ticker">
-            <div class="tt">
-                <div class="ti">AI Career Simulation<span class="sp">◆</span></div>
-                <div class="ti">Skill Gap Analysis<span class="sp">◆</span></div>
-                <div class="ti">Roadmap Planning<span class="sp">◆</span></div>
-                <div class="ti">Market Alerts<span class="sp">◆</span></div>
-                <div class="ti">Internship Guidance<span class="sp">◆</span></div>
-                <div class="ti">10000+ Career Paths<span class="sp">◆</span></div>
-                <div class="ti">Voice + Chat AI<span class="sp">◆</span></div>
-                <div class="ti">DTV Family · 2026<span class="sp">◆</span></div>
-                <div class="ti">AI Career Simulation<span class="sp">◆</span></div>
-                <div class="ti">Skill Gap Analysis<span class="sp">◆</span></div>
-                <div class="ti">Roadmap Planning<span class="sp">◆</span></div>
-                <div class="ti">Market Alerts<span class="sp">◆</span></div>
-                <div class="ti">Internship Guidance<span class="sp">◆</span></div>
-                <div class="ti">10000+ Career Paths<span class="sp">◆</span></div>
-                <div class="ti">Voice + Chat AI<span class="sp">◆</span></div>
-                <div class="ti">DTV Family · 2026<span class="sp">◆</span></div>
-            </div>
-        </div>
-
-        <!-- VISUAL STORIES -->
-        <style>
-            /* Fix for Student Journeys Card Contrast */
-            .story-overlay {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 100%;
-                padding: 2rem 1.5rem 1.5rem;
-                background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0) 100%) !important;
-                color: #ffffff !important;
-                display: flex;
-                flex-direction: column;
-                justify-content: flex-end;
-                z-index: 2;
-            }
-
-            .story-title {
-                color: #ffffff !important;
-                ;
-                margin-bottom: 0.5rem;
-            }
-
-            .story-copy {
-                color: rgba(255, 255, 255, 0.9) !important;
-                ;
-                margin-bottom: 0;
-            }
-
-            .story-tag {
-                background: rgba(255, 255, 255, 0.15) !important;
-                color: #ffffff !important;
-                backdrop-filter: blur(4px);
-                border: 1px solid rgba(255, 255, 255, 0.3) !important;
-                align-self: flex-start;
-                margin-bottom: 1rem;
-            }
-        </style>
-        <section id="stories" class="sec" data-workspace="public">
-            <div class="wrap">
-                <div class="rv center-head">
-                    <p class="lbl">Student Journeys</p>
-                    <h2 class="ttl">See The Energy Behind<br><span class="serif">Real Career Growth</span></h2>
-                    <p class="desc">Interactive visuals that represent how students explore options, learn skills, and
-                        become placement-ready using Digital Twin Verse.</p>
-                </div>
-                <div class="story-grid" id="student-journeys-grid">
-                    <a href="/blog/50-best-free-ai-tools-for-students-2026" class="story-card rv d1">
-                        <div class="story-media">
-                            <img loading="lazy" decoding="async"
-                                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=2070&amp;auto=format&amp;fit=crop"
-                                alt="50+ Best Free AI Tools Every Student Should Use in 2026"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=600&amp;fm=webp&amp;q=80';">
-                        </div>
-                        <div class="story-overlay">
-                            <span class="story-tag">AI Guidance</span>
-                            <h3 class="story-title">50+ Best Free AI Tools Every Student Should Use in 2026</h3>
-                            <p class="story-copy">Comprehensive guide to free AI tools for research, coding, writing,
-                                and productivity.</p>
-                        </div>
-                    </a>
-                    <a href="/blog/top-ai-skills-students-should-learn-2026" class="story-card rv d2">
-                        <div class="story-media">
-                            <img loading="lazy" decoding="async"
-                                src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&amp;w=2070&amp;auto=format&amp;fit=crop"
-                                alt="Top AI Skills Students Should Learn in 2026"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=600&amp;fm=webp&amp;q=80';">
-                        </div>
-                        <div class="story-overlay">
-                            <span class="story-tag">Career Roadmap</span>
-                            <h3 class="story-title">Top AI Skills Students Should Learn in 2026 (Complete Guide)</h3>
-                            <p class="story-copy">Essential technical and strategic AI skills to stay ahead in the
-                                placement market.</p>
-                        </div>
-                    </a>
-                    <a href="/blog/data-scientist-roadmap-india-2026" class="story-card rv d3">
-                        <div class="story-media">
-                            <img loading="lazy" decoding="async"
-                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=2070&amp;auto=format&amp;fit=crop"
-                                alt="Data Scientist Roadmap India 2026"
-                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=600&amp;fm=webp&amp;q=80';">
-                        </div>
-                        <div class="story-overlay">
-                            <span class="story-tag">Career Roadmap</span>
-                            <h3 class="story-title">How to Become a Data Scientist in India (Complete Roadmap 2026)</h3>
-                            <p class="story-copy">Step-by-step career path, skills, salary data, and top hiring
-                                companies in India.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- PROBLEM -->
-        <section id="prob" class="sec surf" data-workspace="public">
-            <div class="wrap grid2">
-                <div class="rv">
-                    <p class="lbl">The Problem</p>
-                    <h2 class="ttl">Career Planning is Broken.<br><span class="serif">Here's why it matters.</span></h2>
-                    <p class="desc">Millions of students make costly, life-altering career decisions every year with
-                        zero personalised guidance. The consequences compound over decades.</p>
-                </div>
-                <div class="pcg rv d1">
-                    <a href="/problem/years-wasted" class="pc" style="text-decoration:none; color:inherit;">
-                        <div class="pc-ic">⏳</div>
-                        <h4>Years Wasted</h4>
-                        <p>2–4 years in the wrong course before realising the mismatch — too late to pivot easily.</p>
-                        <span class="pc-hint">Read full dedicated breakdown &amp; news →</span>
-                    </a>
-                    <a href="/problem/mounting-stress" class="pc" style="text-decoration:none; color:inherit;">
-                        <div class="pc-ic"><i class="ph-fill dtv-icon ph-smiley-sad"></i></div>
-                        <h4>Mounting Stress</h4>
-                        <p>Family pressure, peer comparison, and zero clarity create a widespread career-anxiety crisis.
-                        </p>
-                        <span class="pc-hint">Read full dedicated breakdown &amp; news →</span>
-                    </a>
-                    <a href="/problem/no-personalisation" class="pc" style="text-decoration:none; color:inherit;">
-                        <div class="pc-ic"><i class="ph-fill dtv-icon ph-target"></i></div>
-                        <h4>No Personalisation</h4>
-                        <p>Generic counsellors give generic advice. Your unique profile, strengths and potential are
-                            ignored.</p>
-                        <span class="pc-hint">Read full dedicated breakdown &amp; news →</span>
-                    </a>
-                    <a href="/problem/missed-earnings" class="pc" style="text-decoration:none; color:inherit;">
-                        <div class="pc-ic"><i class="ph-fill dtv-icon ph-currency-inr"></i></div>
-                        <h4>Missed Earnings</h4>
-                        <p>Wrong decisions at the right age directly reduce lifetime earnings and career satisfaction.
-                        </p>
-                        <span class="pc-hint">Read full dedicated breakdown &amp; news →</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- HOW IT WORKS -->
-        <section id="how" class="sec" style="text-align:center;" data-workspace="public">
-            <div class="blobs">
-                <div class="b" style="width:600px;height:600px;top:10%;left:-10%;background:rgba(42,125,225,.07);">
-                </div>
-                <div class="b"
-                    style="width:500px;height:500px;bottom:-10%;right:-5%;background:rgba(232,140,42,.07);animation-delay:3s;">
-                </div>
-            </div>
-            <div class="wrap glass-panel"
-                style="position:relative;z-index:1;padding:4rem 2rem;border-radius:24px;;">
-                <div class="rv">
-                    <p class="lbl" style="justify-content:center;">How It Works</p>
-                    <h2 class="ttl">From Uncertainty to Clarity<br>in 5 Simple Steps</h2>
-                    <p class="desc" style="text-align:center;margin:0 auto;">Predict. Explore. Decide. — Your future,
-                        simulated before you live it.</p>
-                </div>
-                <div class="steps">
-                    <div class="sconn"></div>
-                    <div class="step rv d1">
-                        <div class="sr"
-                            style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.05)); backdrop-filter: blur(12px); border: 1px solid rgba(15, 23, 42, 0.1); border-top: 1px solid rgba(255,255,255,0.25); ;">
-                            01</div>
-                        <div class="sl">Input Skills, Interests &amp; Goals</div>
-                    </div>
-                    <div class="step rv d2">
-                        <div class="sr"
-                            style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.05)); backdrop-filter: blur(12px); border: 1px solid rgba(15, 23, 42, 0.1); border-top: 1px solid rgba(255,255,255,0.25); ;">
-                            02</div>
-                        <div class="sl">AI Agents Analyse Your Profile</div>
-                    </div>
-                    <div class="step rv d3">
-                        <div class="sr"
-                            style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.05)); backdrop-filter: blur(12px); border: 1px solid rgba(15, 23, 42, 0.1); border-top: 1px solid rgba(255,255,255,0.25); ;">
-                            03</div>
-                        <div class="sl">View Simulated Career Paths</div>
-                    </div>
-                    <div class="step rv d1">
-                        <div class="sr"
-                            style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.05)); backdrop-filter: blur(12px); border: 1px solid rgba(15, 23, 42, 0.1); border-top: 1px solid rgba(255,255,255,0.25); ;">
-                            04</div>
-                        <div class="sl">Get Personalised Predictions</div>
-                    </div>
-                    <div class="step rv d2">
-                        <div class="sr"
-                            style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.05)); backdrop-filter: blur(12px); border: 1px solid rgba(15, 23, 42, 0.1); border-top: 1px solid rgba(255,255,255,0.25); ;">
-                            05</div>
-                        <div class="sl">Make an Informed Decision</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================================
-             STUDENT INTELLIGENCE ENGINE (P2) & FOUR STUDENT JOURNEYS
-             Anchors #student-dashboard and #intelligence-engine for seamless routing
+             SECTION 2: THE PROBLEM
              ======================================================================== -->
-        <div id="student-dashboard" style="position: relative; top: -80px; visibility: hidden;"></div>
-
-        <!-- PHASE 2: INTRODUCING THE STUDENT INTELLIGENCE ENGINE -->
-        <section id="intelligence-engine" class="dtv-p2-sec">
-            <div class="dtv-p2-container">
-                <div class="dtv-p2-head rv">
-                    <div class="dtv-p2-badge">
-                        <span class="dot"></span>
-                        <span>Student Intelligence Engine • P2 Release</span>
-                    </div>
-                    <h2 class="dtv-p2-title">
-                        Introducing the <span class="accent-orange">Student Intelligence Engine</span>
-                    </h2>
-                    <p class="dtv-p2-desc">
-                        Your potential is more than marks. Discover your strengths, understand your skill gaps, follow an adaptive learning roadmap, build real projects, and track your growth with Digital Twin Verse.
-                    </p>
-                    <div style="display:inline-block; margin-top:0.75rem; font-size:0.72rem; color:var(--dtv-text-tertiary,#6B7385); text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); padding:3px 10px; border-radius:4px;">
-                        Illustrative Engine Telemetry Shown • Personal Metrics Computed Upon Sign-In
-                    </div>
+        <section id="problem" class="sec" style="background: var(--dtv-bg-surface); padding: 5rem 0; border-top: 1px solid var(--dtv-border-default); border-bottom: 1px solid var(--dtv-border-default);">
+            <div class="dtv-container">
+                <div style="text-align: center; max-width: 720px; margin: 0 auto 3.5rem auto;">
+                    <div class="dtv-kicker">Educational Inefficiencies</div>
+                    <h2 class="dtv-h2">The Critical Gaps in Traditional Education</h2>
+                    <p class="dtv-body" style="font-size: 1.05rem;">Marks reflect memory on test day, not real capability. Students, parents, and institutions face systemic disconnects that prevent genuine achievement.</p>
                 </div>
 
-                <!-- 7 CAPABILITIES GRID -->
-                <div class="dtv-cap-grid">
-
-                    <!-- 1. Student Intelligence -->
-                    <div class="dtv-cap-card rv">
-                        <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-brain"></i>
-                            </div>
-                            <h3 class="dtv-cap-title">1. Student Intelligence</h3>
-                            <p class="dtv-cap-desc">
-                                Adaptive cognitive and learning profile that measures academic baseline, learning velocity, and long-term potential backed by tamper-evident data provenance.
-                            </p>
-                            <div class="dtv-ui-preview">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-                                    <span style="font-size:0.8rem; font-weight:700; color:var(--dtv-text-primary,#fff);">Cognitive Profile <span style="font-size:0.68rem; font-weight:normal; opacity:0.75;">(Sample Baseline)</span></span>
-                                    <span class="provenance-pill prov-assmt">Assessment Validated</span>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5); margin-bottom:0.35rem;">
-                                    <span>Learning Velocity</span>
-                                    <strong style="color:#34d399;">1.35x vs Cohort</strong>
-                                </div>
-                                <div style="background:rgba(255,255,255,0.08); height:6px; border-radius:3px; overflow:hidden;">
-                                    <div style="background:linear-gradient(90deg, #10b981, #34d399); width:74%; height:100%;"></div>
-                                </div>
-                            </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- Gap 1 -->
+                    <div class="dtv-card">
+                        <div style="width: 44px; height: 44px; border-radius: var(--dtv-radius-md); background: #FEF2F2; color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.25rem;">
+                            <i class="ph-bold ph-eye-slash"></i>
                         </div>
-                        <a href="/student-dashboard.html#onboarding" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_student_intelligence', '/student-dashboard.html#onboarding');" class="dtv-cap-cta" aria-label="Explore Student Intelligence Profile">
-                            Explore Student Profile <i class="ph-bold ph-arrow-right"></i>
-                        </a>
+                        <h3 class="dtv-h3">Students Don't Know Real Strengths</h3>
+                        <p class="dtv-body">Standard school exams evaluate narrow recall rather than problem-solving logic, creative engineering, or cognitive depth.</p>
                     </div>
 
-                    <!-- 2. Skill Gap Analysis -->
-                    <div class="dtv-cap-card green rv">
-                        <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-chart-polar"></i>
-                            </div>
-                            <h3 class="dtv-cap-title">2. Skill Gap Analysis</h3>
-                            <p class="dtv-cap-desc">
-                                Real-time deficit scoring against target career benchmarks. Every capability is categorized across 4 provenance tiers to ensure authentic readiness.
-                            </p>
-                            <div class="dtv-ui-preview">
-                                <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.75rem;">
-                                    <span class="provenance-pill prov-self">Self-Reported</span>
-                                    <span class="provenance-pill prov-act">Activity</span>
-                                    <span class="provenance-pill prov-proj">Project</span>
-                                    <span class="provenance-pill prov-assmt">Validated</span>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5); margin-bottom:0.35rem;">
-                                    <span>Distributed Systems &amp; Cache <span style="font-size:0.68rem; opacity:0.75;">(Sample Deficit)</span></span>
-                                    <span style="color:#f87171; font-weight:600;">-32% Gap</span>
-                                </div>
-                                <div style="background:rgba(255,255,255,0.08); height:6px; border-radius:3px; overflow:hidden;">
-                                    <div style="background:linear-gradient(90deg, #f59e0b, #e88c2a); width:68%; height:100%;"></div>
-                                </div>
-                            </div>
+                    <!-- Gap 2 -->
+                    <div class="dtv-card">
+                        <div style="width: 44px; height: 44px; border-radius: var(--dtv-radius-md); background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.25rem;">
+                            <i class="ph-bold ph-plugs-connected"></i>
                         </div>
-                        <a href="/student-dashboard.html#skills-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_skill_gap', '/student-dashboard.html#skills-section');" class="dtv-cap-cta" aria-label="Inspect Skill Gap Analysis">
-                            Inspect Skill Gap Matrix <i class="ph-bold ph-arrow-right"></i>
-                        </a>
+                        <h3 class="dtv-h3">Learning Disconnected from Practical Skills</h3>
+                        <p class="dtv-body">Textbook theory rarely translates to verified software systems, scientific experimentation, or industry-grade problem solving.</p>
                     </div>
 
-                    <!-- 3. Adaptive Learning Roadmap -->
-                    <div class="dtv-cap-card blue rv">
-                        <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-compass"></i>
-                            </div>
-                            <h3 class="dtv-cap-title">3. Adaptive Learning Roadmap</h3>
-                            <p class="dtv-cap-desc">
-                                Dynamic milestones with active node states (locked, available, in-progress, completed). Adjusts automatically based on your mastery pace.
-                            </p>
-                            <div class="dtv-ui-preview">
-                                <div style="display:flex; gap:0.5rem; align-items:center; overflow-x:auto; padding-bottom:0.25rem;">
-                                    <span style="background:rgba(16,185,129,0.15); color:#34d399; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:4px; white-space:nowrap;">✓ Foundational</span>
-                                    <span style="color:var(--dtv-text-tertiary,#6b7385); font-size:0.7rem;">&rarr;</span>
-                                    <span style="background:rgba(232,140,42,0.15); color:#FF9640; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:4px; white-space:nowrap;">● System Design</span>
-                                    <span style="color:var(--dtv-text-tertiary,#6b7385); font-size:0.7rem;">&rarr;</span>
-                                    <span style="background:rgba(255,255,255,0.06); color:var(--dtv-text-tertiary,#6b7385); font-size:0.7rem; font-weight:600; padding:3px 8px; border-radius:4px; white-space:nowrap;">🔒 Capstone</span>
-                                </div>
-                            </div>
+                    <!-- Gap 3 -->
+                    <div class="dtv-card">
+                        <div style="width: 44px; height: 44px; border-radius: var(--dtv-radius-md); background: #F0FDF4; color: #16A34A; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.25rem;">
+                            <i class="ph-bold ph-compass"></i>
                         </div>
-                        <a href="/student-dashboard.html#learning-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_roadmap', '/student-dashboard.html#learning-section');" class="dtv-cap-cta" aria-label="View Adaptive Learning Roadmap">
-                            View Adaptive Roadmap <i class="ph-bold ph-arrow-right"></i>
-                        </a>
+                        <h3 class="dtv-h3">Career Decisions Lack Structure</h3>
+                        <p class="dtv-body">Critical stream selections (Classes 9–10) and college entrance decisions are made under peer pressure without objective data.</p>
                     </div>
 
-                    <!-- 4. Next Best Action (Featured Card) -->
-                    <div class="dtv-cap-card featured rv">
+                    <!-- Gap 4 -->
+                    <div class="dtv-card">
+                        <div style="width: 44px; height: 44px; border-radius: var(--dtv-radius-md); background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.25rem;">
+                            <i class="ph-bold ph-certificate"></i>
+                        </div>
+                        <h3 class="dtv-h3">Inability to Demonstrate Capability</h3>
+                        <p class="dtv-body">Self-proclaimed resumes and marks sheets are doubted by recruiters. Students lack concrete, tamper-evident proof of work.</p>
+                    </div>
+
+                    <!-- Gap 5 -->
+                    <div class="dtv-card">
+                        <div style="width: 44px; height: 44px; border-radius: var(--dtv-radius-md); background: #F0F9FF; color: #0284C7; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1.25rem;">
+                            <i class="ph-bold ph-buildings"></i>
+                        </div>
+                        <h3 class="dtv-h3">Institutions Lack Development Visibility</h3>
+                        <p class="dtv-body">Schools and colleges only discover student skill deficits during final placement drives or exams, when it is too late to intervene.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================
+             SECTION 3: STUDENT INTELLIGENCE ENGINE (THE SEVEN CAPABILITIES)
+             ======================================================================== -->
+        <section id="intelligence-engine" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-primary);">
+            <div class="dtv-container">
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 3.5rem auto;">
+                    <div class="dtv-kicker">Core Technology</div>
+                    <h2 class="dtv-h2">Seven Capabilities of the Student Intelligence Engine</h2>
+                    <p class="dtv-body" style="font-size: 1.05rem;">Deterministic algorithms, empirical skill provenance, and structured roadmaps designed for real student development.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem;">
+                    <!-- Capability 1 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: var(--dtv-brand-subtle); color: var(--dtv-brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-brain"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">1. Student Intelligence</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Builds an adaptive cognitive profile synthesizing academic stage, learning pace, and verified capability.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Replaces static marks with an evolving multidimensional model of who you are.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> A persistent Digital Twin baseline tracking velocity, comprehension, and endurance.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> Dashboard baseline, personalized difficulty adjustment, and academic reviews.</div>
+                    </div>
+
+                    <!-- Capability 2 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-chart-polar"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">2. Skill Gap Analysis</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Evaluates target career requirements across 4 provenance tiers to identify exact deficiencies.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Eliminates guesswork. You know the exact technical and cognitive skills required.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> Real-time radar matrix distinguishing self-declared claims from verified proofs.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> Weekly study prioritization, technical readiness audits, and interview prep.</div>
+                    </div>
+
+                    <!-- Capability 3 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: #F0FDF4; color: #16A34A; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-compass"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">3. Adaptive Learning Roadmap</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Generates a structured 6-month developmental plan divided into 4 sequential milestone states.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Prevents study burn-out by dynamically adjusting task density when pace changes.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> Active monthly milestones with verified weekly tasks, objectives, and tangible outcomes.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> Daily study planning, entrance exam pacing, and term milestone tracking.</div>
+                    </div>
+
+                    <!-- Capability 4 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-lightning"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">4. Next Best Action</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Computes the single highest-impact task you should execute next using a deterministic 6-part heuristic.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Solves analysis paralysis so students always begin their study session with clarity.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> A focused action card containing the task brief, rationale, estimated time, and readiness gain.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> First screen companion card whenever opening the student dashboard.</div>
+                    </div>
+
+                    <!-- Capability 5 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: #F0F9FF; color: #0284C7; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-git-branch"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">5. Project Recommendations</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Curates real-world project specifications matched to your current learning stage and skills.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Builds legitimate proof of work rather than copying generic tutorial repositories.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> Verified architecture specifications, tech stack recipes, and grading criteria.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> Public student portfolio, GitHub repository verification, and admissions showcases.</div>
+                    </div>
+
+                    <!-- Capability 6 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: #FAF5FF; color: #9333EA; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-chart-line-up"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">6. Growth Intelligence</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Tracks longitudinal momentum, skill retention, and developmental velocity over 30/60/90 days.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Visualizes actual consistency and progress instead of guessing readiness.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> Objective growth telemetry and milestone completion rate predictions.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> Self-reflection, parent summary digests, and mentor guidance sessions.</div>
+                    </div>
+
+                    <!-- Capability 7 -->
+                    <div class="dtv-card">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div style="width: 36px; height: 36px; border-radius: var(--dtv-radius-sm); background: #ECFDF5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="ph-bold ph-briefcase"></i>
+                            </div>
+                            <h3 class="dtv-h3" style="margin: 0;">7. Opportunity Matching</h3>
+                        </div>
+                        <p class="dtv-body"><strong>What it does:</strong> Directly matches verified student skills with internships, academic challenges, and verified mentors.</p>
+                        <p class="dtv-body"><strong>Why it matters:</strong> Replaces blanket resume spamming with high-signal, proof-backed opportunities.</p>
+                        <p class="dtv-body"><strong>What you receive:</strong> Curated opportunity cards with explicit match scores, criteria, and direct application routes.</p>
+                        <div class="dtv-caption" style="border-top: 1px solid var(--dtv-border-default); padding-top: 0.75rem;"><strong>Used in:</strong> Capacity Connect portal, summer internship matching, and placement drives.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================
+             SECTION 4: FOUR STUDENT JOURNEYS
+             ======================================================================== -->
+        <section id="student-journeys" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-surface); border-top: 1px solid var(--dtv-border-default); border-bottom: 1px solid var(--dtv-border-default);">
+            <div class="dtv-container">
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 3.5rem auto;">
+                    <div class="dtv-kicker">Targeted Developmental Tracks</div>
+                    <h2 class="dtv-h2">Four Tailored Student Journeys</h2>
+                    <p class="dtv-body" style="font-size: 1.05rem;">From middle school curiosity to collegiate professional execution, each stage requires tailored guidance.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+                    <!-- Junior -->
+                    <div class="dtv-card" style="display: flex; flex-direction: column; justify-content: space-between;">
                         <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-lightning"></i>
+                            <span class="dtv-badge" style="background: #ECFDF5; color: #047857; margin-bottom: 0.75rem;">Classes 5–8 • Foundation</span>
+                            <h3 class="dtv-h3">DTV Junior</h3>
+                            <p class="dtv-body" style="font-size: 0.875rem;">Sparks curiosity without high-stakes pressure. Introduces logical reasoning, science explorations, and creative problem-solving in a safe digital environment.</p>
+                            <ul style="padding-left: 1.25rem; font-size: 0.8125rem; color: var(--dtv-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+                                <li>Algorithmic thinking &amp; logic puzzles</li>
+                                <li>Interactive STEM exploration quests</li>
+                                <li>Early cognitive strength mapping</li>
+                                <li>Strict minor privacy protections</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=junior" class="dtv-btn dtv-btn-secondary dtv-btn-sm" style="width: 100%;">Explore Junior Journey →</a>
+                    </div>
+
+                    <!-- School -->
+                    <div class="dtv-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="dtv-badge" style="background: #EFF6FF; color: #1D4ED8; margin-bottom: 0.75rem;">Classes 9–10 • Discovery</span>
+                            <h3 class="dtv-h3">DTV School</h3>
+                            <p class="dtv-body" style="font-size: 0.875rem;">Guides crucial secondary stream decisions (Science, Commerce, Humanities) using objective cognitive profiling and simulated career exposures.</p>
+                            <ul style="padding-left: 1.25rem; font-size: 0.8125rem; color: var(--dtv-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+                                <li>Stream selection aptitude audit</li>
+                                <li>Simulation of 100+ modern professions</li>
+                                <li>Subject strength &amp; weakness mapping</li>
+                                <li>Study habit &amp; exam stress optimization</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=school" class="dtv-btn dtv-btn-secondary dtv-btn-sm" style="width: 100%;">Explore School Journey →</a>
+                    </div>
+
+                    <!-- Career -->
+                    <div class="dtv-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="dtv-badge" style="background: #FAF5FF; color: #7E22CE; margin-bottom: 0.75rem;">Classes 11–12 • Readiness</span>
+                            <h3 class="dtv-h3">DTV Career</h3>
+                            <p class="dtv-body" style="font-size: 0.875rem;">Precision planning for competitive exams, university admissions, and high-demand emerging disciplines across India and abroad.</p>
+                            <ul style="padding-left: 1.25rem; font-size: 0.8125rem; color: var(--dtv-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+                                <li>Competitive exam pacing &amp; mock drills</li>
+                                <li>College &amp; university match matrix</li>
+                                <li>High-growth career path projections</li>
+                                <li>Dual-track preparation (academics + skills)</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=career" class="dtv-btn dtv-btn-secondary dtv-btn-sm" style="width: 100%;">Explore Career Journey →</a>
+                    </div>
+
+                    <!-- Professional -->
+                    <div class="dtv-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="dtv-badge" style="background: #FFFBEB; color: #B45309; margin-bottom: 0.75rem;">College &amp; Early Career</span>
+                            <h3 class="dtv-h3">DTV Professional</h3>
+                            <p class="dtv-body" style="font-size: 0.875rem;">Translates academic coursework into verified industry proof-of-work. Resolves ATS keyword deficits, benchmarks code, and accelerates hiring readiness.</p>
+                            <ul style="padding-left: 1.25rem; font-size: 0.8125rem; color: var(--dtv-text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+                                <li>Verified proof-of-work repositories</li>
+                                <li>Recruiter ATS keyword &amp; gap diagnosis</li>
+                                <li>30-day technical sprint roadmaps</li>
+                                <li>Direct hiring partner pipeline integration</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=professional" class="dtv-btn dtv-btn-secondary dtv-btn-sm" style="width: 100%;">Explore Pro Journey →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================
+             SECTION 5: HOW DTV WORKS
+             ======================================================================== -->
+        <section id="how-it-works" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-primary);">
+            <div class="dtv-container">
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 3.5rem auto;">
+                    <div class="dtv-kicker">Structured Progression</div>
+                    <h2 class="dtv-h2">How DTV Works: The Student Lifecycle</h2>
+                    <p class="dtv-body" style="font-size: 1.05rem;">A continuous developmental loop transforming early curiosity into verified capability.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; text-align: center;">
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">01</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Discover</h4>
+                        <p class="dtv-caption">Take 10-min Genesis cognitive diagnostic</p>
+                    </div>
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">02</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Analyze</h4>
+                        <p class="dtv-caption">Map skill gaps against industry benchmarks</p>
+                    </div>
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">03</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Plan</h4>
+                        <p class="dtv-caption">Generate adaptive 6-month milestone roadmap</p>
+                    </div>
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">04</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Learn</h4>
+                        <p class="dtv-caption">Complete targeted micro-exercises &amp; quests</p>
+                    </div>
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">05</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Build</h4>
+                        <p class="dtv-caption">Execute real-world portfolio projects</p>
+                    </div>
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">06</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Prove</h4>
+                        <p class="dtv-caption">Earn 4-tier provenance verified badges</p>
+                    </div>
+                    <div class="dtv-card" style="padding: 1.25rem 0.75rem;">
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--dtv-brand-primary); margin-bottom: 0.35rem;">07</div>
+                        <h4 style="margin: 0 0 0.35rem 0; font-size: 0.95rem; font-weight: 700;">Grow</h4>
+                        <p class="dtv-caption">Match with curated challenges &amp; opportunities</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================
+             SECTION 6: PROJECTS AND PROOF OF WORK
+             ======================================================================== -->
+        <section id="proof-of-work" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-surface); border-top: 1px solid var(--dtv-border-default); border-bottom: 1px solid var(--dtv-border-default);">
+            <div class="dtv-container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: center;">
+                    <div>
+                        <div class="dtv-kicker">Empirical Verification</div>
+                        <h2 class="dtv-h2">Replace Self-Declared Resumes with Verified Proof of Work</h2>
+                        <p class="dtv-body" style="font-size: 1.05rem;">Traditional resumes contain unverified bullet points. Digital Twin Verse classifies every demonstrated skill into one of four tamper-evident provenance tiers:</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1.5rem;">
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <span class="dtv-badge dtv-prov-self" style="margin-top: 0.15rem;">Self-Declared</span>
+                                <div style="font-size: 0.875rem; color: var(--dtv-text-secondary);">Skills a student reports having explored; foundational interest baseline.</div>
                             </div>
-                            <div class="dtv-p2-badge" style="margin-bottom:0.75rem;">
-                                <span>High-Precision Algorithm</span>
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <span class="dtv-badge dtv-prov-activity" style="margin-top: 0.15rem;">Activity-Based</span>
+                                <div style="font-size: 0.875rem; color: var(--dtv-text-secondary);">Earned by completing guided interactive quests and coding exercises.</div>
                             </div>
-                            <h3 class="dtv-cap-title" style="font-size:1.6rem;">4. Deterministic Next Best Action</h3>
-                            <p class="dtv-cap-desc">
-                                Eliminates decision paralysis. Calculates the single highest-impact task you should complete right now, with full contextual rationale, time estimate, and skill impact.
-                            </p>
-                            <a href="/student-dashboard.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_nba', '/student-dashboard.html');" class="dtv-btn-p2-primary" style="margin-top:1rem;" aria-label="Execute Your Next Best Action">
-                                Execute Next Action Now <i class="ph-bold ph-arrow-right"></i>
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <span class="dtv-badge dtv-prov-project" style="margin-top: 0.15rem;">Project-Verified</span>
+                                <div style="font-size: 0.875rem; color: var(--dtv-text-secondary);">Verified by building concrete GitHub repositories against structured specs.</div>
+                            </div>
+                            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                                <span class="dtv-badge dtv-prov-validated" style="margin-top: 0.15rem;">Assessment-Verified</span>
+                                <div style="font-size: 0.875rem; color: var(--dtv-text-secondary);">Validated via objective technical diagnostics and structured rubrics.</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem;">
+                            <a href="/student-portfolio" class="dtv-btn dtv-btn-primary">
+                                View Verified Portfolio Structure →
                             </a>
                         </div>
-                        <div>
-                            <div class="nba-preview-card">
-                                <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <span class="nba-code">ACTION #NBA-SYS-042 <span style="font-size:0.65rem; opacity:0.75; font-weight:normal;">(Sample Output)</span></span>
-                                    <span class="provenance-pill prov-proj">High Priority</span>
-                                </div>
-                                <div class="nba-what">Implement Redis Caching Layer</div>
-                                <div class="nba-why">
-                                    Target role requires sub-10ms query latency. Closing this deficit elevates your Cloud Architecture index by +14%.
-                                </div>
-                                <div style="display:flex; justify-content:space-between; margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); font-size:0.75rem;">
-                                    <span style="color:var(--dtv-text-secondary,#9aa3b5);"><i class="ph-fill ph-clock"></i> Est. Time: <strong>45 mins</strong></span>
-                                    <span style="color:#34d399; font-weight:700;"><i class="ph-fill ph-trend-up"></i> +12% Readiness</span>
-                                </div>
-                            </div>
+                    </div>
+
+                    <!-- Showcase Card -->
+                    <div class="dtv-card" style="padding: 2rem; border-radius: var(--dtv-radius-xl); box-shadow: var(--dtv-shadow-lg); background: var(--dtv-bg-primary);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                            <span class="dtv-badge dtv-prov-project">Project Milestone Verified</span>
+                            <span class="dtv-caption">Graded: 94 / 100</span>
+                        </div>
+                        <h3 class="dtv-h3" style="margin-bottom: 0.5rem;">Distributed Event Bus Spec</h3>
+                        <p class="dtv-body" style="font-size: 0.875rem; margin-bottom: 1.25rem;">Enterprise-grade event messaging system with partition rebalancing, dead-letter queues, and telemetry.</p>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                            <span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; background: #E2E8F0; color: #334155;">Node.js</span>
+                            <span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; background: #E2E8F0; color: #334155;">PostgreSQL</span>
+                            <span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; background: #E2E8F0; color: #334155;">Docker</span>
+                            <span style="font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; background: #E2E8F0; color: #334155;">Kafka</span>
+                        </div>
+                        <div style="border-top: 1px solid var(--dtv-border-default); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.8125rem; font-weight: 600; color: var(--dtv-text-primary);">GitHub Commit Hash Verified</span>
+                            <span class="dtv-data" style="font-size: 0.75rem; color: var(--dtv-text-muted);">95afc61e...</span>
                         </div>
                     </div>
-
-                    <!-- 5. Project Recommendations -->
-                    <div class="dtv-cap-card purple rv">
-                        <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-git-branch"></i>
-                            </div>
-                            <h3 class="dtv-cap-title">5. Project Recommendations</h3>
-                            <p class="dtv-cap-desc">
-                                Move beyond generic tutorial clones. Build verified proof-of-work repositories with milestone grading and direct portfolio integration.
-                            </p>
-                            <div class="dtv-ui-preview">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                                    <strong style="font-size:0.85rem; color:var(--dtv-text-primary,#fff);">Distributed Event Bus <span style="font-size:0.7rem; font-weight:normal; opacity:0.75;">(Curated Spec)</span></strong>
-                                    <span class="provenance-pill prov-proj">Tier 3 Project</span>
-                                </div>
-                                <div style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">
-                                    Kafka · Express · PostgreSQL · Docker Compose
-                                </div>
-                            </div>
-                        </div>
-                        <a href="/student-dashboard.html#projects-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_projects', '/student-dashboard.html#projects-section');" class="dtv-cap-cta" aria-label="Browse Recommended Projects">
-                            Browse Recommended Projects <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <!-- 6. Growth Intelligence -->
-                    <div class="dtv-cap-card green rv">
-                        <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-chart-line-up"></i>
-                            </div>
-                            <h3 class="dtv-cap-title">6. Growth Intelligence</h3>
-                            <p class="dtv-cap-desc">
-                                Longitudinal tracking of learning momentum, skill acquisition velocity, and predictive milestone forecasting over 30, 60, and 90-day intervals.
-                            </p>
-                            <div class="dtv-ui-preview">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                                    <span style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">30-Day Velocity <span style="font-size:0.68rem; opacity:0.75;">(Sample Profile)</span></span>
-                                    <strong style="font-size:0.85rem; color:#34d399;">+28% Accelerated</strong>
-                                </div>
-                                <div style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">
-                                    Study Streak: <strong style="color:var(--dtv-orange-400,#FF9640);">14 Days Active</strong> <span style="font-size:0.68rem; opacity:0.75;">(Sample Telemetry)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <a href="/student-dashboard.html#growth-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_growth', '/student-dashboard.html#growth-section');" class="dtv-cap-cta" aria-label="Track Growth Metrics">
-                            View Growth Analytics <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <!-- 7. Opportunity Matching -->
-                    <div class="dtv-cap-card blue rv">
-                        <div>
-                            <div class="dtv-cap-icon-box">
-                                <i class="ph-fill ph-briefcase"></i>
-                            </div>
-                            <h3 class="dtv-cap-title">7. Opportunity Matching</h3>
-                            <p class="dtv-cap-desc">
-                                Skill-aligned opportunities (internships, hackathons, research labs, scholarships) matched to your verified credentials with quantitative fit scoring.
-                            </p>
-                            <div class="dtv-ui-preview">
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-                                    <strong style="font-size:0.85rem; color:var(--dtv-text-primary,#fff);">Backend Engineering Intern <span style="font-size:0.7rem; font-weight:normal; opacity:0.75;">(Sample Match)</span></strong>
-                                    <span style="color:#34d399; font-weight:700; font-size:0.8rem;">94% Fit</span>
-                                </div>
-                                <div style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">
-                                    4/4 Required Skills Verified by Project Provenance
-                                </div>
-                            </div>
-                        </div>
-                        <a href="/capacity-connect.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_opportunities', '/capacity-connect.html');" class="dtv-cap-cta" aria-label="Explore Matched Opportunities">
-                            Explore Opportunity Hub <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
-                </div>
-
-                <!-- CALLOUT BANNER -->
-                <div class="dtv-p2-banner rv">
-                    <h3 class="dtv-p2-banner-title">Experience the Complete Student Intelligence Ecosystem</h3>
-                    <p class="dtv-p2-banner-sub">
-                        Connect your diagnostic results, unlock your personalised learning roadmap, and verify real projects that prove your true capability.
-                    </p>
-                    <div class="dtv-p2-banner-actions">
-                        <a href="/student-dashboard.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('banner_explore_student_experience', '/student-dashboard.html');" class="dtv-btn-p2-primary" aria-label="Explore the New Student Experience">
-                            <i class="ph-fill ph-squares-four"></i> Explore the New Student Experience
-                        </a>
-                        <a href="/genesis" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('banner_discover_learning_potential', '/genesis');" class="dtv-btn-p2-secondary" aria-label="Discover Your Learning Potential">
-                            <i class="ph-fill ph-lightning"></i> Discover Your Learning Potential
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- PHASE 3: FOUR STUDENT JOURNEYS -->
-        <section id="student-journeys" class="dtv-p2-sec surf-alt">
-            <div class="dtv-p2-container">
-                <div class="dtv-p2-head rv">
-                    <div class="dtv-p2-badge green">
-                        <span class="dot"></span>
-                        <span>Personalised Growth Stages</span>
-                    </div>
-                    <h2 class="dtv-p2-title">
-                        Four Tailored <span class="accent-orange">Student Journeys</span>
-                    </h2>
-                    <p class="dtv-p2-desc">
-                        Every age bracket requires distinct guidance. Explore our four specialized tracks designed to meet students exactly where they are—from middle school exploration to professional career placement.
-                    </p>
-                </div>
-
-                <div class="dtv-journeys-grid">
-
-                    <!-- DTV Junior (Class 5–8) -->
-                    <div class="dtv-journey-card junior rv">
-                        <div class="dtv-journey-top">
-                            <div class="dtv-journey-badge">
-                                <i class="ph-fill ph-star"></i>
-                                <span>Class 5–8 • Foundation</span>
-                            </div>
-                            <h3 class="dtv-journey-title">DTV Junior</h3>
-                            <div class="dtv-journey-classes">Middle School Exploration</div>
-                            <div class="dtv-journey-tagline">Curiosity, foundational exploration &amp; early skill building</div>
-                            <p class="dtv-journey-explanation">
-                                Sparks curiosity without high-stakes pressure. Introduces logical reasoning, science quests, and creative problem-solving in a supportive environment.
-                            </p>
-                            <ul class="dtv-journey-pillars">
-                                <li><i class="ph-fill ph-check-circle"></i> Algorithmic thinking &amp; logic puzzles</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Interactive STEM exploration quests</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Early cognitive strength identification</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Safe, supportive digital environment</li>
-                            </ul>
-                        </div>
-                        <a href="/student-dashboard.html?segment=junior" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_junior', '/student-dashboard.html?segment=junior');" class="dtv-journey-cta-btn" aria-label="Enter DTV Junior Experience">
-                            Launch Junior Journey <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <!-- DTV School (Class 9–10) -->
-                    <div class="dtv-journey-card school rv">
-                        <div class="dtv-journey-top">
-                            <div class="dtv-journey-badge">
-                                <i class="ph-fill ph-target"></i>
-                                <span>Class 9–10 • Discovery</span>
-                            </div>
-                            <h3 class="dtv-journey-title">DTV School</h3>
-                            <div class="dtv-journey-classes">Secondary School Strategy</div>
-                            <div class="dtv-journey-tagline">Career discovery, subject stream selection &amp; aptitude profiling</div>
-                            <p class="dtv-journey-explanation">
-                                Guides crucial stream decisions (Science, Commerce, Humanities) using objective cognitive profiling and simulated career exposures.
-                            </p>
-                            <ul class="dtv-journey-pillars">
-                                <li><i class="ph-fill ph-check-circle"></i> Stream selection aptitude analysis</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Simulation of 100+ modern professions</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Subject strength &amp; weakness mapping</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Study habit &amp; exam stress optimization</li>
-                            </ul>
-                        </div>
-                        <a href="/student-dashboard.html?segment=school" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_school', '/student-dashboard.html?segment=school');" class="dtv-journey-cta-btn" aria-label="Enter DTV School Experience">
-                            Launch School Journey <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <!-- DTV Career (Class 11–12) -->
-                    <div class="dtv-journey-card career rv">
-                        <div class="dtv-journey-top">
-                            <div class="dtv-journey-badge">
-                                <i class="ph-fill ph-compass"></i>
-                                <span>Class 11–12 • Readiness</span>
-                            </div>
-                            <h3 class="dtv-journey-title">DTV Career</h3>
-                            <div class="dtv-journey-classes">Higher Secondary Transition</div>
-                            <div class="dtv-journey-tagline">Competitive readiness, college pathways &amp; career alignment</div>
-                            <p class="dtv-journey-explanation">
-                                Precision planning for entrance exams, collegiate admission targets, and high-demand emerging disciplines across India and abroad.
-                            </p>
-                            <ul class="dtv-journey-pillars">
-                                <li><i class="ph-fill ph-check-circle"></i> Competitive exam pacing &amp; mock drills</li>
-                                <li><i class="ph-fill ph-check-circle"></i> College &amp; university match matrix</li>
-                                <li><i class="ph-fill ph-check-circle"></i> High-growth career path projections</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Dual-track preparation (academics + skills)</li>
-                            </ul>
-                        </div>
-                        <a href="/student-dashboard.html?segment=career" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_career', '/student-dashboard.html?segment=career');" class="dtv-journey-cta-btn" aria-label="Enter DTV Career Experience">
-                            Launch Career Journey <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
-                    <!-- DTV College / Professional -->
-                    <div class="dtv-journey-card professional rv">
-                        <div class="dtv-journey-top">
-                            <div class="dtv-journey-badge">
-                                <i class="ph-fill ph-briefcase"></i>
-                                <span>College &amp; Early Career</span>
-                            </div>
-                            <h3 class="dtv-journey-title">DTV Professional</h3>
-                            <div class="dtv-journey-classes">Undergraduate &amp; Postgrad</div>
-                            <div class="dtv-journey-tagline">Employability, portfolio building, industry projects &amp; placement</div>
-                            <p class="dtv-journey-explanation">
-                                Translates academic coursework into industry proof-of-work. Resolves ATS keyword flags, benchmarks code, and accelerates job readiness.
-                            </p>
-                            <ul class="dtv-journey-pillars">
-                                <li><i class="ph-fill ph-check-circle"></i> Verified proof-of-work repositories</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Recruiter ATS keyword &amp; gap diagnosis</li>
-                                <li><i class="ph-fill ph-check-circle"></i> 30-day technical sprint roadmaps</li>
-                                <li><i class="ph-fill ph-check-circle"></i> Direct hiring partner pipeline integration</li>
-                            </ul>
-                        </div>
-                        <a href="/student-dashboard.html?segment=professional" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_professional', '/student-dashboard.html?segment=professional');" class="dtv-journey-cta-btn" aria-label="Enter DTV Professional Experience">
-                            Launch Professional Journey <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                    </div>
-
                 </div>
             </div>
         </section>
 
-        <!-- FEATURES -->
-        <section id="features" class="sec surf" data-workspace="public">
-            <div class="wrap">
-                <div class="rv center-head">
-                    <p class="lbl">Core Features</p>
-                    <h2 class="ttl">Everything You Need,<br>All in One Platform</h2>
+        <!-- ========================================================================
+             SECTION 7: PARENTS AND INSTITUTIONS
+             ======================================================================== -->
+        <section id="ecosystem" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-primary);">
+            <div class="dtv-container">
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 3.5rem auto;">
+                    <div class="dtv-kicker">Multi-Persona Synergy</div>
+                    <h2 class="dtv-h2">Connected Intelligence for Parents and Institutions</h2>
+                    <p class="dtv-body" style="font-size: 1.05rem;">Real student development requires aligned support from families and educational partners.</p>
                 </div>
-                <div class="fg3">
-                    <div class="fc rv d1" data-feature="simulation" role="button" tabindex="0" aria-pressed="false">
-                        <div class="fc-ic"><i class="ph-fill dtv-icon ph-brain"></i></div>
-                        <h3>AI Career Simulation Engine</h3>
-                        <p>Predictive algorithms model thousands of trajectories based on your profile and live market
-                            data.</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+                    <!-- For Parents -->
+                    <div class="dtv-card" style="padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="width: 48px; height: 48px; border-radius: var(--dtv-radius-md); background: #FAF5FF; color: #9333EA; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                                <i class="ph-bold ph-users"></i>
+                            </div>
+                            <h3 class="dtv-h3">For Parents: Parent Portal</h3>
+                            <p class="dtv-body">Know how your child is developing without stressful interrogation over exam scores. Receive structured insights into actual strengths and weekly milestones.</p>
+                            <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--dtv-text-secondary); line-height: 1.6; margin-bottom: 2rem;">
+                                <li>Weekly progress digests explaining learning momentum</li>
+                                <li>Objective subject strength and growth trajectory views</li>
+                                <li>Stream selection guidance matrix based on real aptitude</li>
+                                <li>Guardian consent &amp; privacy controls protecting minors</li>
+                            </ul>
+                        </div>
+                        <a href="/parent" class="dtv-btn dtv-btn-secondary" style="width: 100%;">Explore Parent Portal →</a>
                     </div>
-                    <div class="fc rv d2" data-feature="gap" role="button" tabindex="0" aria-pressed="false">
-                        <div class="fc-ic"><i class="ph-fill dtv-icon ph-chart-bar"></i></div>
-                        <h3>Skill Gap Analysis</h3>
-                        <p>Identify missing skills and receive AI recommendations to close gaps and accelerate your
-                            growth.</p>
+
+                    <!-- For Institutions -->
+                    <div class="dtv-card" style="padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="width: 48px; height: 48px; border-radius: var(--dtv-radius-md); background: #EFF6FF; color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;">
+                                <i class="ph-bold ph-graduation-cap"></i>
+                            </div>
+                            <h3 class="dtv-h3">For Institutions: College &amp; School Workspace</h3>
+                            <p class="dtv-body">Empower placement cells, academic coordinators, and department heads with real-time cohort telemetry and verified skill diagnostics.</p>
+                            <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--dtv-text-secondary); line-height: 1.6; margin-bottom: 2rem;">
+                                <li>Department-wide technical deficit heatmaps</li>
+                                <li>Verified student GitHub and proof-of-work tracking</li>
+                                <li>Cohort learning velocity analytics before placement season</li>
+                                <li>Direct hiring partner matching via Capacity Connect</li>
+                            </ul>
+                        </div>
+                        <a href="/institutions" class="dtv-btn dtv-btn-secondary" style="width: 100%;">Institutional B2B Overview →</a>
                     </div>
-                    <div class="fc rv d3" data-feature="whatif" role="button" tabindex="0" aria-pressed="false">
-                        <div class="fc-ic"><i class="ph-fill dtv-icon ph-shuffle"></i></div>
-                        <h3>What-If Scenario Generator</h3>
-                        <p>Change one variable — degree, city, skill — and instantly see your career path transform.</p>
-                    </div>
-                    <div class="fc rv d1" data-feature="roadmap" role="button" tabindex="0" aria-pressed="false">
-                        <div class="fc-ic"><i class="ph-fill dtv-icon ph-map-trifold"></i>️</div>
-                        <h3>Personalised Growth Roadmap</h3>
-                        <p>Step-by-step AI-generated career plan tailored to your skills, goals and timeline.</p>
-                    </div>
-                    <div class="fc rv d2" data-feature="alerts" role="button" tabindex="0" aria-pressed="false">
-                        <div class="fc-ic"><i class="ph-fill dtv-icon ph-bell"></i></div>
-                        <h3>Smart Career Alerts</h3>
-                        <p>Real-time market trend alerts — rising demand, new skills, obsolete roles — curated for your
-                            career.</p>
-                    </div>
-                    <div class="fc rv d3" data-feature="internship" role="button" tabindex="0" aria-pressed="false">
-                        <div class="fc-ic"><i class="ph-fill dtv-icon ph-briefcase"></i></div>
-                        <h3>Internship Recommendations</h3>
-                        <p>AI-matched internship and job opportunities with application strategies and preparation tips.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================
+             SECTION 8: FINAL CTA
+             ======================================================================== -->
+        <section id="cta" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-surface); border-top: 1px solid var(--dtv-border-default);">
+            <div class="dtv-container" style="text-align: center; max-width: 760px; margin: 0 auto;">
+                <h2 class="dtv-h1" style="margin-bottom: 1rem;">Start Building Your Living Digital Twin Today</h2>
+                <p class="dtv-lead" style="margin-bottom: 2.5rem;">Join students across India taking control of their cognitive potential, verified skills, and career clarity.</p>
+                
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <a href="/student-dashboard.html" class="dtv-btn dtv-btn-primary dtv-btn-lg">
+                        <i class="ph-bold dtv-icon ph-squares-four"></i> Launch Student Experience
+                    </a>
+                    <a href="/genesis" class="dtv-btn dtv-btn-secondary dtv-btn-lg">
+                        <i class="ph-bold dtv-icon ph-lightning" style="color: #F59E0B;"></i> Take 10-Min Diagnostic
+                    </a>
+                </div>
+                <p class="dtv-caption" style="margin-top: 1.25rem;">Free foundational tier available. No credit card required to begin.</p>
+            </div>
+        </section>
+
+        <!-- ========================================================================
+             SECTION 9: UNIFIED CLEAN FOOTER
+             ======================================================================== -->
+        <footer style="background: var(--dtv-bg-dark); color: var(--dtv-text-inverse-muted); padding: 4.5rem 0 2.5rem 0; border-top: 1px solid #1E293B;">
+            <div class="dtv-container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; margin-bottom: 3.5rem;">
+                    <!-- Col 1: Brand -->
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <img src="/img/dtv-logo.jpg" alt="DTV" width="34" height="34" style="border-radius: 8px;">
+                            <span style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">DigitalTwin Verse</span>
+                        </div>
+                        <p style="font-size: 0.875rem; line-height: 1.6; color: #94A3B8; margin-bottom: 1.5rem;">
+                            Empirical Student Intelligence, Adaptive Roadmaps, and Proof of Work for students, parents, and institutions.
                         </p>
-                    </div>
-                </div>
-                <div class="feature-detail open" id="feature-detail" aria-live="polite">
-                    <div class="fd-icon"><i class="ph-fill dtv-icon ph-brain"></i></div>
-                    <div class="fd-body">
-                        <h3>AI Career Simulation Engine</h3>
-                        <p>Predictive algorithms model thousands of trajectories based on your profile and live market
-                            data.</p>
-                        <div class="fd-pills">
-                            <span class="fd-pill">Trajectory comparisons</span>
-                            <span class="fd-pill">Live market signals</span>
-                            <span class="fd-pill">Decision-ready insights</span>
+                        <div style="font-size: 0.8125rem; color: #64748B;">
+                            by DTV Family • 2026
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-
-        <!-- AI CHAT SECTION -->
-        <section id="ai-section">
-            <div class="ai-wrap wrap">
-                <div class="rv">
-                    <p class="lbl">Multi-Agent AI System</p>
-                    <h2 class="ttl">Your Personal<br><span class="serif amb">Career AI Advisor</span> <span
-                            style="font-size: 0.5em; display:block; opacity: 0.8; margin-top: 5px;">| Best AI Career
-                            Counselor India</span></h2>
-                    <p class="desc">Powered by 4 specialised AI agents — Career Roadmap, Skill Gap, Market Alerts, and
-                        Internship — all coordinated by a Manager AI. Chat via text or voice.</p>
-
-                    <div class="dtv-multi-agent-graph">
-                        <div class="dtv-agent-node manager">
-                            <i class="ph-fill dtv-icon ph-brain"></i>
-                            <span class="dtv-agent-label">Manager</span>
-                        </div>
-                        <div class="dtv-agent-node specialist" style="--angle: 0deg;">
-                            <i class="ph-fill dtv-icon ph-map-trifold"></i>
-                            <span class="dtv-agent-label">Roadmap</span>
-                        </div>
-                        <div class="dtv-agent-node specialist" style="--angle: 90deg;">
-                            <i class="ph-fill dtv-icon ph-chart-bar"></i>
-                            <span class="dtv-agent-label">Skill Gap</span>
-                        </div>
-                        <div class="dtv-agent-node specialist" style="--angle: 180deg;">
-                            <i class="ph-fill dtv-icon ph-bell"></i>
-                            <span class="dtv-agent-label">Alerts</span>
-                        </div>
-                        <div class="dtv-agent-node specialist" style="--angle: 270deg;">
-                            <i class="ph-fill dtv-icon ph-briefcase"></i>
-                            <span class="dtv-agent-label">Internship</span>
-                        </div>
-                    </div>
-                    <div style="margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap;">
-
-                        <button class="btn btn-amb btn-sm"
-                            onclick="requireAuth(function(){togChat();setTimeout(()=>document.getElementById('cp-inp').focus(),300);})">Chat
-                            with
-                            AI →</button>
-                        <button class="btn btn-out btn-sm" onclick="requireAuth(startVoiceFromSection)"><i
-                                class="ph-fill dtv-icon ph-microphone"></i> Voice Chat</button>
-                    </div>
-                </div>
-                <div class="ai-preview rv d1">
-                    <div class="ai-header">
-                        <div class="ai-brand">
-                            <div class="ai-avatar"><i class="ph-fill dtv-icon ph-robot"></i></div>
-                            <div>
-                                <div class="ai-name">Career AI Advisor</div>
-                                <div class="ai-status"><span class="ai-dot"></span>4 Agents Active</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="ai-msgs" id="ai-preview-msgs">
-                        <div class="ai-bubble bot"><i class="ph-fill dtv-icon ph-hand-waving"></i> Hi! I'm your Digital
-                            Twin Verse Career Advisor. Tell me your
-                            education background and interests — I'll give you a personalised career plan, skill
-                            roadmap, and internship suggestions.</div>
-                        <div class="ai-bubble user">I'm a 2nd year B.Tech CSE student interested in AI and Data Science.
-                        </div>
-                        <div class="ai-bubble bot">Great profile! <i class="ph-fill dtv-icon ph-target"></i> Based on
-                            your background, here's what I
-                            recommend:<br><br><i class="ph-fill dtv-icon ph-map-pin"></i> <strong>Top Career
-                                Path:</strong> AI/ML Engineer (₹12–50 LPA)<br><i
-                                class="ph-fill dtv-icon ph-chart-bar"></i>
-                            <strong>Skill Gaps:</strong> MLOps, LLMs, System Design<br><i
-                                class="ph-fill dtv-icon ph-briefcase"></i> <strong>Next Step:</strong>
-                            Apply for AI internships on Internshala &amp; LinkedIn<br><br>Want the full 3-year roadmap?
-                        </div>
-                    </div>
-                    <div class="ai-input-row">
-                        <input class="fi" placeholder="Type your question here or click the button above…" readonly=""
-                            onclick="requireAuth(togChat)">
-                        <button class="ai-send" onclick="requireAuth(togChat)">➤</button>
-                        <button class="ai-voice-btn"
-                            onclick="requireAuth(function(){togChat();setTimeout(()=>togVoice(),300);})"><i
-                                class="ph-fill dtv-icon ph-microphone"></i></button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ACHIEVEMENT ANALYZER PROMO SECTION -->
-        <section id="analyzer-promo" class="sec surf2" style="background: #FFFFFF;" data-workspace="public">
-            <div class="wrap">
-                <div class="rv analyzer-grid">
+                    <!-- Col 2: Student Platform -->
                     <div>
-                        <p class="lbl">New Feature</p>
-                        <h2 class="ttl">Upload Your Achievements.<br><span class="ttl-serif amb">Get Your
-                                Roadmap.</span></h2>
-                        <p class="desc">Our AI-powered Achievement Analyzer reads your resume, certificates, CGPA, and
-                            skills — then generates a personalised, step-by-step career roadmap with a confidence score,
-                            skill gap analysis, and internship suggestions.</p>
-                        <div style="display:flex;flex-direction:column;gap:.65rem;margin:1.5rem 0 2rem;">
-                            <div style="display:flex;align-items:center;gap:.7rem;font-size:.84rem;color:var(--mu);">
-                                <span
-                                    style="width:22px;height:22px;border-radius:6px;background:rgba(167,139,250,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;"><i
-                                        class="ph-fill dtv-icon ph-upload-simple"></i></span>
-                                <span>Drag &amp; drop your resume, certs and projects</span>
-                            </div>
-                            <div style="display:flex;align-items:center;gap:.7rem;font-size:.84rem;color:var(--mu);">
-                                <span
-                                    style="width:22px;height:22px;border-radius:6px;background:rgba(79,142,247,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;"><i
-                                        class="ph-fill dtv-icon ph-brain"></i></span>
-                                <span>AI analyses your profile and generates a personalized dashboard</span>
-                            </div>
-                            <div style="display:flex;align-items:center;gap:.7rem;font-size:.84rem;color:var(--mu);">
-                                <span
-                                    style="width:22px;height:22px;border-radius:6px;background:rgba(34,211,153,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;"><i
-                                        class="ph-fill dtv-icon ph-file-text"></i></span>
-                                <span>Download a full colorful PDF report with your roadmap</span>
-                            </div>
-                        </div>
-                        <button type="button" onclick="openAnalyzer()" class="btn btn-amb"
-                            style="display:inline-flex;align-items:center;gap:.5rem;text-decoration:none; cursor:pointer;"><i
-                                class="ph-fill dtv-icon ph-rocket"></i>
-                            Launch Achievement Analyzer →</button>
+                        <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #F8FAFC; margin-bottom: 1.25rem;">Student Platform</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/student-dashboard.html" style="color: #94A3B8; text-decoration: none;">Student Dashboard</a></li>
+                            <li><a href="/genesis" style="color: #94A3B8; text-decoration: none;">Genesis Diagnostic</a></li>
+                            <li><a href="/student-dashboard.html#skills-section" style="color: #94A3B8; text-decoration: none;">Skill Gap Radar</a></li>
+                            <li><a href="/student-dashboard.html#learning-section" style="color: #94A3B8; text-decoration: none;">Learning Roadmap</a></li>
+                            <li><a href="/student-portfolio" style="color: #94A3B8; text-decoration: none;">Proof of Work Portfolio</a></li>
+                            <li><a href="/capacity-connect" style="color: #94A3B8; text-decoration: none;">Opportunity Matching</a></li>
+                        </ul>
                     </div>
-                    <div class="analyzer-card">
-                        <div
-                            style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue,#2a7de1),var(--purple,#7b2fff));">
-                        </div>
-                        <div
-                            style="font-size:.7rem;font-weight:700;letter-spacing:.14em;color:var(--mu);text-transform:uppercase;margin-bottom:1.2rem;">
-                            AI Analysis Preview</div>
-                        <div style="display:flex;flex-direction:column;gap:.8rem;">
-                            <div class="glass-stat"><span style="font-size:.85rem;font-weight:600;color:var(--wh2);">AI
-                                    Confidence Score</span><strong style="font-size:1.3rem;color:#34d399;">87%</strong>
-                            </div>
-                            <div class="glass-stat"><span
-                                    style="font-size:.85rem;font-weight:600;color:var(--wh2);">Best Career
-                                    Match</span><strong style="font-size:.85rem;color:var(--blue2,#5ba3f5);">AI/ML
-                                    Engineer</strong></div>
-                            <div
-                                style="padding:.75rem 1rem;background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.15);border-radius:10px;">
-                                <div style="font-size:.72rem;font-weight:700;color:var(--mu);margin-bottom:.4rem;">
-                                    ROADMAP PHASES</div>
-                                <div class="glass-tags">
-                                    <span class="glass-tag"
-                                        style="background:rgba(79,142,247,.15);border-color:rgba(79,142,247,.25);color:#93c5fd;">Foundation</span>
-                                    <span class="glass-tag"
-                                        style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.25);color:#c4b5fd;">Specialise</span>
-                                    <span class="glass-tag"
-                                        style="background:rgba(34,211,153,.1);border-color:rgba(34,211,153,.2);color:#6ee7b7;">Internship</span>
-                                    <span class="glass-tag"
-                                        style="background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.2);color:#fde68a;">Job
-                                        Ready</span>
-                                </div>
-                            </div>
-                            <div style="text-align:center;margin-top:.3rem;">
-                                <button type="button" onclick="openAnalyzer()" class="btn-reset"
-                                    style="font-size:.78rem;color:var(--amb,#e88c2a);font-weight:600;text-decoration:none; cursor:pointer;">Analyze
-                                    my profile → </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- CAREER DASHBOARD -->
-        <section id="dashboard" class="sec surf" data-workspace="auth">
-            <div class="wrap">
-                <div class="rv career-explorer-head">
+                    <!-- Col 3: Journeys & Solutions -->
                     <div>
-                        <p class="lbl">Career Explorer</p>
-                        <h2 class="ttl">Explore 10000+ Career Paths<br><span class="serif">with Your Personal
-                                Dashboard</span> <span
-                                style="font-size: 0.5em; display:block; opacity: 0.8; margin-top: 5px;">| AI Career Test
-                                for Students</span></h2>
-                        <p class="desc">Browse, filter, search, and track 10000+ authentic, cutting-edge, and emerging
-                            career opportunities. Save your skill progress, write notes, and build your personalised
-                            roadmap — all saved locally on your device.</p>
-                    </div>
-                    <button class="career-toggle" id="career-toggle"
-                        onclick="requirePremiumFrontend(toggleCareerExplorer)" aria-expanded="false"
-                        aria-controls="career-explorer-body">
-                        <span class="career-toggle-text">Open Career Explorer</span>
-                        <span class="career-toggle-icon">▾</span>
-                    </button>
-                </div>
-                <div class="career-explorer-body" id="career-explorer-body" aria-hidden="true">
-                    <!-- Session restore banner -->
-                    <div class="restore-banner" id="restore-banner">
-                        <span><i class="ph-fill dtv-icon ph-folder"></i> You have a <strong>saved session</strong> from
-                            a previous visit. Want to restore your
-                            progress?</span>
-                        <div style="display:flex;gap:.5rem;align-items:center;">
-                            <button class="restore-btn" onclick="restoreSession()">Restore</button>
-                            <button class="restore-dismiss" onclick="dismissRestore()" title="Dismiss">✕</button>
-                        </div>
-                    </div>
-                    <!-- Overall progress overview -->
-                    <div class="dash-overall rv" id="dash-overall">
-                        <div class="dash-ov-stat">
-                            <div class="dash-ov-n" id="ov-careers">0</div>
-                            <div class="dash-ov-l">Careers Explored</div>
-                        </div>
-                        <div class="dash-ov-stat">
-                            <div class="dash-ov-n" id="ov-skills">0</div>
-                            <div class="dash-ov-l">Skills Learned</div>
-                        </div>
-                        <div class="dash-ov-stat">
-                            <div class="dash-ov-n" id="ov-notes">0</div>
-                            <div class="dash-ov-l">Notes Saved</div>
-                        </div>
-                        <div class="dash-ov-bar">
-                            <label><span>Overall Progress</span><span id="ov-pct">0%</span></label>
-                            <div class="ov-bar-track">
-                                <div class="ov-bar-fill" id="ov-fill" style="width:0%"></div>
-                            </div>
-                        </div>
+                        <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #F8FAFC; margin-bottom: 1.25rem;">Journeys &amp; Solutions</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/student-dashboard.html?segment=junior" style="color: #94A3B8; text-decoration: none;">DTV Junior (Classes 5–8)</a></li>
+                            <li><a href="/student-dashboard.html?segment=school" style="color: #94A3B8; text-decoration: none;">DTV School (Classes 9–10)</a></li>
+                            <li><a href="/student-dashboard.html?segment=career" style="color: #94A3B8; text-decoration: none;">DTV Career (Classes 11–12)</a></li>
+                            <li><a href="/student-dashboard.html?segment=professional" style="color: #94A3B8; text-decoration: none;">DTV Professional (College)</a></li>
+                            <li><a href="/parent" style="color: #94A3B8; text-decoration: none;">Parent Portal</a></li>
+                            <li><a href="/institutions" style="color: #94A3B8; text-decoration: none;">For Colleges &amp; Schools</a></li>
+                        </ul>
                     </div>
 
-                    <!-- Dynamic Search & Category Filters -->
-                    <div class="dash-controls rv">
-                        <div class="search-box">
-                            <span class="search-icon" aria-hidden="true"><i
-                                    class="ph-fill dtv-icon ph-magnifying-glass"></i></span>
-                            <input type="text" id="career-search" class="fi search-input"
-                                placeholder="Search careers (e.g. UPSC, Software Developer, MBA, CA...)"
-                                oninput="handleSearchCareer(this.value)" aria-label="Search Careers">
-                            <button class="search-clear" id="search-clear" onclick="clearSearchCareer()"
-                                aria-label="Clear Search" style="display:none;">✕</button>
-                        </div>
-                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                            <select id="filter-salary" class="fi" onchange="filterCareersSalary(this.value)"
-                                style="width: auto; background: #FFFFFF; border: 1px solid var(--dtv-border-default); color: var(--dtv-text-primary); font-size: 0.85rem; padding: 0 1rem; border-radius: 6px; height: 42px;">
-                                <option value="all"><i class="ph-fill dtv-icon ph-money"></i> All Salary Tiers</option>
-                                <option value="high"><i class="ph-fill dtv-icon ph-fire"></i> High Paying (&gt;15 LPA)
-                                </option>
-                                <option value="mid">⚡ Mid-Tier (6-15 LPA)</option>
-                                <option value="entry"><i class="ph-fill dtv-icon ph-plant"></i> Entry-Level (&lt;6 LPA)
-                                </option>
-                            </select>
-                            <select id="filter-remote" class="fi" onchange="filterCareersRemote(this.value)"
-                                style="width: auto; background: #FFFFFF; border: 1px solid var(--dtv-border-default); color: var(--dtv-text-primary); font-size: 0.85rem; padding: 0 1rem; border-radius: 6px; height: 42px;">
-                                <option value="all"><i class="ph-fill dtv-icon ph-globe"></i> Any Work Mode</option>
-                                <option value="remote"><i class="ph-fill dtv-icon ph-house"></i> Remote Friendly
-                                </option>
-                                <option value="growth"><i class="ph-fill dtv-icon ph-trend-up"></i> High Growth Rate
-                                </option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Category Filters -->
-                    <div class="dash-controls rv" style="margin-top: 0.5rem; padding-top: 0;">
-                        <div class="dash-filters" style="width: 100%;">
-                            <button class="df on" onclick="filterCareer(this,'all')">All Careers</button>
-                            <button class="df" id="btn-rec-for-me" onclick="filterCareer(this,'recommended')"
-                                style="background: linear-gradient(90deg, rgba(232, 140, 42, 0.1), rgba(245, 158, 11, 0.15)) !important; border: 1px solid rgba(245, 158, 11, 0.3) !important; color: #f59e0b !important; font-weight: 700;">✨
-                                Recommended for Me</button>
-                            <button class="df" onclick="filterCareer(this,'Technology &amp; IT')">Technology</button>
-                            <button class="df" onclick="filterCareer(this,'Business &amp; Management')">Business &amp;
-                                Management</button>
-                            <button class="df" onclick="filterCareer(this,'Creative &amp; Design')">Creative</button>
-                            <button class="df"
-                                onclick="filterCareer(this,'Engineering &amp; Hardware')">Engineering</button>
-                            <button class="df"
-                                onclick="filterCareer(this,'Healthcare &amp; Medicine')">Healthcare</button>
-                            <button class="df" onclick="filterCareer(this,'Government, Law &amp; Defense')">Govt &amp;
-                                Law</button>
-                            <button class="df" onclick="filterCareer(this,'Science &amp; Research')">Science &amp;
-                                Research</button>
-                            <button class="df"
-                                onclick="filterCareer(this,'Education &amp; Coaching')">Education</button>
-                            <button class="df" onclick="filterCareer(this,'Emerging &amp; Diverse Fields')">Emerging
-                                Fields</button>
-                        </div>
-                    </div>
-
-                    <div class="career-grid rv" id="career-grid" role="region" aria-label="Career Opportunities"></div>
-                    <div class="career-detail" id="career-detail" role="region" aria-live="polite"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- MARKET -->
-        <section id="mkt" class="sec" data-workspace="public">
-            <div class="wrap grid2">
-                <div class="mgrid rv">
-                    <div class="mc"><span class="mc-big">1.5 Billion</span>
-                        <p>Global student population — an unprecedented opportunity for AI-driven career guidance at
-                            scale.</p>
-                    </div>
-                    <div class="mc"><span class="mc-big">350 Million</span>
-                        <p>Students in India alone face critical decisions with limited personalised support.</p>
-                    </div>
-                    <div class="mc"><span class="mc-big">8x</span>
-                        <p>Projected revenue growth over 3 years, powered by premium subscriptions and B2B partnerships.
-                        </p>
-                    </div>
-                </div>
-                <div class="rv d1">
-                    <p class="lbl">Market Opportunity</p>
-                    <h2 class="ttl">Massive Market.<br>Perfect Timing.</h2>
-                    <p class="desc">AI adoption in education is accelerating. We are building the right solution at
-                        exactly the right moment — for India and the world.</p>
-                    <br><br>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ROADMAP -->
-        <section id="road" class="sec surf" style="text-align:center;" data-workspace="public">
-            <div class="wrap">
-                <div class="rv">
-                    <p class="lbl" style="justify-content:center;">Our Journey</p>
-                    <h2 class="ttl">From Concept to Global Impact</h2>
-                    <p class="desc" style="text-align:center;margin:0 auto;">Each milestone brings us closer to
-                        empowering 1 billion students worldwide.</p>
-                </div>
-                <div class="rtracks rv">
-                    <div class="ri">
-                        <div class="ri-ph">Phase 01</div>
-                        <h4>AI Model Development</h4>
-                    </div>
-                    <div class="ri">
-                        <div class="ri-ph">Phase 02</div>
-                        <h4>University Pilots</h4>
-                    </div>
-                    <div class="ri">
-                        <div class="ri-ph">Phase 03</div>
-                        <h4>Platform Launch</h4>
-                    </div>
-                    <div class="ri now">
-                        <div class="ri-ph">Phase 04</div>
-                        <h4>User Scaling</h4>
-                    </div>
-                    <div class="ri">
-                        <div class="ri-ph">Phase 05</div>
-                        <h4>Global Expansion</h4>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- REVIEWS -->
-        <section id="rev" class="sec" data-workspace="public">
-            <div class="wrap">
-                <div class="rev-top rv">
+                    <!-- Col 4: Resources & Legal -->
                     <div>
-                        <p class="lbl">What People Say</p>
-                        <h2 class="ttl">Early Supporters<br>Are Excited</h2>
-                    </div>
-                    <div class="rscore-box">
-                        <div class="rbig">4.9</div>
-                        <div>
-                            <div class="rstars">★★★★★</div>
-                            <div class="rct">Early community rating</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="rgrid">
-                    <div class="rvc rv d1">
-                        <div class="rvc-st">★★★★★</div>
-                        <p class="rvc-tx">"This is exactly what I needed in Class 12. If this had existed, I would never
-                            have wasted 2 years in the wrong course."</p>
-                        <div class="rvc-u">
-                            <div class="rav" style="background:linear-gradient(135deg,#2a7de1,#5ba3f5);">A</div>
-                            <div>
-                                <div class="rnm">Arjun Mehta</div>
-                                <div class="rrl">B.Tech Student, Delhi</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="rvc rv d2">
-                        <div class="rvc-st">★★★★★</div>
-                        <p class="rvc-tx">"The AI advisor gave me a career plan in minutes — more personalised than any
-                            counsellor I've spoken to. The what-if scenarios are brilliant."</p>
-                        <div class="rvc-u">
-                            <div class="rav" style="background:linear-gradient(135deg,#e88c2a,#f5a94e);">P</div>
-                            <div>
-                                <div class="rnm">Priya Sharma</div>
-                                <div class="rrl">Career Counsellor, Mumbai</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="rvc rv d3">
-                        <div class="rvc-st">★★★★☆</div>
-                        <p class="rvc-tx">"Explored 12 career paths in one afternoon. The dashboard with skill tracking
-                            is genuinely useful — I check it weekly now."</p>
-                        <div class="rvc-u">
-                            <div class="rav" style="background:linear-gradient(135deg,#1a7a4a,#2aad6a);">R</div>
-                            <div>
-                                <div class="rnm">Rohit Verma</div>
-                                <div class="rrl">Commerce Student, Jaipur</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="write-box rv">
-                    <h3>Share Your Experience</h3>
-                    <p>Your feedback helps us build better and inspires other students to take the right step.</p>
-                    <!-- Primary fields -->
-                    <div class="wg">
-                        <div class="fg"><label>Your Name *</label><input class="fi" id="rn" type="text"
-                                placeholder="e.g. Arjun Sharma"></div>
-                        <div class="fg"><label>Your Role *</label>
-                            <select class="fs" id="rr" onchange="togOtherRole(this)">
-                                <option value="" disabled="" selected="">Select role…</option>
-                                <option>School Student (Class 9–12)</option>
-                                <option>Undergraduate Student</option>
-                                <option>Postgraduate Student</option>
-                                <option>Parent</option>
-                                <option>Career Counsellor / Teacher</option>
-                                <option>Other</option>
-                            </select>
-                            <div id="rr-other-wrap"><input class="fi" id="rr-other" type="text"
-                                    placeholder="Please specify your role…" style="margin-top:.4rem;"></div>
-                        </div>
-                        <div class="fg full"><label>Rating *</label>
-                            <div class="star-r" id="strow">
-                                <button type="button" class="sb" onclick="setStar(1)" onmouseover="hoverStar(1)" onmouseout="leaveStar()">★</button>
-<button type="button" class="sb" onclick="setStar(2)" onmouseover="hoverStar(2)" onmouseout="leaveStar()">★</button>
-<button type="button" class="sb" onclick="setStar(3)" onmouseover="hoverStar(3)" onmouseout="leaveStar()">★</button>
-<button type="button" class="sb" onclick="setStar(4)" onmouseover="hoverStar(4)" onmouseout="leaveStar()">★</button>
-<button type="button" class="sb" onclick="setStar(5)" onmouseover="hoverStar(5)" onmouseout="leaveStar()">★</button>
-<script>
-    function hoverStar(n) {
-        const stars = document.querySelectorAll('.sb');
-        stars.forEach((s, i) => {
-            if (i < n) s.classList.add('hover-lit');
-            else s.classList.remove('hover-lit');
-        });
-    }
-    function leaveStar() {
-        document.querySelectorAll('.sb').forEach(s => s.classList.remove('hover-lit'));
-    }
-</script>\n                            </div>
-                        </div>
-                        <div class="fg full"><label>Your Review *</label><textarea class="ft" id="rt" rows="3"
-                                placeholder="Share your experience with Digital Twin Verse for Students…"></textarea>
-                        </div>
-                    </div>
-                    <!-- Contact fields (at least one required) -->
-                    <div class="rev-extra">
-                        <div class="fg">
-                            <label>Email <span style="color:var(--mu);font-weight:400;">(optional)</span></label>
-                            <input class="fi" id="rev-email" type="email" placeholder="you@email.com">
-                        </div>
-                        <div class="fg">
-                            <label>Phone <span style="color:var(--mu);font-weight:400;">(optional)</span></label>
-                            <input class="fi" id="rev-phone" type="tel" placeholder="+91 XXXXXXXXXX">
-                        </div>
-                        <div class="full contact-note" id="contact-note">* Provide at least one — email or phone
-                            (required).</div>
-                        <!-- Strict validation error note — shown when both are empty -->
-                        <div class="contact-required-note full" id="contact-req-note">
-                            🚫 Enter the mandatory credentials — email or phone is required.
-                        </div>
-                        <!-- WhatsApp Community -->
-                        <div class="full">
-                            <div class="wa-opt">
-                                <input type="checkbox" id="rev-wa" name="rev-wa">
-                                <label for="rev-wa"><strong>Join our WhatsApp Community</strong> — Get career updates,
-                                    guidance, and be part of India's biggest student career network. (Optional)</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:.9rem;margin-top:1.2rem;">
-                        <button class="rev-btn" onclick="postReview()">Post My Review →</button>
-                        <div class="rev-ok" id="rev-ok"><span>✅</span>Your review has been posted. Thank you!</div>
-                    </div>
-                </div>
-                <div id="urlist"></div>
-            </div>
-        </section>
-
-
-
-        <!-- LATEST CAREER BLOGS -->
-        <section id="latest-blogs" class="sec surf" data-workspace="public">
-            <style>
-                .blog-card {
-                    display: flex;
-                    flex-direction: column;
-                    background: rgba(15, 23, 42, 0.05);
-                    border-radius: 16px;
-                    overflow: hidden;
-                    border: 1px solid rgba(15, 23, 42, 0.1);
-                    transition: transform 0.3s ease, border-color 0.3s;
-                    text-decoration: none;
-                    color: inherit;
-                    height: 100%;
-                }
-
-                .blog-card:hover {
-                    transform: translateY(-8px);
-                    border-color: rgba(15, 23, 42, 0.1);
-                    ;
-                }
-
-                .blog-card img {
-                    width: 100%;
-                    height: 220px;
-                    object-fit: cover;
-                    transition: transform 0.5s;
-                    display: block;
-                }
-
-                .blog-card:hover img {
-                    transform: scale(1.05);
-                }
-
-                .blog-card-content {
-                    padding: 1.8rem;
-                    display: flex;
-                    flex-direction: column;
-                    flex: 1;
-                }
-            </style>
-            <div class="wrap">
-                <div class="rv text-center" style="text-align: center; max-width: 850px; margin: 0 auto 3.5rem;">
-                    <p class="lbl" style="justify-content: center;">Latest Career Blogs</p>
-                    <h2 class="ttl">Stay Updated with DTV</h2>
-                    <p class="desc" style="margin: 0 auto;">Explore AI-powered career guidance, education insights,
-                        career planning, future jobs, student success tips and Digital Twin technology.</p>
-                </div>
-                <div id="home-blog-grid" class="grid2 rv"
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem;">
-                    <!-- JS will inject blogs here -->
-                </div>
-                <div class="rv text-center" style="text-align: center; margin-top: 3.5rem;">
-                    <button class="so-btn" onclick="window.location.href='/blog'"
-                        style="width: auto; padding: 1rem 2.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">Explore
-                        All Blogs →</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- WHY DIGITAL TWIN VERSE -->
-        <section id="why-dtv" class="sec surf" data-workspace="public">
-            <div class="wrap">
-                <div class="rv text-center" style="text-align: center; max-width: 850px; margin: 0 auto 3.5rem;">
-                    <p class="lbl" style="justify-content: center;">Comprehensive Learning Ecosystem</p>
-                    <h2 class="ttl">Why Digital Twin Verse? <span
-                            style="font-size: 0.5em; display:block; opacity: 0.8; margin-top: 5px;">| AI Career Guidance
-                            System for Schools</span></h2>
-                    <p class="desc" style="margin: 0 auto;">More than an AI platform—your complete digital learning
-                        ecosystem for academic success, career growth, and future-ready skills.</p>
-                </div>
-                <div class="carousel-scroll-container" id="feature-orbital-wrapper" style="overflow:visible;">
-<style>
-.orbital-container { width: 800px; height: 800px; position: relative; margin: 0 auto; }
-.orbital-item { width: 220px; height: 180px; margin-left: -110px; margin-top: -90px; position: absolute; left: 50%; top: 50%; transition: z-index 0s; z-index: 1; }
-.orbital-item:hover { z-index: 9999 !important; }
-.orbital-spinner:hover, .orbital-spinner:hover .orbital-item > div { animation-play-state: paused !important; }
-.PremiumCard { padding: 1.5rem 1rem; justify-content: flex-start; height: 100%; transition: all 0.3s ease; background: var(--dtv-bg-raised); border-radius: 20px; border: 1px solid var(--dtv-border-default); }
-.PremiumCard:hover .hover-desc { display: block !important; margin-top: 10px; }
-.PremiumCard:hover { height: auto; min-height: 250px; position: absolute; width: 320px; left: -50px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); z-index: 9999; }
-#feature-orbital-wrapper::-webkit-scrollbar { display: none; }
-</style>
-
-<div class="orbital-container" id="feature-orbital">
-    <div class="orbital-center">
-        <img src="/img/dtv-logo.jpg" alt="DTV">
-    </div>
-    <div class="orbital-track"></div>
-    <div class="orbital-spinner" style="position:absolute; inset:0; animation: orbitalSpin 60s linear infinite;">
-
-        <div class="orbital-item" style="transform: rotate(0deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-0deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path
-                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-                                        </path>
-                                        <path d="M2 12h20"></path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">What Digital Twin Verse Is</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Digital Twin Verse is a revolutionary educational technology platform designed to
-                                    create a dynamic digital replica of a student's academic profile, skills, and
-                                    ambitions. By leveraging advanced artificial intelligence, Digital Twin Verse
-                                    mirrors real-world career pathways, allowing learners to simulate their future
-                                    before taking critical real-life steps.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(45deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-45deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <path
-                                            d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
-                                        </path>
-                                        <path
-                                            d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
-                                        </path>
-                                        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
-                                        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">Why Students Should Use It</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Navigating today's hyper-competitive academic landscape requires more than just
-                                    traditional textbooks. With Digital Twin Verse, learners eliminate the guesswork of
-                                    course selection and career alignment. By exploring over 10000+ simulated career
-                                    options, students can experiment with different professional futures and identify
-                                    true strengths.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(90deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-90deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <path
-                                            d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z">
-                                        </path>
-                                        <path
-                                            d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z">
-                                        </path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">How AI Improves Learning</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Artificial intelligence acts as an exceptionally intuitive, 24/7 personal mentor. Our
-                                    AI Career Advisor continuously tracks student engagement, analyzes academic
-                                    performance, and identifies knowledge gaps. Rather than providing generic advice,
-                                    the AI crafts personalized learning interventions and recommends adaptive study
-                                    routines.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(135deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-135deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <circle cx="12" cy="12" r="6"></circle>
-                                        <circle cx="12" cy="12" r="2"></circle>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">Expert Career Guidance</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Digital Twin Verse reinvents career guidance by offering immersive, cutting-edge
-                                    career exploration powered by predictive modeling. Students can evaluate job demand
-                                    growth, salary projections, and mandatory prerequisite skills for emerging fields
-                                    like artificial intelligence, aerospace, and biotechnology.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(180deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-180deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="9" cy="7" r="4"></circle>
-                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">Active Parent Involvement</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Digital Twin Verse features a highly secure, dedicated Parent Portal that bridges the
-                                    communication gap between parents and children. Parents gain access to real-time
-                                    analytics, behavioral AI profiles, and proactive alerts. This ensures parents remain
-                                    aligned with their child's goals.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(225deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-225deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <path
-                                            d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2">
-                                        </path>
-                                        <path d="M18 14h-8"></path>
-                                        <path d="M15 18h-5"></path>
-                                        <path d="M10 6h8v4h-8V6Z"></path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">School Collaboration</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Digital Twin Verse actively partners with schools, colleges, and educational
-                                    institutions to enrich standard curricula with practical, future-ready skills. By
-                                    combining institutional academic rigor with our advanced AI behavioral analysis,
-                                    educators can monitor cohort performance.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(270deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-270deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                                        <path d="M3 9h18"></path>
-                                        <path d="M9 21V9"></path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">Continuous Skill Tracking</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Forget standard report cards. Our dynamic skill-tree visualizer maps your
-                                    micro-competencies in real time. Whether you learn Python, master public speaking,
-                                    or improve emotional intelligence, the AI tracks and grades your progress, creating
-                                    a living resume of your capabilities.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-        <div class="orbital-item" style="transform: rotate(315deg) translate(360px);">
-            <div style="animation: orbitalSpinReverse 60s linear infinite; width:100%; height:100%;">
-                <div style="transform: rotate(-315deg); width:100%; height:100%;">
-                    <div class="PremiumCard">
-                        <div class="icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" class="premium-svg">
-                                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-                                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-                                        <path d="M4 22h16"></path>
-                                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-                                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-                                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-                                    </svg>
-                        </div>
-                        <h3 style="font-size:1.1rem; line-height:1.2;">Gamified Rewards</h3>
-                        <p style="font-size:0.85rem; display:none;" class="hover-desc">Learning shouldn't be boring! Complete career simulations, pass AI assessments, and
-                                    climb the Leaderboard. Earn XP points and exclusive digital badges that prove you're
-                                    mastering the skills of tomorrow while keeping your motivation at an all-time high.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    
-    </div>
-</div>
-
-</div>
-
-<!-- Unexpected Touch: Dynamic Progress Bar -->
-                <div class="carousel-progress-container"
-                    style="max-width: 300px; margin: 2rem auto 0 auto; height: 4px; background: rgba(15, 23, 42, 0.1); border-radius: 4px; overflow: hidden;">
-                    <div id="carousel-progress"
-                        style="height: 100%; width: 0%; background: var(--grad-main, #d946ef); transition: width 0.1s linear;">
+                        <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #F8FAFC; margin-bottom: 1.25rem;">Resources &amp; Trust</h4>
+                        <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/blog" style="color: #94A3B8; text-decoration: none;">Blog &amp; Knowledge Base</a></li>
+                            <li><a href="/leaderboard.html" style="color: #94A3B8; text-decoration: none;">Weekly Leaderboard</a></li>
+                            <li><a href="/privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a></li>
+                            <li><a href="/terms.html" style="color: #94A3B8; text-decoration: none;">Terms of Service</a></li>
+                            <li><a href="/contact" style="color: #94A3B8; text-decoration: none;">Contact &amp; Support</a></li>
+                        </ul>
                     </div>
                 </div>
 
-                <script>
-                    // Spotlight Effect
-                    function handleSpotlight(e, card) {
-                        const rect = card.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        card.style.setProperty('--mouseX', `${x}px`);
-                        card.style.setProperty('--mouseY', `${y}px`);
-                    }
-
-                    // Smart Auto-Scroll for Carousel
-                    document.addEventListener("DOMContentLoaded", () => {
-                        const carousel = document.getElementById("feature-carousel");
-                        const progressBar = document.getElementById("carousel-progress");
-                        if (!carousel) return;
-
-                        let isPaused = false;
-                        const cardWidth = 340; // card width (320) + gap (20)
-
-                        // Using requestAnimationFrame for buttery smooth progress bar
-                        let startTime = performance.now();
-                        const DURATION = 3000; // 3 seconds
-
-                        function animationLoop(currentTime) {
-                            // Check if ANY card is opened (flipped)
-                            const isCardFlipped = carousel.querySelector('.flipped') !== null;
-
-                            if (isPaused || isCardFlipped) {
-                                // Reset timer so it doesn't instantly skip when unpaused
-                                startTime = currentTime;
-                                progressBar.style.background = '#ef4444'; // Red when paused
-                                requestAnimationFrame(animationLoop);
-                                return;
-                            }
-
-                            progressBar.style.background = 'var(--grad-main, #d946ef)';
-
-                            let elapsed = currentTime - startTime;
-                            let progressPercent = (elapsed / DURATION) * 100;
-
-                            if (progressPercent >= 100) {
-                                // Time to scroll
-                                const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-                                if (carousel.scrollLeft >= maxScroll - 10) {
-                                    carousel.scrollTo({ left: 0, behavior: 'smooth' });
-                                } else {
-                                    carousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
-                                }
-                                startTime = currentTime;
-                                progressPercent = 0;
-                            }
-
-                            progressBar.style.width = progressPercent + '%';
-
-                            requestAnimationFrame(animationLoop);
-                        }
-
-                        // Start animation loop
-                        requestAnimationFrame(animationLoop);
-
-                        // Pause on hover
-                        carousel.addEventListener("mouseenter", () => isPaused = true);
-                        carousel.addEventListener("mouseleave", () => isPaused = false);
-
-                        // On touch devices, mouseenter/leave don't work the same, 
-                        // but they tap to read (which adds .flipped), which is covered by isCardFlipped!
-                    });
-                </script>
-            </div>
-        </section>
-
-
-
-        <!-- FOOTER -->
-        <footer>
-            <div class="footer-top wrap">
-                <div class="ft-brand">
-                    <div class="logo" onclick="goHome()" style="margin-bottom:.9rem;">
-                        <img src="/img/dtv-logo.jpg" alt="DTV" loading="lazy" width="36" height="36"
-                            style="width:36px; height:36px; border-radius:8px;">
-                        <div>
-                            <div class="logo-text">Digital<em>Twin Verse</em></div>
-                            <div class="logo-sub">by DTV Family</div>
-                        </div>
+                <div style="border-top: 1px solid #1E293B; padding-top: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.8125rem; color: #64748B;">
+                    <div>&copy; 2026 Digital Twin Verse. All rights reserved.</div>
+                    <div style="display: flex; gap: 1.5rem;">
+                        <a href="/privacy.html" style="color: #64748B; text-decoration: none;">Privacy</a>
+                        <a href="/terms.html" style="color: #64748B; text-decoration: none;">Terms</a>
+                        <a href="/security" style="color: #64748B; text-decoration: none;">Security Safeguards</a>
                     </div>
-                    <p>India's first AI-powered career simulation platform — helping students predict, explore, and
-                        decide their future with confidence. Built with ❤ by DTV Family.</p>
-                    <div class="ft-social" style="margin-top:1.1rem;">
-                        <a class="fsoc" href="https://wa.me/917520119837" target="_blank" title="WhatsApp"><i
-                                class="ph-fill dtv-icon ph-chat-circle-text"></i></a>
-                        <a class="fsoc" href="mailto:digitaltwinverse@gmail.com" title="Email">✉ </a>
-                        <a class="fsoc" href="https://www.linkedin.com/in/digital-twin-verse-b87055403" target="_blank"
-                            title="LinkedIn (Company)" style="font-weight:bold; font-family:sans-serif;">in</a>
-                        <a class="fsoc" href="https://www.linkedin.com/in/kumar-kartikey-74626b3a5" target="_blank"
-                            title="LinkedIn (Founder)" style="font-weight:bold; font-family:sans-serif;">in</a>
-                    </div>
-                </div>
-                <div class="ft-col">
-                    <h4>Platform</h4>
-                    <a href="/student-dashboard.html">Student Dashboard</a>
-                    <a href="/student-dashboard.html#skills-section">Skill Gap Analysis</a>
-                    <a href="/student-dashboard.html#learning-section">Adaptive Roadmaps</a>
-                    <a href="/student-dashboard.html#projects-section">Projects &amp; Portfolio</a>
-                    <a href="/student-dashboard.html#growth-section">Growth Intelligence</a>
-                    <a href="/capacity-connect.html">Opportunity Matching</a>
-                    <a href="#intelligence-engine">Intelligence Engine</a>
-                    <a href="#student-journeys">Four Student Journeys</a>
-                    <a href="/parent">Parent Portal</a>
-                    <a href="/institutions">For Colleges &amp; B2B</a>
-                </div>
-                <div class="ft-col">
-                    <h4>Company</h4>
-                    <a href="/founder/kumar-kartikey" style="color:var(--wh2);">Meet the Founder</a>
-                    <a href="/team" style="color:var(--wh2);">About the Team</a>
-                    <a href="#rev" data-workspace="public">Reviews</a>
-                    <a href="#" onclick="openSignupPage(); return false;">Get Early Access</a>
-                </div>
-                <div class="ft-col">
-                    <h4>Contact Us</h4>
-                    <div class="ft-contact-item"><span class="ft-contact-icon">✉</span><a
-                            href="mailto:digitaltwinverse@gmail.com">digitaltwinverse@gmail.com</a></div>
-                    <div class="ft-contact-item"><span class="ft-contact-icon">✉</span><a
-                            href="mailto:supportdigitaltwinverse@gmail.com">supportdigitaltwinverse@gmail.com</a></div>
-                    <div class="ft-contact-item"><span class="ft-contact-icon">✉</span><a
-                            href="mailto:contactdigitaltwinverse@gmail.com">contactdigitaltwinverse@gmail.com</a></div>
-                    <div class="ft-contact-item"><span class="ft-contact-icon"><i
-                                class="ph-fill dtv-icon ph-phone"></i></span><a href="tel:+917520119837">+91
-                            75201 19837</a></div>
-                    <div class="ft-contact-item"><span class="ft-contact-icon"><i
-                                class="ph-fill dtv-icon ph-chat-circle-text"></i></span><a
-                            href="https://wa.me/917520119837" target="_blank">WhatsApp Us</a></div>
-                </div>
-            </div>
-            <div class="ft-bottom wrap">
-                <p>© 2026 DTV. All rights reserved. Digital Twin Verse for Students™ is a product of
-                    DTV Team.</p>
-                <div class="ft-legal">
-                    <a href="/privacy.html" target="_blank">Privacy Policy</a>
-                    <a href="/terms.html" target="_blank">Terms of Use</a>
                 </div>
             </div>
         </footer>
 
-    </div><!-- /page-main -->
-
-    <!-- ████████  THANK YOU PAGE  ████████ -->
-    <div id="page-ty" class="page" style="display: none;">
-    </div>
-
-    <!-- ████████  SIGN UP PAGE  ████████ -->
-    <div id="page-signup" class="page auth-page" style="display: none;">
-        <div class="auth-shell">
-            <div class="auth-hero rv">
-                <div>
-                    <div class="dtv-badge"><span class="bdot"></span>Create Your Account</div>
-                    <h2 class="fluid-text">Start your<br><span class="serif amb">Digital Twin Verse</span> journey</h2>
-                    <p class="desc" style="max-width:560px;">Create an account to save your profile, unlock personalised
-                        guidance, and continue exactly where you left off on any visit.</p>
-                </div>
-                <div class="auth-points">
-                    <div class="auth-point">
-                        <div class="logo-mark" style="flex:0 0 auto;">A</div>
-                        <div><strong>One-time signup</strong><span>Set up your account in under a minute.</span></div>
-                    </div>
-                    <div class="auth-point">
-                        <div class="logo-mark" style="flex:0 0 auto;">B</div>
-                        <div><strong>Personal dashboard</strong><span>Keep your student profile and progress saved
-                                locally.</span></div>
-                    </div>
-                    <div class="auth-point">
-                        <div class="logo-mark" style="flex:0 0 auto;">C</div>
-                        <div><strong>Instant access</strong><span>Sign in anytime to return to the main site.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="auth-card rv d1">
-                <h2>Create Account</h2>
-                <p class="mod-sub">Join students discovering their ideal career path with AI-powered simulation.</p>
-                <div class="fg"><label>Full Name</label><input class="fi" id="su-n" type="text"
-                        placeholder="Your full name"><span class="err" id="su-ne">Please enter your name.</span></div>
-                <div class="fg"><label>Email Address</label><input class="fi" id="su-e" type="email"
-                        placeholder="you@email.com" autocomplete="off"><span class="err" id="su-ee">Please enter a valid
-                        email.</span></div>
-                <div class="fg"><label>Phone Number</label><input class="fi" id="su-p" type="tel"
-                        placeholder="+91 XXXXXXXXXX"></div>
-                <div class="fg"><label>I am a…</label>
-                    <select class="fs" id="su-role">
-                        <option value="" disabled="" selected="">Select your role</option>
-                        <option>School Student (Class 9–12)</option>
-                        <option>Undergraduate Student</option>
-                        <option>Postgraduate Student</option>
-                        <option>Parent</option>
-                        <option>Career Counsellor / Educator</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="fg"><label>City</label><input class="fi" id="su-c" type="text" placeholder="e.g. Jaipur">
-                </div>
-                <div class="fg"><label>Password</label>
-                    <div class="pw"><input class="fi" id="su-pw" type="password"
-                            placeholder="Create a password (min 8 chars)"><span class="eye"
-                            onclick="togEye('su-pw',this)"><i class="ph-fill dtv-icon ph-eye"></i></span></div>
-                    <div id="pw-strength-bar" class="pw-strength-bar"></div>
-                    <span class="err" id="su-pe">Password must be at least 8 characters.</span>
-                </div>
-                <div style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 1.5rem;">
-                    <label
-                        style="display: flex; align-items: center; gap: 0.5rem; color: var(--wh2); font-size: 0.9rem; cursor: pointer;">
-                        <input type="checkbox" id="su-remember" checked=""
-                            style="accent-color: #a78bfa; width: 16px; height: 16px;">
-                        Remember Me
-                    </label>
-                </div>
-                <button class="msub" id="su-btn" onclick="doSignup()">Create My Account →</button>
-                <div class="auth-actions">
-                    <span class="mod-sub" style="margin:0;">Already have an account?</span>
-                    <button type="button" class="auth-link btn-reset" onclick="openLoginGate()">Sign in here</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ████████  OTP VERIFICATION PAGE  ████████ -->
-    <div id="page-otp" class="page auth-page">
-        <div class="auth-shell" style="grid-template-columns: 1fr; max-width: 500px; margin: 0 auto;">
-            <div class="auth-card rv d1" style="text-align: center;">
-                <h2>Verify Your Email</h2>
-                <p class="mod-sub">We've sent a 6-digit verification code to your email address. Please enter it below
-                    to activate your account.</p>
-                <div class="fg" style="margin-top: 1.5rem;">
-                    <input class="fi" id="otp-input" type="text" placeholder="------" maxlength="6"
-                        style="text-align: center; font-size: 2rem; letter-spacing: 0.5rem; font-weight: bold; padding: 1rem;">
-                    <span class="err" id="otp-err">Please enter the 6-digit code.</span>
-                </div>
-                <button class="msub" id="verify-btn" onclick="verifyOTP()" style="margin-top: 1rem;">Verify Account
-                    →</button>
-                <div class="auth-actions" style="margin-top: 1.5rem;">
-                    <span class="mod-sub" style="margin:0;">Didn't receive the code?</span>
-                    <button type="button" class="auth-link btn-reset" onclick="resendOTP()">Resend Code</button>
-                </div>
-                <div id="otp-msg" style="margin-top: 1rem; color: #37d7ff; font-size: 0.9rem; display: none;">Code sent!
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- STUDENT PROFILE OVERLAY -->
-    <div class="student-onboard-ov" id="student-onboard-ov">
-        <div class="student-onboard-box">
-            <h3>Welcome to Digital Twin Verse</h3>
-            <p>First question: Are you a school student or a college student? Choose one to personalize your dashboard.
-            </p>
-            <div class="student-onboard-actions">
-                <button class="so-btn" onclick="selectStudentType('school')">School Student (Class 5-12)</button>
-                <button class="so-btn alt" onclick="selectStudentType('university')">College Student</button>
-                <button class="so-btn alt" onclick="window.location.href='/parent'"
-                    style="margin-top:10px; width:100%; border-color:#a78bfa; color:#a78bfa;">Parent Portal</button>
-            </div>
-            <div class="so-note" id="student-onboard-note">Your selection only saves on this device.</div>
-        </div>
-    </div>
-
-
-    <!-- Pricing / Upgrade Page Removed -->
-
-    <!-- <i class="ph-fill dtv-icon ph-rocket"></i> FORGOT PASSWORD REQUEST PAGE <i class="ph-fill dtv-icon ph-rocket"></i> -->
+    </div><!-- <i class="ph-fill dtv-icon ph-rocket"></i> FORGOT PASSWORD REQUEST PAGE <i class="ph-fill dtv-icon ph-rocket"></i> -->
     <div id="page-forgot-pw" class="page auth-page">
         <div class="auth-shell" style="grid-template-columns: 1fr; max-width: 500px; margin: 0 auto;">
             <div class="auth-card rv d1">

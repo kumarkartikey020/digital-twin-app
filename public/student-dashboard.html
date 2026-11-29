@@ -32,6 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/dtv-design-system.css?v=saas-2.2">
     <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=097aa6ebccdd3c24">
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.min.js"></script>
     <script src="/dist/dtv-student-core.26c62a3e.js?v=097aa6ebccdd3c24"></script>
@@ -39,7 +40,93 @@
 <body>
 
     <!-- Minimal Top Navigation Bar -->
-    <div id="dtv-nav-mount" class="dtv-nav-container"></div>
+    
+    <!-- Top Mobile Header Bar for Workspace Drawer Toggle -->
+    <div class="hide-desktop" style="background: var(--dtv-bg-surface); padding: 0.75rem 1rem; border-bottom: 1px solid var(--dtv-border-default); display: flex; align-items: center; justify-content: space-between;">
+        <button type="button" class="dtv-btn dtv-btn-secondary dtv-btn-sm" onclick="toggleSidebar()" aria-label="Open Workspace Menu">
+            <i class="ph-bold ph-list"></i> Menu
+        </button>
+        <span style="font-weight: 700; font-size: 0.9375rem; color: var(--dtv-text-primary);">Student Workspace</span>
+        <a href="/login" class="dtv-btn dtv-btn-ghost dtv-btn-sm">Account</a>
+    </div>
+
+    <div class="dtv-workspace-wrapper">
+        <!-- Persistent / Responsive SaaS Sidebar -->
+        <aside class="dtv-sidebar" id="dtv-workspace-sidebar" aria-label="Student Workspace Navigation">
+            <div class="dtv-sidebar-header">
+                <a href="/" class="dtv-sidebar-brand">
+                    <img src="/img/dtv-logo.jpg" alt="DTV" width="28" height="28" style="border-radius: 6px;">
+                    <span>DigitalTwin<span style="color: var(--dtv-brand-primary);">Verse</span></span>
+                </a>
+                <button type="button" class="dtv-btn dtv-btn-ghost dtv-btn-sm hide-desktop" onclick="toggleSidebar()" aria-label="Close Sidebar" style="margin-left: auto; padding: 4px 8px;">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+
+            <nav class="dtv-sidebar-nav">
+                <button type="button" class="dtv-sidebar-item active" id="nav-item-overview" onclick="switchWorkspaceView('overview')">
+                    <i class="ph-bold ph-squares-four"></i>
+                    <span>Overview</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-profile" onclick="openOnboardingModal()">
+                    <i class="ph-bold ph-user-circle"></i>
+                    <span>My Profile</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-skills" onclick="switchWorkspaceView('skills')">
+                    <i class="ph-bold ph-chart-polar"></i>
+                    <span>Skills &amp; Radar</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-roadmap" onclick="switchWorkspaceView('roadmap')">
+                    <i class="ph-bold ph-compass"></i>
+                    <span>Learning Roadmap</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-projects" onclick="switchWorkspaceView('projects')">
+                    <i class="ph-bold ph-git-branch"></i>
+                    <span>Projects &amp; Proof</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-growth" onclick="switchWorkspaceView('growth')">
+                    <i class="ph-bold ph-chart-line-up"></i>
+                    <span>Growth Intelligence</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-opportunities" onclick="switchWorkspaceView('opportunities')">
+                    <i class="ph-bold ph-briefcase"></i>
+                    <span>Opportunities</span>
+                </button>
+                <button type="button" class="dtv-sidebar-item" id="nav-item-settings" onclick="openPrivacyConsentModal()">
+                    <i class="ph-bold ph-shield-check"></i>
+                    <span>Settings &amp; Privacy</span>
+                </button>
+            </nav>
+
+            <div class="dtv-sidebar-footer">
+                <div style="display: flex; align-items: center; gap: 0.5rem; overflow: hidden;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--dtv-brand-subtle); color: var(--dtv-brand-primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;" id="sidebar-user-avatar">
+                        LT
+                    </div>
+                    <div style="font-size: 0.8125rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" id="sidebar-user-name">
+                        Learner
+                    </div>
+                </div>
+                <a href="/" class="dtv-btn dtv-btn-ghost dtv-btn-sm" title="Back to Home" style="padding: 4px 8px;">
+                    <i class="ph-bold ph-sign-out"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <div class="dtv-workspace-main">
+            <!-- Sample Preview Mode Notification Banner -->
+            <div id="demo-mode-banner" style="background: #FEF3C7; border-bottom: 1px solid #FCD34D; padding: 0.6rem 1.25rem; font-size: 0.8125rem; color: #92400E; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="ph-bold ph-info" style="font-size: 1.1rem; flex-shrink: 0;"></i>
+                    <span><strong>Sample Preview Mode:</strong> You are exploring a sample student baseline. Connect your account or customize goals to track real skills.</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button type="button" onclick="openOnboardingModal()" class="btn btn-secondary btn-sm" style="height: 28px; padding: 0 10px; font-size: 0.75rem;">Set Goals</button>
+                    <a href="/login" class="btn btn-primary btn-sm" style="height: 28px; padding: 0 10px; font-size: 0.75rem;">Sign In</a>
+                </div>
+            </div>
+<div id="dtv-nav-mount" class="dtv-nav-container"></div>
 
     <main class="container" role="main">
         <!-- Student Welcome Section -->
@@ -124,6 +211,13 @@
             </div>
 
             <div class="roadmap-container" id="roadmap-section">
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; font-size: 0.775rem;">
+                    <span style="font-weight: 700; color: var(--dtv-text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Milestone States:</span>
+                    <span class="dtv-roadmap-state dtv-roadmap-completed"><i class="ph-bold ph-check-circle"></i> Completed</span>
+                    <span class="dtv-roadmap-state dtv-roadmap-inprogress"><i class="ph-bold ph-circle-notch"></i> In Progress</span>
+                    <span class="dtv-roadmap-state dtv-roadmap-available"><i class="ph-bold ph-lock-key-open"></i> Available</span>
+                    <span class="dtv-roadmap-state dtv-roadmap-locked"><i class="ph-bold ph-lock"></i> Locked</span>
+                </div>
                 <div class="roadmap-header-bar">
                     <div>
                         <h3 class="roadmap-goal-title" id="roadmap-primary-goal">Class 10 Stream Discovery &amp; Aptitude Audit</h3>
@@ -230,7 +324,7 @@
             </div>
 
             <!-- Opportunities Sub-Tabs -->
-            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--dtv-border); padding-bottom: 0.5rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--dtv-border); padding-bottom: 0.5rem;">
                 <button type="button" class="btn btn-secondary btn-sm active" id="btn-tab-opps" onclick="switchStudentConnectTab('opps')">
                     Explore Opportunities
                 </button>
@@ -281,6 +375,9 @@
             </div>
         </footer>
     </main>
+
+            </div> <!-- end dtv-workspace-main -->
+    </div> <!-- end dtv-workspace-wrapper -->
 
     <!-- Modals -->
     <!-- Onboarding / Profile Customization Modal -->
@@ -500,6 +597,46 @@
 
     <!-- Client Application Logic -->
     <script>
+        
+        function toggleSidebar() {
+            var sb = document.getElementById('dtv-workspace-sidebar');
+            if (sb) sb.classList.toggle('open');
+        }
+
+        function switchWorkspaceView(view) {
+            // Update active item in sidebar
+            var items = document.querySelectorAll('.dtv-sidebar-item');
+            items.forEach(function(el) { el.classList.remove('active'); });
+            var activeBtn = document.getElementById('nav-item-' + view);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Map view to section anchor
+            var viewMap = {
+                overview: 'hero-banner',
+                skills: 'skills-section',
+                roadmap: 'learning-section',
+                projects: 'projects-section',
+                growth: 'growth-section',
+                opportunities: 'capacity-connect-section'
+            };
+
+            var targetId = viewMap[view];
+            if (targetId) {
+                var el = document.getElementById(targetId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            // Close mobile sidebar if open
+            var sb = document.getElementById('dtv-workspace-sidebar');
+            if (sb && sb.classList.contains('open')) {
+                sb.classList.remove('open');
+            }
+        }
+        window.toggleSidebar = toggleSidebar;
+        window.switchWorkspaceView = switchWorkspaceView;
+
         var currentSegment = (function() {
             try {
                 var p = new URLSearchParams(window.location.search).get('segment');
@@ -584,6 +721,8 @@
         }
 
         function renderDashboard(dash) {
+            var banner = document.getElementById('demo-mode-banner');
+            if (banner) banner.style.display = 'none';
             var prof = dash.profile;
             var metrics = dash.metrics;
             currentSegment = prof.segment;
@@ -648,6 +787,8 @@
         }
 
         function renderFallbackDemo() {
+            var banner = document.getElementById('demo-mode-banner');
+            if (banner) banner.style.display = 'flex';
             var seg = currentSegment || 'school';
             updateSegmentTabs(seg);
             applySegmentCustomization(seg);
@@ -874,6 +1015,16 @@
             updateSegmentTabs(seg);
             applySegmentCustomization(seg);
 
+            var meta = (window.DTV && DTV.Personalization && DTV.Personalization.SEGMENT_META[seg]) || {};
+            var taglineEl = document.getElementById('user-segment-tagline');
+            if (taglineEl && meta.tagline) {
+                taglineEl.textContent = meta.tagline;
+            }
+            var nameEl = document.getElementById('user-display-name');
+            if (nameEl && (!activeDashboardData || !activeDashboardData.hasProfile)) {
+                nameEl.textContent = 'Good morning, ' + (meta.displayName ? meta.displayName.replace('DTV ', '') + ' Learner' : 'Learner');
+            }
+
             if (window.DTV && DTV.Nav) {
                 var xp = activeDashboardData && activeDashboardData.metrics ? activeDashboardData.metrics.totalXp : 0;
                 DTV.Nav.render('dtv-nav-mount', { activePage: 'dashboard', segment: seg, xpPoints: xp });
@@ -1042,20 +1193,57 @@
         }
 
         function renderFallbackRoadmapDemo(seg) {
+            seg = seg || currentSegment || 'school';
+            var roadmapConfigs = {
+                junior: {
+                    title: 'Junior Exploratory STEM & Logic Journey',
+                    primary_goal: 'Foundational Problem Solving & Creative Computing',
+                    target_career_path: 'Robotics, Science & Applied Logic',
+                    m1Title: 'Month 1: Logic Puzzles & Computational Thinking',
+                    m1Objective: 'Build intuition for algorithmic sequences, coordinate grids, and creative mechanics.',
+                    m1Outcome: 'First interactive Scratch animation and computational thinking baseline.'
+                },
+                school: {
+                    title: 'Class 10 Stream Discovery & Aptitude Audit',
+                    primary_goal: 'Empirical Stream Alignment & Board Preparation',
+                    target_career_path: 'Computer Science & Engineering',
+                    m1Title: 'Month 1: Diagnostic Assessment & Stream Baseline',
+                    m1Objective: 'Map cognitive strengths across Science, Commerce, and Humanities with empirical tests.',
+                    m1Outcome: 'Personalized stream aptitude matrix eliminating peer pressure bias.'
+                },
+                career: {
+                    title: 'Class 11-12 Entrance Diagnostics & Pacing',
+                    primary_goal: 'Competitive Entrance Pacing & Academic Balance',
+                    target_career_path: 'Software Engineering & Advanced Sciences',
+                    m1Title: 'Month 1: High-Yield Entrance Diagnostic Sprint',
+                    m1Objective: 'Establish baseline speed and accuracy across critical subject modules.',
+                    m1Outcome: 'Calibrated weak-area heatmap and timed testing schedule.'
+                },
+                professional: {
+                    title: 'Collegiate SWE & Production Placement Accelerator',
+                    primary_goal: 'Production Systems & Recruiter ATS Calibration',
+                    target_career_path: 'Full-Stack Software Engineer',
+                    m1Title: 'Month 1: Architecture Baseline & Git Proof-of-Work',
+                    m1Objective: 'Benchmark system design, relational schema indexing, and API performance.',
+                    m1Outcome: 'Verified portfolio repository with Dockerized microservices.'
+                }
+            };
+            var cfg = roadmapConfigs[seg] || roadmapConfigs['school'];
+
             activeRoadmapData = {
-                title: 'Class 10 Stream Discovery & Aptitude Audit',
-                primary_goal: 'Empirical Stream Alignment & Board Preparation',
-                target_career_path: 'Computer Science & Engineering',
-                student_segment: seg || 'school',
+                title: cfg.title,
+                primary_goal: cfg.primary_goal,
+                target_career_path: cfg.target_career_path,
+                student_segment: seg,
                 overall_progress: 25,
                 total_tasks: 24,
                 completed_tasks: 6,
                 milestones: [
                     {
                         month_number: 1,
-                        title: 'Month 1: Diagnostic Assessment & Stream Baseline',
-                        objective: 'Map cognitive strengths across Science, Commerce, and Humanities with empirical tests.',
-                        expected_outcomes: 'Personalized stream aptitude matrix eliminating peer pressure bias.',
+                        title: cfg.m1Title,
+                        objective: cfg.m1Objective,
+                        expected_outcomes: cfg.m1Outcome,
                         progress_percentage: 25,
                         tasks: [
                             { id: 't1', week_number: 1, title: 'Core Stream Aptitude Diagnostic Drill', description: 'Structured 30-minute cognitive audit evaluating numerical logic and pattern recognition.', status: 'completed', estimated_minutes: 30 },
