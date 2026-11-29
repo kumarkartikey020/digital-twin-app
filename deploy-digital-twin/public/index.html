@@ -12,7 +12,7 @@
 
         gtag('config', 'G-G79C8YZYXF');
     </script>
-    <script src="/dist/analytics.d7758758.js?v=37f39fda48637663"></script>
+    <script src="/dist/analytics.d7758758.js?v=097aa6ebccdd3c24"></script>
     <meta name="google-site-verification" content="JqI4ie5AN2FqEf6IiFaV1aagZj-uKcFR91x1r8khGCw">
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <meta name="msvalidate.01" content="BING_VERIFICATION_CODE_HERE">
@@ -116,13 +116,14 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="preload" href="/dist/main.ec205e06.css?v=37f39fda48637663" as="style">
+    <link rel="preload" href="/dist/main.ec205e06.css?v=097aa6ebccdd3c24" as="style">
 
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/dist/main.ec205e06.css?v=37f39fda48637663">
+    <link rel="stylesheet" href="/dist/main.ec205e06.css?v=097aa6ebccdd3c24">
     <link rel="stylesheet" href="/css/premium-theme.css?v=dark-fix2">
+    <link rel="stylesheet" href="/css/dtv-homepage-intelligence.css?v=p2-live">
 
 
 
@@ -509,10 +510,40 @@
         <div class="nav-right-container">
             <div class="nav-links-modern">
                 <a href="/genesis" class="nav-link" style="color: var(--dtv-orange-500); font-weight: 700;">Diagnostic (Genesis™)</a>
-                <a href="#student-dashboard" onclick="if(typeof openDashboardShortcut === 'function'){openDashboardShortcut();}"
-                    class="nav-link">Dashboard</a>
-                <a href="#road" class="nav-link">Roadmaps</a>
-                <a href="#ai-section" class="nav-link">Interview AI</a>
+                <a href="#intelligence-engine" class="nav-link">Intelligence Engine</a>
+
+                <div class="nav-dropdown">
+                    <span class="nav-link dropdown-toggle">Student Platform <svg width="12" height="12" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" style="margin-bottom:-2px; margin-left: 2px;">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg></span>
+                    <div class="dropdown-menu">
+                        <a href="/student-dashboard.html">Student Dashboard</a>
+                        <a href="/student-dashboard.html#onboarding">Student Intelligence Profile</a>
+                        <a href="/student-dashboard.html#skills-section">Skill Gap Analysis</a>
+                        <a href="/student-dashboard.html#learning-section">Adaptive Learning Roadmap</a>
+                        <a href="/student-dashboard.html#projects-section">Projects &amp; Portfolio</a>
+                        <a href="/student-dashboard.html#growth-section">Growth Intelligence</a>
+                        <a href="/capacity-connect.html">Opportunities &amp; Placement</a>
+                    </div>
+                </div>
+
+                <div class="nav-dropdown">
+                    <span class="nav-link dropdown-toggle">Student Journeys <svg width="12" height="12" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" style="margin-bottom:-2px; margin-left: 2px;">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg></span>
+                    <div class="dropdown-menu">
+                        <a href="/student-dashboard.html?segment=junior">🌟 DTV Junior (Class 5–8)</a>
+                        <a href="/student-dashboard.html?segment=school">🎯 DTV School (Class 9–10)</a>
+                        <a href="/student-dashboard.html?segment=career">🚀 DTV Career (Class 11–12)</a>
+                        <a href="/student-dashboard.html?segment=professional">💼 DTV College &amp; Professional</a>
+                    </div>
+                </div>
+
+                <a href="/parent" class="nav-link" style="color: #a78bfa; font-weight: 600;">Parent Portal</a>
                 <a href="/institutions" class="nav-link" style="color: #60a5fa; font-weight: 700;">For Colleges</a>
 
                 <div class="nav-dropdown">
@@ -528,7 +559,6 @@
                             Explorer</a>
                         <a href="/leaderboard.html">Weekly Leaderboard</a>
                         <a href="/blog">Blog &amp; Resources</a>
-                        <a href="/parent">Parent Portal</a>
                         <a href="/organization">Organization Workspace</a>
                         <a href="#rev" data-workspace="public">Reviews</a>
                     </div>
@@ -589,17 +619,29 @@
         <div id="mob-account-link-code"
             style="display:none; padding: 1rem 1.5rem; color:#a78bfa; font-size: 1.1rem; font-weight: 600; cursor:default;">
             Parent Code: <strong id="mob-ui-link-code">-</strong></div>
-        <a href="#student-dashboard"
-            onclick="if(typeof openDashboardShortcut==='function'){openDashboardShortcut();} togMenu();">Placement Dashboard</a>
-        <a href="#road" onclick="togMenu()">Skill Roadmaps</a>
-        <a href="#ai-section" onclick="togMenu()">AI Interview Coach</a>
-        <a href="#prob" onclick="openInstitutionalPilotModal(); togMenu();" style="color: #10b981; font-weight: 600;">For Colleges (TPO Pilot)</a>
-        <a href="/leaderboard.html" style="color: #fbbf24; font-weight: 600;" onclick="togMenu()"><i
-                class="ph-fill dtv-icon ph-trophy"></i> Leaderboard</a>
-        <a href="/blog" onclick="togMenu()">Blog &amp; Resources</a>
-        <a href="/parent" style="color: #a78bfa; font-weight: 600;" onclick="togMenu()">Parent Portal</a>
-        <a href="/organization" style="color: #4ade80; font-weight: 600;" onclick="togMenu()">Organization Workspace</a>
-        <a href="#how" onclick="togMenu()" data-workspace="public">How It Works</a>
+
+        <div style="padding: 0.75rem 1.5rem 0.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dtv-orange-400);">Student Intelligence Platform</div>
+        <a href="/student-dashboard.html" onclick="togMenu()"><i class="ph-bold ph-squares-four"></i> Student Dashboard</a>
+        <a href="/student-dashboard.html#onboarding" onclick="togMenu()"><i class="ph-bold ph-brain"></i> Intelligence Profile</a>
+        <a href="/student-dashboard.html#skills-section" onclick="togMenu()"><i class="ph-bold ph-chart-polar"></i> Skill Gap Analysis</a>
+        <a href="/student-dashboard.html#learning-section" onclick="togMenu()"><i class="ph-bold ph-compass"></i> Learning Roadmap</a>
+        <a href="/student-dashboard.html#projects-section" onclick="togMenu()"><i class="ph-bold ph-git-branch"></i> Projects &amp; Portfolio</a>
+        <a href="/student-dashboard.html#growth-section" onclick="togMenu()"><i class="ph-bold ph-chart-line-up"></i> Growth Analytics</a>
+        <a href="/capacity-connect.html" onclick="togMenu()"><i class="ph-bold ph-briefcase"></i> Opportunity Matching</a>
+
+        <div style="padding: 0.75rem 1.5rem 0.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #34d399;">Four Student Journeys</div>
+        <a href="/student-dashboard.html?segment=junior" onclick="togMenu()">🌟 DTV Junior (Class 5–8)</a>
+        <a href="/student-dashboard.html?segment=school" onclick="togMenu()">🎯 DTV School (Class 9–10)</a>
+        <a href="/student-dashboard.html?segment=career" onclick="togMenu()">🚀 DTV Career (Class 11–12)</a>
+        <a href="/student-dashboard.html?segment=professional" onclick="togMenu()">💼 DTV Professional (College)</a>
+
+        <div style="padding: 0.75rem 1.5rem 0.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mu);">Solutions &amp; Ecosystem</div>
+        <a href="/parent" style="color: #a78bfa; font-weight: 600;" onclick="togMenu()">👨‍👩‍👧 Parent Portal</a>
+        <a href="/institutions" style="color: #60a5fa; font-weight: 600;" onclick="togMenu()">🏛️ For Colleges (TPO Pilot)</a>
+        <a href="/leaderboard.html" style="color: #fbbf24; font-weight: 600;" onclick="togMenu()"><i class="ph-fill dtv-icon ph-trophy"></i> Leaderboard</a>
+        <a href="/blog" onclick="togMenu()">📰 Blog &amp; Resources</a>
+        <a href="/organization" style="color: #4ade80; font-weight: 600;" onclick="togMenu()">🏢 Organization Workspace</a>
+        <a href="#how" onclick="togMenu()" data-workspace="public">ℹ️ How It Works</a>
         <button type="button" onclick="openPricingPage(); togMenu(); return false;" class="btn-reset"
             style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: #e88c2a; width: 100%; text-align: left; font-size: 1.1rem; font-weight: 700;"><i
                 class="ph-fill dtv-icon ph-diamond"></i> Placement Pass (₹199)</button>
@@ -924,49 +966,49 @@
                 <div class="hero-copy rv" style="max-width: 880px; margin: 0 auto; text-align: center;">
                     <div class="dtv-badge" style="display: inline-flex; align-items: center; margin-bottom: 1.25rem;">
                         <span class="bdot"></span>
-                        <span style="font-size: 0.85rem; font-weight: 600;">30-Day Placement Readiness &amp; Technical Skill Gap Engine</span>
+                        <span style="font-size: 0.85rem; font-weight: 600;">Digital Twin Verse • Student Intelligence Engine (P2 Live)</span>
                     </div>
 
                     <h1 class="hero-h fluid-text" style="font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem;">
-                        Clear Your Tech Placement.<br>
-                        <span class="serif amb" style="background: linear-gradient(135deg, var(--dtv-orange-400), var(--dtv-orange-600)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Diagnose Deficits in 10 Minutes.</span>
+                        Your Potential Is More Than Marks.<br>
+                        <span class="serif amb" style="background: linear-gradient(135deg, var(--dtv-orange-400), var(--dtv-orange-600)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Discover, Build &amp; Prove Your True Capability.</span>
                     </h1>
 
-                    <p class="hero-sub" style="font-size: 1.15rem; color: var(--dtv-text-secondary); max-width: 680px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
-                        Over 60% of engineering seniors get filtered out by initial technical screens and ATS keyword mismatches. DTV diagnoses your role-specific skill gaps, highlights fatal resume flags, and generates a verified 30-day proof-of-work project roadmap.
+                    <p class="hero-sub" style="font-size: 1.15rem; color: var(--dtv-text-secondary); max-width: 720px; margin: 0 auto 1.75rem auto; line-height: 1.6;">
+                        From Class 5 through University, standard exams only test memory. Digital Twin Verse builds an adaptive intelligence model of your cognitive strengths, skill deficits, real-world projects, and next best actions.
                     </p>
 
-                    <!-- DUAL-PERSONA CALL TO ACTION (STUDENT & INSTITUTIONAL) -->
-                    <div class="dtv-hero-dual-cta" style="justify-content: center; gap: 1rem;">
-                        <a href="/genesis" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('hero_start_diagnostic', '/genesis');" class="dtv-btn dtv-btn-primary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;">
-                            <i class="ph-fill dtv-icon ph-lightning" style="color: #ffffff;"></i> Start Free 10-Min Diagnostic
+                    <!-- DUAL CALL TO ACTION (STUDENT EXPERIENCE & DIAGNOSTIC) -->
+                    <div class="dtv-hero-dual-cta" style="justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <a href="/student-dashboard.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('hero_explore_student_experience', '/student-dashboard.html');" class="dtv-btn dtv-btn-primary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;" aria-label="Explore the New Student Experience">
+                            <i class="ph-fill dtv-icon ph-squares-four" style="color: #ffffff;"></i> Explore the New Student Experience
                         </a>
-                        <button type="button" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('hero_tpo_pilot', '#pilot'); openInstitutionalPilotModal();" class="dtv-btn dtv-btn-secondary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;">
-                            <i class="ph-fill dtv-icon ph-buildings" style="color: #10b981;"></i> For Colleges: TPO Pilot →
-                        </button>
+                        <a href="/genesis" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('hero_discover_learning_potential', '/genesis');" class="dtv-btn dtv-btn-secondary" style="font-size: 1.05rem; padding: 0.85rem 1.8rem;" aria-label="Discover Your Learning Potential">
+                            <i class="ph-fill dtv-icon ph-lightning" style="color: var(--dtv-orange-400);"></i> Discover Your Learning Potential
+                        </a>
                     </div>
 
-                    <!-- REAL FUNCTIONALITY TRUST BAR (ONLY VERIFIED CAPABILITIES) -->
+                    <!-- REAL FUNCTIONALITY TRUST BAR (P2 VERIFIED CAPABILITIES) -->
                     <div class="dtv-hero-trust-bar">
+                        <div class="dtv-trust-card">
+                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-brain"></i></div>
+                            <div>
+                                <div class="dtv-trust-title">Adaptive Intelligence Model</div>
+                                <p class="dtv-trust-desc">4-tier provenance-backed profiling measuring velocity, comprehension, and mastery.</p>
+                            </div>
+                        </div>
                         <div class="dtv-trust-card">
                             <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-chart-polar"></i></div>
                             <div>
-                                <div class="dtv-trust-title">Adaptive 10-Min Diagnostic</div>
-                                <p class="dtv-trust-desc">Benchmark logic, velocity, and technical concepts for SDE, Cloud, and Data roles.</p>
+                                <div class="dtv-trust-title">Skill Gap &amp; Next Action</div>
+                                <p class="dtv-trust-desc">Deterministic 6-part Next Best Action algorithm eliminating guesswork in your daily study.</p>
                             </div>
                         </div>
                         <div class="dtv-trust-card">
-                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-warning-circle"></i></div>
+                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-rocket-launch"></i></div>
                             <div>
-                                <div class="dtv-trust-title">Explainable Deficit Scoring</div>
-                                <p class="dtv-trust-desc">Flag top 3 skill gaps (e.g. SQL indexing, API caching) with recruiter ATS check.</p>
-                            </div>
-                        </div>
-                        <div class="dtv-trust-card">
-                            <div class="dtv-trust-icon"><i class="ph-fill dtv-icon ph-check-square-offset"></i></div>
-                            <div>
-                                <div class="dtv-trust-title">30-Day Proof Project Sprint</div>
-                                <p class="dtv-trust-desc">Build real GitHub repositories that prove your technical capability to recruiters.</p>
+                                <div class="dtv-trust-title">Real Proof of Work</div>
+                                <p class="dtv-trust-desc">Portfolio project milestones and opportunity matching verified by industry standards.</p>
                             </div>
                         </div>
                     </div>
@@ -1184,710 +1226,365 @@
             </div>
         </section>
 
-        <!-- STUDENT DASHBOARD -->
-        <section id="student-dashboard" class="sec surf2" data-student="school" data-workspace="auth">
-            <div class="wrap">
-                <div class="rv center-head">
-                    <p class="lbl">Personalised Dashboard</p>
-                    <h2 class="ttl">Class 5-12 and University<br><span class="serif">Success Toolkit</span></h2>
-                    <p class="desc">Choose your student profile and get a dashboard that tracks goals, progress, and the
-                        exact next steps you should take.</p>
+        <!-- ========================================================================
+             STUDENT INTELLIGENCE ENGINE (P2) & FOUR STUDENT JOURNEYS
+             Anchors #student-dashboard and #intelligence-engine for seamless routing
+             ======================================================================== -->
+        <div id="student-dashboard" style="position: relative; top: -80px; visibility: hidden;"></div>
+
+        <!-- PHASE 2: INTRODUCING THE STUDENT INTELLIGENCE ENGINE -->
+        <section id="intelligence-engine" class="dtv-p2-sec">
+            <div class="dtv-p2-container">
+                <div class="dtv-p2-head rv">
+                    <div class="dtv-p2-badge">
+                        <span class="dot"></span>
+                        <span>Student Intelligence Engine • P2 Release</span>
+                    </div>
+                    <h2 class="dtv-p2-title">
+                        Introducing the <span class="accent-orange">Student Intelligence Engine</span>
+                    </h2>
+                    <p class="dtv-p2-desc">
+                        Your potential is more than marks. Discover your strengths, understand your skill gaps, follow an adaptive learning roadmap, build real projects, and track your growth with Digital Twin Verse.
+                    </p>
                 </div>
-                <div class="dashboard-shell rv">
-                    <button class="dash-toggle" id="dash-toggle"
-                        onclick="requirePremiumFrontend(function(){toggleDashboard();})" aria-expanded="false"
-                        aria-controls="dashboard-panel">
-                        <span class="dash-toggle-text">Open Personalised Dashboard</span>
-                        <span class="dash-toggle-icon">▾</span>
-                    </button>
-                    <div class="dash-hint">Tap to expand the full dashboard only when you need it.</div>
-                    <div class="dashboard-panel" id="dashboard-panel" aria-hidden="true">
-                        <div class="student-switch rv">
-                            <div class="seg-group">
-                                <button class="seg-btn" id="seg-school" onclick="setStudentType('school')">School
-                                    Student</button>
-                                <button class="seg-btn" id="seg-university"
-                                    onclick="setStudentType('university')">College Student</button>
+
+                <!-- 7 CAPABILITIES GRID -->
+                <div class="dtv-cap-grid">
+
+                    <!-- 1. Student Intelligence -->
+                    <div class="dtv-cap-card rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-brain"></i>
                             </div>
-                            <div class="profile-cards">
-                                <div class="profile-card">
-                                    <span class="meta-label">Active Profile</span>
-                                    <strong id="profile-label">Not selected</strong>
+                            <h3 class="dtv-cap-title">1. Student Intelligence</h3>
+                            <p class="dtv-cap-desc">
+                                Adaptive cognitive and learning profile that measures academic baseline, learning velocity, and long-term potential backed by tamper-evident data provenance.
+                            </p>
+                            <div class="dtv-ui-preview">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                                    <span style="font-size:0.8rem; font-weight:700; color:var(--dtv-text-primary,#fff);">Cognitive Profile</span>
+                                    <span class="provenance-pill prov-assmt">Assessment Validated</span>
                                 </div>
-                                <div class="profile-card">
-                                    <span class="meta-label">Level</span>
-                                    <strong id="profile-level">-</strong>
+                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5); margin-bottom:0.35rem;">
+                                    <span>Learning Velocity</span>
+                                    <strong style="color:#34d399;">1.35x vs Cohort</strong>
                                 </div>
-                                <div class="profile-card" id="xp-profile-card" style="display: none; min-width: 180px;">
-                                    <span class="meta-label"
-                                        style="display: flex; justify-content: space-between;"><span>XP
-                                            Progress</span><span id="profile-xp-text" style="color: var(--wh);">0 /
-                                            150</span></span>
-                                    <div class="mini-bar"
-                                        style="margin-top: 0.25rem; background: rgba(15, 23, 42, 0.05); height: 6px;">
-                                        <span id="profile-xp-bar"
-                                            style="width: 0%; background: linear-gradient(90deg, #3b82f6, #60a5fa); transition: width 0.3s ease; height: 6px; display: block; border-radius: 4px;"></span>
-                                    </div>
-                                </div>
-                                <button class="profile-reset" onclick="openStudentOnboard()">Change Profile</button>
-                            </div>
-                        </div>
-                        <div class="student-controls rv">
-                            <div class="control-card only-school">
-                                <label>Class (5-12)</label>
-                                <div class="class-grid" id="class-grid">
-                                    <button class="class-chip" onclick="setClassLevel(5)">5</button>
-                                    <button class="class-chip" onclick="setClassLevel(6)">6</button>
-                                    <button class="class-chip" onclick="setClassLevel(7)">7</button>
-                                    <button class="class-chip" onclick="setClassLevel(8)">8</button>
-                                    <button class="class-chip" onclick="setClassLevel(9)">9</button>
-                                    <button class="class-chip" onclick="setClassLevel(10)">10</button>
-                                    <button class="class-chip" onclick="setClassLevel(11)">11</button>
-                                    <button class="class-chip" onclick="setClassLevel(12)">12</button>
-                                </div>
-                            </div>
-                            <div class="control-card only-university">
-                                <label>University Level</label>
-                                <select class="fs" id="uni-level" onchange="setUniLevel(this.value)">
-                                    <option value="" disabled="" selected="">Select year</option>
-                                    <option>1st Year</option>
-                                    <option>2nd Year</option>
-                                    <option>3rd Year</option>
-                                    <option>4th Year</option>
-                                    <option>Postgraduate</option>
-                                </select>
-                            </div>
-                            <div class="control-card only-university">
-                                <label>Stream / Major</label>
-                                <input class="fi" id="uni-stream" type="text"
-                                    placeholder="e.g., B.Tech CSE, B.Com, BA Economics"
-                                    oninput="setUniStream(this.value)">
-                            </div>
-                            <div class="control-card">
-                                <label>Personalised Focus</label>
-                                <div class="focus-box" id="focus-box">Select a class or university level to see a
-                                    personalised focus plan.</div>
-                            </div>
-                        </div>
-
-                        <!-- ═══ PLACEMENT READINESS CORE CONSOLE (APPROVED SPECIFICATION) ═══ -->
-                        <div class="dtv-card" id="placement-core-console" style="margin: 1.5rem 0; border: 1px solid var(--dtv-border-strong); background: var(--dtv-bg-raised);">
-                            <div class="dtv-card-header" style="flex-wrap: wrap; gap: 0.75rem;">
-                                <div>
-                                    <div class="dtv-badge-pill info" style="margin-bottom: 0.4rem;">
-                                        <i class="ph-fill dtv-icon ph-target"></i> Target Role &amp; Assessment Engine
-                                    </div>
-                                    <h3 class="dtv-card-title" id="dtv-current-role-title">Software Development Engineer (Backend Node.js &amp; Postgres)</h3>
-                                </div>
-                                <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-                                    <select id="dtv-role-switcher" class="dtv-select" style="padding: 0.45rem 0.8rem; font-size: 0.85rem; width: auto;" onchange="updateTargetRole(this.value)">
-                                        <option value="sde_backend" selected>Backend SDE (Node/Postgres)</option>
-                                        <option value="sde_frontend">Frontend SDE (React/TypeScript)</option>
-                                        <option value="data_analyst">Data Analyst (Python/SQL)</option>
-                                        <option value="cloud_devops">Cloud &amp; DevOps Associate</option>
-                                    </select>
-                                    <button type="button" onclick="openReadinessAssessmentModal()" class="dtv-btn dtv-btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
-                                        <i class="ph-fill dtv-icon ph-lightning" style="color:#fff;"></i> Assessment
-                                    </button>
-                                    <button type="button" onclick="openWeeklySummaryModal()" class="dtv-btn dtv-btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;" title="View Past 7 Days Progress Summary">
-                                        <i class="ph-fill dtv-icon ph-calendar-check"></i> Weekly Digest
-                                    </button>
-                                    <button type="button" onclick="openMilestonesModal()" class="dtv-btn dtv-btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;" title="View Verified Milestone Achievements">
-                                        <i class="ph-fill dtv-icon ph-trophy"></i> Milestones <span id="dtv-milestones-unlocked-badge" class="dtv-badge-pill success" style="font-size:0.65rem; padding:0.1rem 0.35rem; margin-left:2px;">0/5</span>
-                                    </button>
-                                    <button type="button" onclick="openAssessmentHistoryModal()" class="dtv-btn dtv-btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;" title="View Past Assessment Attempts">
-                                        <i class="ph-fill dtv-icon ph-clock-counter-clockwise"></i> History
-                                    </button>
-                                    <button type="button" onclick="openNotificationSettingsModal()" class="dtv-btn dtv-btn-secondary" style="padding: 0.45rem 0.65rem; font-size: 0.85rem;" title="Digest Notification Preferences">
-                                        <i class="ph-fill dtv-icon ph-bell"></i>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Natural Return Moment: Next Meaningful Action Card -->
-                            <div id="dtv-return-moment-card" style="margin-bottom: 1.25rem; padding: 1.1rem 1.35rem; background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(168,85,247,0.06)); border: 1px solid rgba(37,99,235,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-                                <div style="max-width: 650px;">
-                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
-                                        <span class="dtv-badge-pill info" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase;" id="dtv-return-badge">Next Meaningful Action</span>
-                                        <span style="font-size: 0.8rem; color: var(--dtv-text-tertiary);" id="dtv-return-timestamp">Active Session</span>
-                                    </div>
-                                    <div style="font-weight: 700; font-size: 1.05rem; color: var(--dtv-text-primary); margin-bottom: 0.25rem;" id="dtv-return-headline">Establish Your Career Readiness Baseline</div>
-                                    <div style="font-size: 0.85rem; color: var(--dtv-text-secondary); line-height: 1.45;" id="dtv-return-desc">Complete your initial skills assessment to benchmark technical scenario skills and generate your custom 4-week roadmap.</div>
-                                </div>
-                                <div>
-                                    <button type="button" id="dtv-return-cta-btn" onclick="handleReturnAction()" class="dtv-btn dtv-btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.85rem; white-space: nowrap;">
-                                        Start Diagnostic Assessment →
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Readiness Score & Deficit Highlights -->
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-                                <!-- Score Gauge Card -->
-                                <div style="background: var(--dtv-bg-base); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--dtv-border-default);">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--dtv-text-secondary);">Placement Readiness Benchmark</span>
-                                        <span class="dtv-badge-pill warning" id="dtv-score-badge">74% · Needs Work</span>
-                                    </div>
-                                    <div style="font-size: 2.2rem; font-weight: 800; color: var(--dtv-text-primary); letter-spacing: -0.02em;" id="dtv-score-val">74 / 100</div>
-                                    <div class="mini-bar" style="height: 8px; margin: 0.75rem 0 0.5rem 0; background: rgba(15,23,42,0.1);">
-                                        <span id="dtv-score-fill" style="width: 74%; background: linear-gradient(90deg, #f59e0b, #10b981); height: 8px; display: block; border-radius: 4px;"></span>
-                                    </div>
-                                    <p style="font-size: 0.8rem; color: var(--dtv-text-tertiary); margin: 0;">Market cutoff for SDE campus placement rounds is typically <strong>75%</strong>.</p>
-                                </div>
-
-                                <!-- Priority Deficit Flags -->
-                                <div style="background: var(--dtv-bg-base); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--dtv-border-default);">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-                                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--dtv-text-secondary);"><i class="ph-fill dtv-icon ph-warning-circle" style="color: #ef4444;"></i> Flagged Skill Deficits</span>
-                                        <span style="font-size: 0.75rem; color: var(--dtv-danger); font-weight: 600;" id="dtv-deficits-count">3 Action Items</span>
-                                    </div>
-                                    <div style="display: flex; flex-direction: column; gap: 0.4rem;" id="dtv-deficits-list">
-                                        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; padding: 0.4rem 0.6rem; background: rgba(239,68,68,0.06); border-radius: 6px; border: 1px solid rgba(239,68,68,0.15);">
-                                            <span><strong>SQL Indexing Strategies</strong> (B-Tree vs Hash)</span>
-                                            <span class="dtv-badge-pill danger" style="font-size: 0.7rem; padding: 0.15rem 0.4rem;">High Impact</span>
-                                        </div>
-                                        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; padding: 0.4rem 0.6rem; background: rgba(245,158,11,0.06); border-radius: 6px; border: 1px solid rgba(245,158,11,0.15);">
-                                            <span><strong>Async Error Handling</strong> (Node.js Process Crash)</span>
-                                            <span class="dtv-badge-pill warning" style="font-size: 0.7rem; padding: 0.15rem 0.4rem;">Moderate</span>
-                                        </div>
-                                        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; padding: 0.4rem 0.6rem; background: rgba(37,99,235,0.06); border-radius: 6px; border: 1px solid rgba(37,99,235,0.15);">
-                                            <span><strong>REST API Caching</strong> (Redis Key Invalidation)</span>
-                                            <span class="dtv-badge-pill info" style="font-size: 0.7rem; padding: 0.15rem 0.4rem;">Recommended</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 30-Day Targeted Roadmap Sprint (Weeks 1 to 4) -->
-                            <div style="border-top: 1px solid var(--dtv-border-default); padding-top: 1.25rem;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                                    <h4 style="font-size: 1rem; font-weight: 700; margin: 0; color: var(--dtv-text-primary);">
-                                        <i class="ph-fill dtv-icon ph-map-trifold"></i> 30-Day Placement Sprint Roadmap
-                                    </h4>
-                                    <span style="font-size: 0.8rem; color: var(--dtv-text-secondary);" id="dtv-roadmap-progress-label">Milestone Progression</span>
-                                </div>
-
-                                <div id="dtv-roadmap-weeks" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
-                                    <!-- Week 1: Active -->
-                                    <div style="padding: 1rem; border-radius: 10px; border: 2px solid var(--dtv-orange-500); background: rgba(249,115,22,0.04);">
-                                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                                            <span style="font-weight: 800; font-size: 0.75rem; color: var(--dtv-orange-500);">WEEK 1 · ACTIVE</span>
-                                            <span style="font-size: 0.8rem;">🎯</span>
-                                        </div>
-                                        <div style="font-weight: 700; font-size: 0.9rem; color: var(--dtv-text-primary); margin-bottom: 0.25rem;">API Architecture &amp; Pooling</div>
-                                        <p style="font-size: 0.75rem; color: var(--dtv-text-secondary); margin: 0; line-height: 1.35;">Build Express API with Postgres pool &amp; unhandled rejection middleware.</p>
-                                    </div>
-
-                                    <!-- Week 2: Upcoming -->
-                                    <div style="padding: 1rem; border-radius: 10px; border: 1px solid var(--dtv-border-default); background: var(--dtv-bg-base); opacity: 0.85;">
-                                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                                            <span style="font-weight: 700; font-size: 0.75rem; color: var(--dtv-text-tertiary);">WEEK 2 · UPCOMING</span>
-                                            <span style="font-size: 0.8rem;">⏳</span>
-                                        </div>
-                                        <div style="font-weight: 700; font-size: 0.9rem; color: var(--dtv-text-primary); margin-bottom: 0.25rem;">Database Indexing</div>
-                                        <p style="font-size: 0.75rem; color: var(--dtv-text-secondary); margin: 0; line-height: 1.35;">Optimize slow queries, add EXPLAIN ANALYZE benchmarks.</p>
-                                    </div>
-
-                                    <!-- Week 3: Locked -->
-                                    <div style="padding: 1rem; border-radius: 10px; border: 1px solid var(--dtv-border-subtle); background: var(--dtv-bg-base); opacity: 0.6;">
-                                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                                            <span style="font-weight: 700; font-size: 0.75rem; color: var(--dtv-text-tertiary);">WEEK 3 · LOCKED</span>
-                                            <span style="font-size: 0.8rem;">🔒</span>
-                                        </div>
-                                        <div style="font-weight: 700; font-size: 0.9rem; color: var(--dtv-text-primary); margin-bottom: 0.25rem;">Redis System Caching</div>
-                                        <p style="font-size: 0.75rem; color: var(--dtv-text-secondary); margin: 0; line-height: 1.35;">Prevent cache thundering herd in simulated high-traffic routes.</p>
-                                    </div>
-
-                                    <!-- Week 4: Locked -->
-                                    <div style="padding: 1rem; border-radius: 10px; border: 1px solid var(--dtv-border-subtle); background: var(--dtv-bg-base); opacity: 0.6;">
-                                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-                                            <span style="font-weight: 700; font-size: 0.75rem; color: var(--dtv-text-tertiary);">WEEK 4 · LOCKED</span>
-                                            <span style="font-size: 0.8rem;">🔒</span>
-                                        </div>
-                                        <div style="font-weight: 700; font-size: 0.9rem; color: var(--dtv-text-primary); margin-bottom: 0.25rem;">Mock Interviews &amp; ATS</div>
-                                        <p style="font-size: 0.75rem; color: var(--dtv-text-secondary); margin: 0; line-height: 1.35;">AI technical round simulation + ATS resume keyword calibration.</p>
-                                    </div>
-                                </div>
-
-                                <!-- Action Milestone Task Submission Card -->
-                                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; background: rgba(37,99,235,0.05); border: 1px solid rgba(37,99,235,0.2); border-radius: 10px;">
-                                    <div>
-                                        <div style="font-size: 0.8rem; font-weight: 700; color: var(--dtv-primary-blue); text-transform: uppercase;">Next Recommended Action</div>
-                                        <div style="font-weight: 700; font-size: 0.95rem; color: var(--dtv-text-primary);" id="dtv-recommended-action-title">Deploy Express REST API with Health Check &amp; Connection Pool</div>
-                                        <div style="font-size: 0.8rem; color: var(--dtv-text-secondary);" id="dtv-recommended-action-desc">Provide your GitHub repository or commit link containing proof-of-work.</div>
-                                    </div>
-                                    <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 440px;">
-                                        <input type="hidden" id="dtv-active-task-id" value="">
-                                        <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                            <input type="url" id="dtv-github-proof-url" class="dtv-input" placeholder="https://github.com/your-username/proof-repo" style="font-size: 0.85rem; padding: 0.5rem 0.8rem;">
-                                            <button type="button" id="dtv-submit-proof-btn" onclick="submitProjectProof()" class="dtv-btn dtv-btn-primary" style="white-space: nowrap; padding: 0.5rem 1rem; font-size: 0.85rem;">
-                                                Submit Proof →
-                                            </button>
-                                        </div>
-                                        <input type="text" id="dtv-proof-notes" class="dtv-input" placeholder="Or summarize implementation notes (min 20 characters)..." style="font-size: 0.8rem; padding: 0.4rem 0.8rem; display: none;">
-                                    </div>
+                                <div style="background:rgba(255,255,255,0.08); height:6px; border-radius:3px; overflow:hidden;">
+                                    <div style="background:linear-gradient(90deg, #10b981, #34d399); width:74%; height:100%;"></div>
                                 </div>
                             </div>
                         </div>
+                        <a href="/student-dashboard.html#onboarding" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_student_intelligence', '/student-dashboard.html#onboarding');" class="dtv-cap-cta" aria-label="Explore Student Intelligence Profile">
+                            Explore Student Profile <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
 
-                        <div class="tool-grid rv">
-                            <div class="tool-section-title"><span>Quick Actions</span><small>Set goals and track
-                                    progress</small></div>
-                            <article class="tool-card" id="tracker-card"
-                                style="border: 1px solid rgba(232,140,42,0.4) !important; background: linear-gradient(135deg, rgba(232,140,42,0.15), rgba(20,20,25,0.95)) !important;">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3 style="color: #f5a94e;"><i class="ph-fill dtv-icon ph-diamond"></i>
-                                            Subscription &amp; Demo Access</h3>
-                                        <p class="tool-desc" id="tracker-status-desc">Fetching access status...</p>
-                                    </div>
-                                    <span class="tool-tag" style="background: #e88c2a; color: var(--wh);">Status</span>
+                    <!-- 2. Skill Gap Analysis -->
+                    <div class="dtv-cap-card green rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-chart-polar"></i>
+                            </div>
+                            <h3 class="dtv-cap-title">2. Skill Gap Analysis</h3>
+                            <p class="dtv-cap-desc">
+                                Real-time deficit scoring against target career benchmarks. Every capability is categorized across 4 provenance tiers to ensure authentic readiness.
+                            </p>
+                            <div class="dtv-ui-preview">
+                                <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.75rem;">
+                                    <span class="provenance-pill prov-self">Self-Reported</span>
+                                    <span class="provenance-pill prov-act">Activity</span>
+                                    <span class="provenance-pill prov-proj">Project</span>
+                                    <span class="provenance-pill prov-assmt">Validated</span>
                                 </div>
-                                <div class="summary-grid" style="margin: 1rem 0;">
-                                    <div class="summary-row"><span>Plan Type</span><strong id="tracker-plan-type">Free
-                                            Demo</strong></div>
-                                    <div class="summary-row"><span>Time Remaining</span><strong
-                                            id="tracker-time-left">Calculating...</strong></div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5); margin-bottom:0.35rem;">
+                                    <span>Distributed Systems &amp; Cache</span>
+                                    <span style="color:#f87171; font-weight:600;">-32% Gap</span>
                                 </div>
-                                <div class="mini-bar"><span id="tracker-progress-bar"
-                                        style="width: 100%; background: #f5a94e;"></span></div>
-                                <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-                                    <button class="tool-btn"
-                                        style="background: linear-gradient(90deg, #f5a94e, #e88c2a); color: #000; font-weight: 700; width: 100%;"
-                                        onclick="openPricingPage()">Renew / Upgrade Plan</button>
+                                <div style="background:rgba(255,255,255,0.08); height:6px; border-radius:3px; overflow:hidden;">
+                                    <div style="background:linear-gradient(90deg, #f59e0b, #e88c2a); width:68%; height:100%;"></div>
                                 </div>
-                            </article>
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Next Step Achievement</h3>
-                                        <p class="tool-desc">Pin the single most important milestone to complete next.
-                                        </p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="next-step-input"
-                                        placeholder="e.g., Finish chapter 3 practice set">
-                                    <button class="tool-btn" onclick="setNextStep()">Set</button>
-                                </div>
-                                <div class="tool-highlight" id="next-step-display">No next step pinned yet.</div>
-                                <button class="tool-link" onclick="useFirstPendingGoal()">Use first item from Things to
-                                    Achieve</button>
-                            </article>
+                            </div>
+                        </div>
+                        <a href="/student-dashboard.html#skills-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_skill_gap', '/student-dashboard.html#skills-section');" class="dtv-cap-cta" aria-label="Inspect Skill Gap Analysis">
+                            Inspect Skill Gap Matrix <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
 
-                            <!-- NEW WIDGETS FOR DASHBOARD UPGRADE -->
-                            <article class="tool-card" id="streak-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-fire"></i> Study Streak</h3>
-                                        <p class="tool-desc">Daily habit tracker.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);">Streak</span>
+                    <!-- 3. Adaptive Learning Roadmap -->
+                    <div class="dtv-cap-card blue rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-compass"></i>
+                            </div>
+                            <h3 class="dtv-cap-title">3. Adaptive Learning Roadmap</h3>
+                            <p class="dtv-cap-desc">
+                                Dynamic milestones with active node states (locked, available, in-progress, completed). Adjusts automatically based on your mastery pace.
+                            </p>
+                            <div class="dtv-ui-preview">
+                                <div style="display:flex; gap:0.5rem; align-items:center; overflow-x:auto; padding-bottom:0.25rem;">
+                                    <span style="background:rgba(16,185,129,0.15); color:#34d399; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:4px; white-space:nowrap;">✓ Foundational</span>
+                                    <span style="color:var(--dtv-text-tertiary,#6b7385); font-size:0.7rem;">&rarr;</span>
+                                    <span style="background:rgba(232,140,42,0.15); color:#FF9640; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:4px; white-space:nowrap;">● System Design</span>
+                                    <span style="color:var(--dtv-text-tertiary,#6b7385); font-size:0.7rem;">&rarr;</span>
+                                    <span style="background:rgba(255,255,255,0.06); color:var(--dtv-text-tertiary,#6b7385); font-size:0.7rem; font-weight:600; padding:3px 8px; border-radius:4px; white-space:nowrap;">🔒 Capstone</span>
                                 </div>
-                                <div class="summary-grid" style="margin: 1rem 0;">
-                                    <div class="summary-row"><span>Current Streak</span><strong id="dash-streak-count">0
-                                            Days</strong></div>
-                                    <div class="summary-row"><span>Best Streak</span><strong id="dash-streak-best"
-                                            style="color: var(--mu);">0 Days</strong></div>
-                                </div>
-                                <div class="streak-calendar-row" id="streak-calendar-row"
-                                    style="display: flex; justify-content: space-between; margin: 0.5rem 0 1rem 0; padding: 0.5rem; background: rgba(15, 23, 42, 0.05); border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
-                                </div>
-                                <button class="tool-btn" onclick="incrementStreak()" id="btn-increment-streak">Mark
-                                    Today Complete</button>
-                                <div id="streak-shield-container"
-                                    style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem;">
-                                    <span style="color: var(--mu); display: flex; align-items: center; gap: 0.25rem;"><i
-                                            class="ph-fill dtv-icon ph-shield-check"></i>️ Streak Shields: <strong
-                                            id="streak-shield-count" style="color: var(--wh);">0</strong></span>
-                                    <button class="tool-link" onclick="purchaseStreakShield()"
-                                        style="margin: 0; font-size: 0.75rem; cursor: pointer; background: transparent; border: none; padding: 0;">Buy
-                                        Shield (-100 XP)</button>
-                                </div>
-                            </article>
+                            </div>
+                        </div>
+                        <a href="/student-dashboard.html#learning-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_roadmap', '/student-dashboard.html#learning-section');" class="dtv-cap-cta" aria-label="View Adaptive Learning Roadmap">
+                            View Adaptive Roadmap <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
 
-                            <article class="tool-card" id="smart-goals-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-target"></i> Smart Goals</h3>
-                                        <p class="tool-desc">AI-suggested next steps based on profile.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(42, 125, 225, 0.1); color: #5ba3f5; border: 1px solid rgba(42, 125, 225, 0.2);">AI</span>
+                    <!-- 4. Next Best Action (Featured Card) -->
+                    <div class="dtv-cap-card featured rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-lightning"></i>
+                            </div>
+                            <div class="dtv-p2-badge" style="margin-bottom:0.75rem;">
+                                <span>High-Precision Algorithm</span>
+                            </div>
+                            <h3 class="dtv-cap-title" style="font-size:1.6rem;">4. Deterministic Next Best Action</h3>
+                            <p class="dtv-cap-desc">
+                                Eliminates decision paralysis. Calculates the single highest-impact task you should complete right now, with full contextual rationale, time estimate, and skill impact.
+                            </p>
+                            <a href="/student-dashboard.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_nba', '/student-dashboard.html');" class="dtv-btn-p2-primary" style="margin-top:1rem;" aria-label="Execute Your Next Best Action">
+                                Execute Next Action Now <i class="ph-bold ph-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div>
+                            <div class="nba-preview-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span class="nba-code">ACTION #NBA-SYS-042</span>
+                                    <span class="provenance-pill prov-proj">High Priority</span>
                                 </div>
-                                <ul class="checklist" id="smart-goals-list" style="margin: 1rem 0; min-height: 80px;">
-                                    <li style="font-size: 0.85rem; color: var(--mu); list-style: none;">Select a profile
-                                        to see goals</li>
-                                </ul>
-                                <button class="tool-link" onclick="refreshSmartGoals()">↻ Refresh Goals</button>
-                            </article>
-
-                            <article class="tool-card" id="deadlines-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-calendar"></i> Upcoming Deadlines</h3>
-                                        <p class="tool-desc">Prioritized timeline of exams.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(167, 139, 250, 0.1); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.2);">Schedule</span>
+                                <div class="nba-what">Implement Redis Caching Layer</div>
+                                <div class="nba-why">
+                                    Target role requires sub-10ms query latency. Closing this deficit elevates your Cloud Architecture index by +14%.
                                 </div>
-                                <div id="deadlines-list"
-                                    style="margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; min-height: 60px;">
-                                    <div style="font-size: 0.85rem; color: var(--mu);">No upcoming deadlines pinned.
-                                    </div>
+                                <div style="display:flex; justify-content:space-between; margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); font-size:0.75rem;">
+                                    <span style="color:var(--dtv-text-secondary,#9aa3b5);"><i class="ph-fill ph-clock"></i> Est. Time: <strong>45 mins</strong></span>
+                                    <span style="color:#34d399; font-weight:700;"><i class="ph-fill ph-trend-up"></i> +12% Readiness</span>
                                 </div>
-                                <div class="tool-input-row" style="flex-wrap: wrap;">
-                                    <input class="fi" id="new-deadline-input" placeholder="e.g. Mock Test"
-                                        style="flex: 1 1 100px;">
-                                    <input class="fi" id="new-deadline-date" type="date"
-                                        style="flex: 0 0 auto; padding-right: 0.5rem; width: auto;">
-                                    <button class="tool-btn" onclick="addDeadline()">Add</button>
-                                </div>
-                            </article>
-
-                            <article class="tool-card" id="progress-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-trend-up"></i> Progress Comparison</h3>
-                                        <p class="tool-desc">This week vs Last week.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(34, 197, 94, 0.1); color: #6ee7b7; border: 1px solid rgba(34, 197, 94, 0.2);">Stats</span>
-                                </div>
-                                <div class="summary-grid" style="margin: 1rem 0;">
-                                    <div class="summary-row">
-                                        <span>Study Time (This Wk)</span>
-                                        <strong id="prog-time-tw">0 hrs</strong>
-                                    </div>
-                                    <div class="summary-row">
-                                        <span>Study Time (Last Wk)</span>
-                                        <strong id="prog-time-lw" style="color: var(--mu);">0 hrs</strong>
-                                    </div>
-                                    <div class="summary-row">
-                                        <span>Accuracy (This Wk)</span>
-                                        <strong id="prog-acc-tw">0%</strong>
-                                    </div>
-                                    <div class="summary-row">
-                                        <span>Accuracy (Last Wk)</span>
-                                        <strong id="prog-acc-lw" style="color: var(--mu);">0%</strong>
-                                    </div>
-                                </div>
-                                <div
-                                    style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--mu); margin-bottom:0.25rem;">
-                                    <span>Time Trend</span><span id="prog-trend-lbl" style="color: #6ee7b7;">+0%</span>
-                                </div>
-                                <div class="mini-bar"><span id="prog-time-bar"
-                                        style="width: 50%; background: #22c55e;"></span></div>
-                                <div
-                                    style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.75rem;">
-                                    <button class="tool-btn"
-                                        style="background: rgba(34, 197, 94, 0.1); color: #6ee7b7; width: 100%; border: 1px solid rgba(34, 197, 94, 0.2); cursor: pointer;"
-                                        onclick="downloadReportCard()"><i
-                                            class="ph-fill dtv-icon ph-clipboard-text"></i> Generate &amp; Download
-                                        Report Card</button>
-                                </div>
-                            </article>
-
-                            <article class="tool-card" id="resources-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-books"></i> Resource Shortcuts</h3>
-                                        <p class="tool-desc">Contextual links for your stream.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(232, 140, 42, 0.1); color: #f5a94e; border: 1px solid rgba(232, 140, 42, 0.2);">Links</span>
-                                </div>
-                                <div class="glass-tags" id="resource-shortcuts-list"
-                                    style="margin: 1rem 0; min-height: 60px;">
-                                    <span class="glass-tag" style="opacity: 0.7;">Select profile to see resources</span>
-                                </div>
-                            </article>
-                            <article class="tool-card" id="leaderboard-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-trophy"></i> Weekly Leaderboard</h3>
-                                        <p class="tool-desc">Compete with other learners.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2);">Rankings</span>
-                                </div>
-                                <div id="leaderboard-list"
-                                    style="margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; min-height: 80px;">
-                                    <!-- Rendered in JS -->
-                                </div>
-                                <div
-                                    style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 0.75rem;">
-                                    <label
-                                        style="font-size: 0.75rem; color: var(--mu); display: flex; align-items: center; gap: 0.4rem; cursor: pointer; margin: 0;">
-                                        <input type="checkbox" id="leaderboard-opt-in-chk" checked=""
-                                            onchange="toggleLeaderboardOptIn(this.checked)"
-                                            style="cursor: pointer; margin: 0;">
-                                        Appear Publicly on Leaderboard
-                                    </label>
-                                </div>
-                            </article>
-
-                            <article class="tool-card" id="ai-mentor-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3><i class="ph-fill dtv-icon ph-robot"></i> AI Career Mentor</h3>
-                                        <p class="tool-desc">Quick analysis &amp; recommendations.</p>
-                                    </div>
-                                    <span class="tool-tag"
-                                        style="background: rgba(99, 102, 241, 0.1); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.2);">Mentor</span>
-                                </div>
-                                <div style="margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem;">
-                                    <button class="tool-btn"
-                                        style="background: rgba(15, 23, 42, 0.05); color: var(--wh); text-align: left; justify-content: flex-start; border: 1px solid rgba(15, 23, 42, 0.05); font-size: 0.8rem; cursor: pointer;"
-                                        onclick="triggerMentorQuery('Analyze my weekly study hours trend and suggest improvements.')"><i
-                                            class="ph-fill dtv-icon ph-chart-bar"></i> Analyze my study trends</button>
-                                    <button class="tool-btn"
-                                        style="background: rgba(15, 23, 42, 0.05); color: var(--wh); text-align: left; justify-content: flex-start; border: 1px solid rgba(15, 23, 42, 0.05); font-size: 0.8rem; cursor: pointer;"
-                                        onclick="triggerMentorQuery('Recommend hot career options matching my current study profile.')"><i
-                                            class="ph-fill dtv-icon ph-rocket"></i> Recommend career options</button>
-                                    <button class="tool-btn"
-                                        style="background: rgba(15, 23, 42, 0.05); color: var(--wh); text-align: left; justify-content: flex-start; border: 1px solid rgba(15, 23, 42, 0.05); font-size: 0.8rem; cursor: pointer;"
-                                        onclick="triggerMentorQuery('Explain what skills I need to acquire to become a successful professional.')"><i
-                                            class="ph-fill dtv-icon ph-brain"></i> Review my required skills</button>
-                                </div>
-                            </article>
-                            <!-- END NEW WIDGETS -->
-
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Things to Achieve</h3>
-                                        <p class="tool-desc">Your upcoming goals and targets.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="achieve-input" placeholder="Add a goal">
-                                    <button class="tool-btn"
-                                        onclick="addToolItem('achieve','achieve-input')">Add</button>
-                                </div>
-                                <ul class="tool-list" id="tool-achieve-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Things Achieved</h3>
-                                        <p class="tool-desc">Completed items and wins.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="achieved-input" placeholder="Add a completed item">
-                                    <button class="tool-btn"
-                                        onclick="addToolItem('achieved','achieved-input')">Add</button>
-                                </div>
-                                <ul class="tool-list" id="tool-achieved-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Weekly Progress Summary</h3>
-                                        <p class="tool-desc">Auto summary of your weekly progress.</p>
-                                    </div>
-                                    <span class="tool-tag">Summary</span>
-                                </div>
-                                <div class="summary-grid" id="weekly-summary">
-                                    <div class="summary-row"><span>Goals Completed</span><strong
-                                            id="sum-goals">0/0</strong></div>
-                                    <div class="summary-row"><span>Accuracy</span><strong id="sum-accuracy">0%</strong>
-                                    </div>
-                                    <div class="summary-row"><span>Routine Blocks</span><strong
-                                            id="sum-routine">0</strong></div>
-                                    <div class="summary-row"><span>Study Minutes</span><strong id="sum-study">0
-                                            min</strong></div>
-                                    <div class="summary-row"><span>Top Subject</span><strong id="sum-top">-</strong>
-                                    </div>
-                                    <div class="summary-row"><span>Upcoming Exams</span><strong
-                                            id="sum-exams">0</strong></div>
-                                    <div class="summary-row"><span>Average Score</span><strong id="sum-avg">0%</strong>
-                                    </div>
-                                    <div class="summary-row"><span>Next Exam In</span><strong
-                                            id="sum-countdown">-</strong></div>
-                                </div>
-                                <div class="mini-bar"><span id="sum-bar" style="width:0%"></span></div>
-                                <button class="tool-btn" onclick="refreshWeeklySummary()">Refresh Summary</button>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Accuracy</h3>
-                                        <p class="tool-desc">Measures how many planned goals you complete.</p>
-                                    </div>
-                                    <span class="tool-tag">Metric</span>
-                                </div>
-                                <div class="accuracy-wrap">
-                                    <div class="accuracy-pct" id="accuracy-pct">0%</div>
-                                    <div class="accuracy-bar"><span id="accuracy-fill" style="width:0%"></span></div>
-                                    <div class="accuracy-note" id="accuracy-note">Add goals to calculate accuracy.</div>
-                                </div>
-                            </article>
-
-                            <div class="tool-section-title"><span>Study Tracker</span><small>Routine, syllabus, and
-                                    exams</small></div>
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Daily Routine Planner</h3>
-                                        <p class="tool-desc">Plan a simple routine for today.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="routine-time" type="time">
-                                    <input class="fi" id="routine-task" placeholder="Study task or habit">
-                                    <button class="tool-btn" onclick="addRoutine()">Add</button>
-                                </div>
-                                <ul class="tool-list" id="routine-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Subject-wise Time Tracker</h3>
-                                        <p class="tool-desc">Log minutes you study per subject.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="tracker-subject" placeholder="Subject">
-                                    <input class="fi" id="tracker-minutes" type="number" min="5" placeholder="Minutes">
-                                    <button class="tool-btn" onclick="addTimeEntry()">Log</button>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="tracker-target" type="number" min="30"
-                                        placeholder="Weekly target (minutes)" oninput="setTrackerTarget(this.value)">
-                                </div>
-                                <div class="tracker-bar"><span id="tracker-fill" style="width:0%"></span></div>
-                                <div class="tool-note" id="tracker-total">0 min logged</div>
-                                <ul class="tool-list" id="tracker-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Syllabus Topics</h3>
-                                        <p class="tool-desc">Add class-wise or subject-wise syllabus topics.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="syllabus-subject" placeholder="Subject">
-                                    <input class="fi" id="syllabus-topic" placeholder="Topic">
-                                    <button class="tool-btn" onclick="addSyllabusTopic()">Add</button>
-                                </div>
-                                <ul class="tool-list" id="syllabus-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Exam Dates</h3>
-                                        <p class="tool-desc">Store upcoming exam schedules.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="exam-name" placeholder="Exam name">
-                                    <input class="fi" id="exam-date" type="date">
-                                    <button class="tool-btn" onclick="addExamDate()">Add</button>
-                                </div>
-                                <ul class="tool-list" id="exam-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Marks / Grades</h3>
-                                        <p class="tool-desc">Track scores and grades per subject.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="grade-subject" placeholder="Subject">
-                                    <input class="fi" id="grade-score" type="number" min="0" placeholder="Score">
-                                    <input class="fi" id="grade-max" type="number" min="1" placeholder="Max">
-                                    <button class="tool-btn" onclick="addGrade()">Add</button>
-                                </div>
-                                <ul class="tool-list" id="grade-list"></ul>
-                            </article>
-
-                            <article class="tool-card">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Weak Subjects &amp; Corrections</h3>
-                                        <p class="tool-desc">Track weak areas and the fixes you will follow.</p>
-                                    </div>
-                                    <span class="tool-tag">Tool</span>
-                                </div>
-                                <div class="tool-input-row">
-                                    <input class="fi" id="weak-input" placeholder="e.g., Algebra - daily practice set">
-                                    <button class="tool-btn" onclick="addToolItem('weak','weak-input')">Add</button>
-                                </div>
-                                <ul class="tool-list" id="tool-weak-list"></ul>
-                            </article>
-
-                            <div class="tool-section-title"><span>Support &amp; Export</span><small>Get help and save
-                                    plans</small></div>
-                            <article class="tool-card wide">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Ask AI for Study Plan</h3>
-                                        <p class="tool-desc">Auto-generate a study plan with your profile.</p>
-                                    </div>
-                                    <span class="tool-tag">AI</span>
-                                </div>
-                                <button class="tool-btn" onclick="askStudyPlan()">Ask AI Now</button>
-                                <div class="tool-note">Uses your profile, goals, and focus data.</div>
-                            </article>
-
-                            <article class="tool-card wide">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>Download Student Plan</h3>
-                                        <p class="tool-desc">Export your plan as a PDF.</p>
-                                    </div>
-                                    <span class="tool-tag">Export</span>
-                                </div>
-                                <button class="tool-btn alt" onclick="downloadStudentPlan()">Download Plan
-                                    (PDF)</button>
-                                <div class="tool-note">Includes goals, accuracy, routine, and time tracker.</div>
-                            </article>
-
-                            <article class="tool-card wide">
-                                <div class="tool-head">
-                                    <div>
-                                        <h3>One-to-One Session</h3>
-                                        <p class="tool-desc">Schedule a session for a specific topic, chapter, or
-                                            teacher.</p>
-                                    </div>
-                                    <span class="tool-tag">Session</span>
-                                </div>
-                                <div class="session-form">
-                                    <input class="fi" id="session-topic" placeholder="Topic / Chapter">
-                                    <input class="fi" id="session-teacher" placeholder="Teacher / Mentor">
-                                    <input class="fi" id="session-date" type="date">
-                                    <input class="fi" id="session-time" type="time">
-                                </div>
-                                <div style="display:flex;gap:.6rem;align-items:center;">
-                                    <button class="tool-btn alt" onclick="addSession()">Schedule Session</button>
-                                    <span class="tool-desc">Stored on this device.</span>
-                                </div>
-                                <ul class="session-list" id="session-list"></ul>
-                            </article>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- 5. Project Recommendations -->
+                    <div class="dtv-cap-card purple rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-git-branch"></i>
+                            </div>
+                            <h3 class="dtv-cap-title">5. Project Recommendations</h3>
+                            <p class="dtv-cap-desc">
+                                Move beyond generic tutorial clones. Build verified proof-of-work repositories with milestone grading and direct portfolio integration.
+                            </p>
+                            <div class="dtv-ui-preview">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                    <strong style="font-size:0.85rem; color:var(--dtv-text-primary,#fff);">Distributed Event Bus</strong>
+                                    <span class="provenance-pill prov-proj">Tier 3 Project</span>
+                                </div>
+                                <div style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">
+                                    Kafka · Express · PostgreSQL · Docker Compose
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/student-dashboard.html#projects-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_projects', '/student-dashboard.html#projects-section');" class="dtv-cap-cta" aria-label="Browse Recommended Projects">
+                            Browse Recommended Projects <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- 6. Growth Intelligence -->
+                    <div class="dtv-cap-card green rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-chart-line-up"></i>
+                            </div>
+                            <h3 class="dtv-cap-title">6. Growth Intelligence</h3>
+                            <p class="dtv-cap-desc">
+                                Longitudinal tracking of learning momentum, skill acquisition velocity, and predictive milestone forecasting over 30, 60, and 90-day intervals.
+                            </p>
+                            <div class="dtv-ui-preview">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                    <span style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">30-Day Velocity</span>
+                                    <strong style="font-size:0.85rem; color:#34d399;">+28% Accelerated</strong>
+                                </div>
+                                <div style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">
+                                    Active Study Streak: <strong style="color:var(--dtv-orange-400,#FF9640);">14 Days Active</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/student-dashboard.html#growth-section" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_growth', '/student-dashboard.html#growth-section');" class="dtv-cap-cta" aria-label="Track Growth Metrics">
+                            View Growth Analytics <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- 7. Opportunity Matching -->
+                    <div class="dtv-cap-card blue rv">
+                        <div>
+                            <div class="dtv-cap-icon-box">
+                                <i class="ph-fill ph-briefcase"></i>
+                            </div>
+                            <h3 class="dtv-cap-title">7. Opportunity Matching</h3>
+                            <p class="dtv-cap-desc">
+                                Skill-aligned opportunities (internships, hackathons, research labs, scholarships) matched to your verified credentials with quantitative fit scoring.
+                            </p>
+                            <div class="dtv-ui-preview">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                    <strong style="font-size:0.85rem; color:var(--dtv-text-primary,#fff);">Backend Engineering Intern</strong>
+                                    <span style="color:#34d399; font-weight:700; font-size:0.8rem;">94% Fit</span>
+                                </div>
+                                <div style="font-size:0.75rem; color:var(--dtv-text-secondary,#9aa3b5);">
+                                    4/4 Required Skills Verified by Project Provenance
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/capacity-connect.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('cap_opportunities', '/capacity-connect.html');" class="dtv-cap-cta" aria-label="Explore Matched Opportunities">
+                            Explore Opportunity Hub <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- CALLOUT BANNER -->
+                <div class="dtv-p2-banner rv">
+                    <h3 class="dtv-p2-banner-title">Experience the Complete Student Intelligence Ecosystem</h3>
+                    <p class="dtv-p2-banner-sub">
+                        Connect your diagnostic results, unlock your personalised learning roadmap, and verify real projects that prove your true capability.
+                    </p>
+                    <div class="dtv-p2-banner-actions">
+                        <a href="/student-dashboard.html" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('banner_explore_student_experience', '/student-dashboard.html');" class="dtv-btn-p2-primary" aria-label="Explore the New Student Experience">
+                            <i class="ph-fill ph-squares-four"></i> Explore the New Student Experience
+                        </a>
+                        <a href="/genesis" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('banner_discover_learning_potential', '/genesis');" class="dtv-btn-p2-secondary" aria-label="Discover Your Learning Potential">
+                            <i class="ph-fill ph-lightning"></i> Discover Your Learning Potential
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PHASE 3: FOUR STUDENT JOURNEYS -->
+        <section id="student-journeys" class="dtv-p2-sec surf-alt">
+            <div class="dtv-p2-container">
+                <div class="dtv-p2-head rv">
+                    <div class="dtv-p2-badge green">
+                        <span class="dot"></span>
+                        <span>Personalised Growth Stages</span>
+                    </div>
+                    <h2 class="dtv-p2-title">
+                        Four Tailored <span class="accent-orange">Student Journeys</span>
+                    </h2>
+                    <p class="dtv-p2-desc">
+                        Every age bracket requires distinct guidance. Explore our four specialized tracks designed to meet students exactly where they are—from middle school exploration to professional career placement.
+                    </p>
+                </div>
+
+                <div class="dtv-journeys-grid">
+
+                    <!-- DTV Junior (Class 5–8) -->
+                    <div class="dtv-journey-card junior rv">
+                        <div class="dtv-journey-top">
+                            <div class="dtv-journey-badge">
+                                <i class="ph-fill ph-star"></i>
+                                <span>Class 5–8 • Foundation</span>
+                            </div>
+                            <h3 class="dtv-journey-title">DTV Junior</h3>
+                            <div class="dtv-journey-classes">Middle School Exploration</div>
+                            <div class="dtv-journey-tagline">Curiosity, foundational exploration &amp; early skill building</div>
+                            <p class="dtv-journey-explanation">
+                                Sparks curiosity without high-stakes pressure. Introduces logical reasoning, science quests, and creative problem-solving in a supportive environment.
+                            </p>
+                            <ul class="dtv-journey-pillars">
+                                <li><i class="ph-fill ph-check-circle"></i> Algorithmic thinking &amp; logic puzzles</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Interactive STEM exploration quests</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Early cognitive strength identification</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Safe, supportive digital environment</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=junior" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_junior', '/student-dashboard.html?segment=junior');" class="dtv-journey-cta-btn" aria-label="Enter DTV Junior Experience">
+                            Launch Junior Journey <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- DTV School (Class 9–10) -->
+                    <div class="dtv-journey-card school rv">
+                        <div class="dtv-journey-top">
+                            <div class="dtv-journey-badge">
+                                <i class="ph-fill ph-target"></i>
+                                <span>Class 9–10 • Discovery</span>
+                            </div>
+                            <h3 class="dtv-journey-title">DTV School</h3>
+                            <div class="dtv-journey-classes">Secondary School Strategy</div>
+                            <div class="dtv-journey-tagline">Career discovery, subject stream selection &amp; aptitude profiling</div>
+                            <p class="dtv-journey-explanation">
+                                Guides crucial stream decisions (Science, Commerce, Humanities) using objective cognitive profiling and simulated career exposures.
+                            </p>
+                            <ul class="dtv-journey-pillars">
+                                <li><i class="ph-fill ph-check-circle"></i> Stream selection aptitude analysis</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Simulation of 100+ modern professions</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Subject strength &amp; weakness mapping</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Study habit &amp; exam stress optimization</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=school" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_school', '/student-dashboard.html?segment=school');" class="dtv-journey-cta-btn" aria-label="Enter DTV School Experience">
+                            Launch School Journey <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- DTV Career (Class 11–12) -->
+                    <div class="dtv-journey-card career rv">
+                        <div class="dtv-journey-top">
+                            <div class="dtv-journey-badge">
+                                <i class="ph-fill ph-compass"></i>
+                                <span>Class 11–12 • Readiness</span>
+                            </div>
+                            <h3 class="dtv-journey-title">DTV Career</h3>
+                            <div class="dtv-journey-classes">Higher Secondary Transition</div>
+                            <div class="dtv-journey-tagline">Competitive readiness, college pathways &amp; career alignment</div>
+                            <p class="dtv-journey-explanation">
+                                Precision planning for entrance exams, collegiate admission targets, and high-demand emerging disciplines across India and abroad.
+                            </p>
+                            <ul class="dtv-journey-pillars">
+                                <li><i class="ph-fill ph-check-circle"></i> Competitive exam pacing &amp; mock drills</li>
+                                <li><i class="ph-fill ph-check-circle"></i> College &amp; university match matrix</li>
+                                <li><i class="ph-fill ph-check-circle"></i> High-growth career path projections</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Dual-track preparation (academics + skills)</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=career" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_career', '/student-dashboard.html?segment=career');" class="dtv-journey-cta-btn" aria-label="Enter DTV Career Experience">
+                            Launch Career Journey <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- DTV College / Professional -->
+                    <div class="dtv-journey-card professional rv">
+                        <div class="dtv-journey-top">
+                            <div class="dtv-journey-badge">
+                                <i class="ph-fill ph-briefcase"></i>
+                                <span>College &amp; Early Career</span>
+                            </div>
+                            <h3 class="dtv-journey-title">DTV Professional</h3>
+                            <div class="dtv-journey-classes">Undergraduate &amp; Postgrad</div>
+                            <div class="dtv-journey-tagline">Employability, portfolio building, industry projects &amp; placement</div>
+                            <p class="dtv-journey-explanation">
+                                Translates academic coursework into industry proof-of-work. Resolves ATS keyword flags, benchmarks code, and accelerates job readiness.
+                            </p>
+                            <ul class="dtv-journey-pillars">
+                                <li><i class="ph-fill ph-check-circle"></i> Verified proof-of-work repositories</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Recruiter ATS keyword &amp; gap diagnosis</li>
+                                <li><i class="ph-fill ph-check-circle"></i> 30-day technical sprint roadmaps</li>
+                                <li><i class="ph-fill ph-check-circle"></i> Direct hiring partner pipeline integration</li>
+                            </ul>
+                        </div>
+                        <a href="/student-dashboard.html?segment=professional" onclick="if(window.DtvAnalytics) window.DtvAnalytics.trackEntryPoint('journey_professional', '/student-dashboard.html?segment=professional');" class="dtv-journey-cta-btn" aria-label="Enter DTV Professional Experience">
+                            Launch Professional Journey <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -2822,15 +2519,16 @@
                 </div>
                 <div class="ft-col">
                     <h4>Platform</h4>
-                    <a href="#how" data-workspace="public">How It Works</a>
-                    <a href="#student-dashboard">Student Dashboard</a>
-                    <a href="#dashboard">Career Explorer</a>
-                    <a href="#ai-section">AI Career Advisor</a>
-                    <a href="javascript:void(0)" onclick="openAnalyzer()" style="color: var(--wh2);"><i
-                            class="ph-fill dtv-icon ph-brain"></i> Achievement
-                        Analyzer</a>
-                    <a href="#features">Features</a>
-                    <a href="#road">Roadmap</a>
+                    <a href="/student-dashboard.html">Student Dashboard</a>
+                    <a href="/student-dashboard.html#skills-section">Skill Gap Analysis</a>
+                    <a href="/student-dashboard.html#learning-section">Adaptive Roadmaps</a>
+                    <a href="/student-dashboard.html#projects-section">Projects &amp; Portfolio</a>
+                    <a href="/student-dashboard.html#growth-section">Growth Intelligence</a>
+                    <a href="/capacity-connect.html">Opportunity Matching</a>
+                    <a href="#intelligence-engine">Intelligence Engine</a>
+                    <a href="#student-journeys">Four Student Journeys</a>
+                    <a href="/parent">Parent Portal</a>
+                    <a href="/institutions">For Colleges &amp; B2B</a>
                 </div>
                 <div class="ft-col">
                     <h4>Company</h4>
@@ -3448,9 +3146,9 @@
 
 
 
-    <script defer="" src="/dist/careers.e4a25189.js?v=37f39fda48637663"></script>
-    <script defer="" src="/dist/app.d204d04f.js?v=37f39fda48637663"></script>
-    <script defer="" src="/dist/ux-engine.f675feed.js?v=37f39fda48637663"></script>
+    <script defer="" src="/dist/careers.e4a25189.js?v=097aa6ebccdd3c24"></script>
+    <script defer="" src="/dist/app.d204d04f.js?v=097aa6ebccdd3c24"></script>
+    <script defer="" src="/dist/ux-engine.f675feed.js?v=097aa6ebccdd3c24"></script>
 
 
     <!-- PROBLEM INSIGHT MODAL -->

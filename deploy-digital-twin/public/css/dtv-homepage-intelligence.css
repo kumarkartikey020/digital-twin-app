@@ -1,0 +1,584 @@
+/* ========================================================================
+   DIGITAL TWIN VERSE - HOMEPAGE STUDENT INTELLIGENCE ENGINE (P2)
+   Design System: Human-designed educational platform architecture
+   Tokens: Deep navy slate surfaces, crisp borders, restrained accents
+   Breakpoints: 320px, 375px, 390px, 768px, 1024px, 1440px, 1920px
+   ======================================================================== */
+
+/* Section Outer Wrappers */
+.dtv-p2-sec {
+    position: relative;
+    padding: 5.5rem 5%;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--dtv-bg-base, #0B0F19);
+    color: var(--dtv-text-primary, #F5F7FA);
+    box-sizing: border-box;
+}
+
+.dtv-p2-sec.surf-alt {
+    background: var(--dtv-bg-raised, #111726);
+    border-top: 1px solid var(--dtv-border-subtle, rgba(255,255,255,0.08));
+    border-bottom: 1px solid var(--dtv-border-subtle, rgba(255,255,255,0.08));
+}
+
+.dtv-p2-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Typography */
+.dtv-p2-head {
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto 3.5rem auto;
+}
+
+.dtv-p2-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(232, 140, 42, 0.12);
+    border: 1px solid rgba(232, 140, 42, 0.28);
+    color: var(--dtv-orange-400, #FF9640);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+}
+
+.dtv-p2-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dtv-orange-400, #FF9640);
+    box-shadow: 0 0 8px var(--dtv-orange-400, #FF9640);
+}
+
+.dtv-p2-badge.green {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.28);
+    color: #34d399;
+}
+.dtv-p2-badge.green .dot {
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+}
+
+.dtv-p2-title {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    color: var(--dtv-text-primary, #F5F7FA);
+}
+
+.dtv-p2-title .accent-orange {
+    background: linear-gradient(135deg, var(--dtv-orange-400, #FF9640), var(--dtv-orange-600, #E8650A));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dtv-p2-desc {
+    font-size: clamp(1rem, 1.3vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+/* ========================================================================
+   SEVEN CAPABILITIES GRID & TABS
+   ======================================================================== */
+.dtv-cap-nav-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    padding: 0.4rem;
+    background: var(--dtv-bg-overlay, #161D2E);
+    border: 1px solid var(--dtv-border-default, rgba(255,255,255,0.14));
+    border-radius: 999px;
+    max-width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dtv-cap-tab {
+    background: transparent;
+    border: none;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.dtv-cap-tab:hover {
+    color: var(--dtv-text-primary, #F5F7FA);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.dtv-cap-tab.active {
+    background: var(--dtv-orange-500, #e88c2a);
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(232, 140, 42, 0.35);
+}
+
+/* Grid of all 7 capabilities */
+.dtv-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.75rem;
+}
+
+.dtv-cap-card {
+    grid-column: span 6;
+    background: var(--dtv-bg-raised, #111726);
+    border: 1px solid var(--dtv-border-default, rgba(255,255,255,0.14));
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dtv-cap-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 140, 42, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.dtv-cap-card.featured {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem;
+    background: linear-gradient(145deg, #161D2E, #0E1422);
+    border-color: rgba(232, 140, 42, 0.3);
+}
+
+.dtv-cap-card.featured:hover {
+    border-color: var(--dtv-orange-400, #FF9640);
+}
+
+.dtv-cap-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    background: rgba(232, 140, 42, 0.12);
+    color: var(--dtv-orange-400, #FF9640);
+    border: 1px solid rgba(232, 140, 42, 0.2);
+}
+
+.dtv-cap-card.green .dtv-cap-icon-box {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.dtv-cap-card.blue .dtv-cap-icon-box {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.dtv-cap-card.purple .dtv-cap-icon-box {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.dtv-cap-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.65rem;
+    color: var(--dtv-text-primary, #F5F7FA);
+}
+
+.dtv-cap-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    margin-bottom: 1.5rem;
+}
+
+/* Visual UI Previews inside Capability Cards */
+.dtv-ui-preview {
+    background: var(--dtv-bg-base, #0B0F19);
+    border: 1px solid var(--dtv-border-subtle, rgba(255,255,255,0.08));
+    border-radius: 12px;
+    padding: 1.25rem;
+    font-family: inherit;
+    margin-bottom: 1.5rem;
+}
+
+/* 4-Tier Provenance Badges */
+.provenance-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.725rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.prov-self { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
+.prov-act { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
+.prov-proj { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.25); }
+.prov-assmt { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+
+/* Next Best Action 6-Part Preview Component */
+.nba-preview-card {
+    border-left: 3px solid var(--dtv-orange-500, #e88c2a);
+    background: rgba(232, 140, 42, 0.04);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem;
+}
+.nba-code {
+    font-size: 0.7rem;
+    font-family: monospace;
+    color: var(--dtv-orange-400, #FF9640);
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+.nba-what {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dtv-text-primary, #F5F7FA);
+    margin: 0.25rem 0 0.4rem 0;
+}
+.nba-why {
+    font-size: 0.8125rem;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    line-height: 1.45;
+}
+
+/* Card CTA button */
+.dtv-cap-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dtv-orange-400, #FF9640);
+    text-decoration: none;
+    transition: gap 0.2s ease, color 0.2s ease;
+    margin-top: auto;
+}
+.dtv-cap-cta:hover {
+    gap: 0.75rem;
+    color: var(--dtv-orange-300, #f5a94e);
+}
+
+/* ========================================================================
+   PHASE 3 — FOUR STUDENT JOURNEYS SECTION
+   ======================================================================== */
+.dtv-journeys-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.dtv-journey-card {
+    background: var(--dtv-bg-raised, #111726);
+    border: 1px solid var(--dtv-border-default, rgba(255,255,255,0.14));
+    border-radius: 16px;
+    padding: 2rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.dtv-journey-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.dtv-journey-card.junior:hover { border-color: #10b981; }
+.dtv-journey-card.school:hover { border-color: #3b82f6; }
+.dtv-journey-card.career:hover { border-color: #8b5cf6; }
+.dtv-journey-card.professional:hover { border-color: #f59e0b; }
+
+.dtv-journey-top {
+    margin-bottom: 1.5rem;
+}
+
+.dtv-journey-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.dtv-journey-card.junior .dtv-journey-badge { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+.dtv-journey-card.school .dtv-journey-badge { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+.dtv-journey-card.career .dtv-journey-badge { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+.dtv-journey-card.professional .dtv-journey-badge { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+.dtv-journey-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+    color: var(--dtv-text-primary, #F5F7FA);
+}
+
+.dtv-journey-classes {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dtv-text-tertiary, #6B7385);
+    margin-bottom: 0.85rem;
+}
+
+.dtv-journey-tagline {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--dtv-text-primary, #F5F7FA);
+    margin-bottom: 1rem;
+}
+
+.dtv-journey-explanation {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    margin-bottom: 1.25rem;
+}
+
+.dtv-journey-pillars {
+    list-style: none;
+    margin: 0 0 1.75rem 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.dtv-journey-pillars li {
+    font-size: 0.8125rem;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.4;
+}
+
+.dtv-journey-pillars li i {
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.dtv-journey-card.junior .dtv-journey-pillars li i { color: #34d399; }
+.dtv-journey-card.school .dtv-journey-pillars li i { color: #60a5fa; }
+.dtv-journey-card.career .dtv-journey-pillars li i { color: #a78bfa; }
+.dtv-journey-card.professional .dtv-journey-pillars li i { color: #fbbf24; }
+
+.dtv-journey-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.dtv-journey-card.junior .dtv-journey-cta-btn { background: rgba(16, 185, 129, 0.12); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+.dtv-journey-card.junior .dtv-journey-cta-btn:hover { background: #10b981; color: #FFFFFF; }
+
+.dtv-journey-card.school .dtv-journey-cta-btn { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
+.dtv-journey-card.school .dtv-journey-cta-btn:hover { background: #3b82f6; color: #FFFFFF; }
+
+.dtv-journey-card.career .dtv-journey-cta-btn { background: rgba(139, 92, 246, 0.12); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3); }
+.dtv-journey-card.career .dtv-journey-cta-btn:hover { background: #8b5cf6; color: #FFFFFF; }
+
+.dtv-journey-card.professional .dtv-journey-cta-btn { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+.dtv-journey-card.professional .dtv-journey-cta-btn:hover { background: #f59e0b; color: #FFFFFF; }
+
+/* ========================================================================
+   PRIMARY PROMOTIONAL BANNER & PRODUCT CTAS
+   ======================================================================== */
+.dtv-p2-banner {
+    background: linear-gradient(135deg, rgba(232, 140, 42, 0.15), rgba(139, 92, 246, 0.1));
+    border: 1px solid rgba(232, 140, 42, 0.3);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    margin-top: 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.dtv-p2-banner-title {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 800;
+    margin-bottom: 0.85rem;
+    color: #FFFFFF;
+}
+
+.dtv-p2-banner-sub {
+    font-size: 1.05rem;
+    color: var(--dtv-text-secondary, #9AA3B5);
+    max-width: 680px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.6;
+}
+
+.dtv-p2-banner-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.dtv-btn-p2-primary {
+    background: var(--dtv-orange-500, #e88c2a);
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.85rem 1.85rem;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 16px rgba(232, 140, 42, 0.4);
+    transition: all 0.2s ease;
+}
+.dtv-btn-p2-primary:hover {
+    background: var(--dtv-orange-400, #FF9640);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(232, 140, 42, 0.5);
+    color: #FFFFFF;
+}
+
+.dtv-btn-p2-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--dtv-text-primary, #F5F7FA);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.85rem 1.85rem;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--dtv-border-default, rgba(255,255,255,0.14));
+    transition: all 0.2s ease;
+}
+.dtv-btn-p2-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    color: #FFFFFF;
+}
+
+/* ========================================================================
+   RESPONSIVE MEDIA QUERIES (320px to 1920px)
+   ======================================================================== */
+@media (max-width: 1120px) {
+    .dtv-journeys-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    .dtv-cap-card.featured {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 860px) {
+    .dtv-cap-card {
+        grid-column: span 12;
+    }
+    .dtv-cap-nav-bar {
+        border-radius: 12px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        max-width: 100%;
+        padding: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+    }
+    .dtv-cap-tab {
+        flex-shrink: 0;
+        font-size: 0.8125rem;
+        padding: 0.4rem 0.85rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .dtv-p2-sec {
+        padding: 3.5rem 4%;
+    }
+    .dtv-journeys-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    .dtv-cap-card {
+        padding: 1.5rem;
+    }
+    .dtv-cap-card.featured {
+        padding: 1.5rem;
+    }
+    .dtv-p2-banner {
+        padding: 2rem 1.25rem;
+    }
+    .dtv-p2-banner-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .dtv-btn-p2-primary,
+    .dtv-btn-p2-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .dtv-p2-sec {
+        padding: 2.75rem 3%;
+    }
+    .dtv-p2-title {
+        font-size: 1.75rem;
+    }
+    .dtv-cap-card {
+        padding: 1.25rem 1rem;
+    }
+}
