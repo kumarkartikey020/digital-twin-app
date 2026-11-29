@@ -32,9 +32,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=37f39fda48637663">
+    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=097aa6ebccdd3c24">
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.min.js"></script>
-    <script src="/dist/dtv-student-core.26c62a3e.js?v=37f39fda48637663"></script>
+    <script src="/dist/dtv-student-core.26c62a3e.js?v=097aa6ebccdd3c24"></script>
 </head>
 <body>
 
@@ -500,7 +500,15 @@
 
     <!-- Client Application Logic -->
     <script>
-        var currentSegment = 'school';
+        var currentSegment = (function() {
+            try {
+                var p = new URLSearchParams(window.location.search).get('segment');
+                if (p && ['junior', 'school', 'career', 'professional'].includes(p.toLowerCase())) {
+                    return p.toLowerCase();
+                }
+            } catch (e) {}
+            return 'school';
+        })();
         var activeDashboardData = null;
         var activeRoadmapData = null;
         var activeRoadmapMonth = 1;

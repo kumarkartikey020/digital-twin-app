@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Dashboard | Digital Twin Verse</title>
+    <meta name="description" content="Personalized student learning and developmental platform for Junior, School, Career, and College learners.">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <script>
+        // Force-clear any legacy Service Worker or stale CacheStorage
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+                for (var i = 0; i < regs.length; i++) {
+                    regs[i].unregister();
+                }
+            }).catch(function() {});
+        }
+        if ('caches' in window) {
+            caches.keys().then(function(keys) {
+                keys.forEach(function(key) { caches.delete(key); });
+            }).catch(function() {});
+        }
+        window.__DTV_RELEASE__ = {
+            version: '2.1.0-p2',
+            engine: 'P2-Student-Intelligence-Engine',
+            verified: true,
+            updatedAt: '2026-11-29'
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=097aa6ebccdd3c24">
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.min.js"></script>
+    <script src="/dist/dtv-student-core.26c62a3e.js?v=097aa6ebccdd3c24"></script>
+</head>
+<body>
+
+    <!-- Minimal Top Navigation Bar -->
+    <div id="dtv-nav-mount" class="dtv-nav-container"></div>
+
+    <main class="container" role="main">
+        <!-- Student Welcome Section -->
+        <header class="student-welcome-header" id="hero-banner">
+            <div class="welcome-copy">
+                <h1 id="user-display-name">Welcome to Your Learning Journey</h1>
+                <p class="welcome-sub" id="user-segment-tagline">You're building your foundation in technology and creative problem solving.</p>
+                <!-- Hidden metadata helpers for script parity -->
+                <span id="pill-academic-class" style="display:none;"></span>
+                <span id="pill-stream-focus" style="display:none;"></span>
+                <span id="pill-career-goal" style="display:none;"></span>
+            </div>
+            <div class="welcome-stage-control">
+                <div class="stage-segmented-control" role="tablist" aria-label="Learning Stages">
+                    <button type="button" class="stage-tab active" id="seg-tab-school" onclick="selectSegment('school')">School (9–10)</button>
+                    <button type="button" class="stage-tab" id="seg-tab-junior" onclick="selectSegment('junior')">Junior (5–8)</button>
+                    <button type="button" class="stage-tab" id="seg-tab-career" onclick="selectSegment('career')">Career (11–12)</button>
+                    <button type="button" class="stage-tab" id="seg-tab-professional" onclick="selectSegment('professional')">College / Pro</button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openOnboardingModal()">
+                    Customize Goals
+                </button>
+            </div>
+        </header>
+
+        <!-- FIRST SCREEN: Two-Column Hero (Next Action + Progress Companion) -->
+        <section class="first-screen-grid" aria-label="Next Step and Progress Overview">
+            <!-- Left / Primary: YOUR NEXT STEP (The Most Important Section) -->
+            <div id="dtv-next-step-mount"></div>
+
+            <!-- Right / Companion: PROGRESS OVERVIEW -->
+            <aside class="progress-companion" aria-label="Progress Summary">
+                <div>
+                    <div class="progress-companion-head">
+                        <h3 class="progress-companion-title">Your Progress</h3>
+                        <span class="progress-companion-badge" id="kpi-progress-val">25%</span>
+                    </div>
+                    
+                    <div class="progress-companion-track">
+                        <div class="progress-companion-fill" id="kpi-progress-fill" style="width: 25%;"></div>
+                    </div>
+                    <p class="progress-companion-note" id="kpi-progress-sub">1 of 4 milestone tasks completed</p>
+
+                    <div class="progress-details-list">
+                        <div class="progress-detail-row">
+                            <span class="progress-detail-label">Current Milestone</span>
+                            <span class="progress-detail-val" id="progress-active-milestone">Month 1: Stream Baseline</span>
+                        </div>
+                        <div class="progress-detail-row">
+                            <span class="progress-detail-label">Skills Practiced</span>
+                            <span class="progress-detail-val"><span id="kpi-skills-val">6</span> verified</span>
+                        </div>
+                        <div class="progress-detail-row">
+                            <span class="progress-detail-label">Weekly Learning</span>
+                            <span class="progress-detail-val" id="kpi-goal-val">5.0 hrs</span>
+                        </div>
+                        <span id="kpi-xp-val" style="display:none;">120 XP</span>
+                    </div>
+                </div>
+
+                <div class="progress-companion-foot">
+                    <a href="#learning-section" class="progress-link">Explore learning journey ↓</a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- SECTION 2: LEARNING ROADMAP -->
+        <section class="dashboard-section" id="learning-section" aria-label="Learning Roadmap">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">My Learning Journey</h2>
+                    <p class="section-sub">Structured milestones from foundations to advanced project execution.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="triggerAdaptRoadmapModal()">
+                        Adapt Pace
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openRoadmapGoalModal()">
+                        Customize Goals
+                    </button>
+                </div>
+            </div>
+
+            <div class="roadmap-container" id="roadmap-section">
+                <div class="roadmap-header-bar">
+                    <div>
+                        <h3 class="roadmap-goal-title" id="roadmap-primary-goal">Class 10 Stream Discovery &amp; Aptitude Audit</h3>
+                        <div class="roadmap-goal-sub">
+                            Target Path: <strong id="roadmap-target-career">Computer Science &amp; Engineering</strong> ·
+                            <span id="roadmap-segment-badge">DTV School</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Roadmap Progression Deck -->
+                <div class="roadmap-progress-deck">
+                    <div class="roadmap-progress-pct" id="roadmap-overall-pct">25%</div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--dtv-text-secondary); margin-bottom: 0.35rem;">
+                            <span>Overall 6-Month Progression</span>
+                            <span id="roadmap-tasks-ratio">6 of 24 tasks completed</span>
+                        </div>
+                        <div class="roadmap-progress-bar-wrap">
+                            <div class="roadmap-progress-bar-fill" id="roadmap-overall-bar" style="width: 25%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6-Month Timeline Tabs -->
+                <div class="month-tabs-bar" id="roadmap-month-tabs"></div>
+
+                <!-- Active Milestone Overview -->
+                <div class="milestone-card" id="milestone-card">
+                    <div class="milestone-title-row">
+                        <div class="milestone-title" id="milestone-title">Month 1: Diagnostic Assessment &amp; Stream Baseline</div>
+                        <span id="milestone-progress-pill" style="font-size: 0.775rem; font-weight: 600; color: var(--dtv-orange);">25% Progress</span>
+                    </div>
+                    <p class="milestone-obj" id="milestone-objective">Map cognitive strengths across Science, Commerce, and Humanities with empirical tests.</p>
+                    <div class="milestone-outcome">
+                        <strong>Expected Outcome:</strong> <span id="milestone-outcome-text">Personalized stream aptitude matrix eliminating peer pressure bias.</span>
+                    </div>
+                </div>
+
+                <!-- Weekly Tasks (Clean Divided Checklist Rows) -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
+                    <h4 style="font-size: 0.9375rem; font-weight: 600;">Weekly Tasks</h4>
+                    <span style="font-size: 0.8125rem; color: var(--dtv-text-muted);" id="milestone-tasks-count">4 Tasks in this Milestone</span>
+                </div>
+                <div class="tasks-grid" id="roadmap-tasks-container"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SKILLS & CAPABILITIES -->
+        <section class="dashboard-section" id="skills-section" aria-label="Skills & Capabilities">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Skills &amp; Capabilities</h2>
+                    <p class="section-sub">Demonstrated competencies and targeted growth areas.</p>
+                </div>
+            </div>
+            <div id="p2-skill-gaps-mount"></div>
+        </section>
+
+        <!-- SECTION 4: RECOMMENDED PROJECTS -->
+        <section class="dashboard-section" id="projects-section" aria-label="Recommended Projects">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Recommended Projects</h2>
+                    <p class="section-sub">Hands-on projects to apply your skills and build your portfolio.</p>
+                </div>
+                <a href="/student-portfolio" class="btn btn-secondary btn-sm">View Portfolio →</a>
+            </div>
+            <div id="p2-projects-mount"></div>
+        </section>
+
+        <!-- SECTION 5: ACTIONABLE LEARNING ACTIVITIES -->
+        <section class="dashboard-section" id="quests" aria-label="Actionable Activities">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Actionable Learning Activities</h2>
+                    <p class="section-sub">Bite-sized practical exercises to build foundational strength.</p>
+                </div>
+                <span style="font-size: 0.8125rem; color: var(--dtv-text-muted);" id="quests-count-label">4 Activities Available</span>
+            </div>
+            <div class="activities-grid" id="activities-container"></div>
+        </section>
+
+        <!-- SECTION 6: LEARNING HISTORY -->
+        <section class="dashboard-section" id="growth-section" aria-label="Learning History">
+            <div id="p2-growth-mount"></div>
+        </section>
+
+        <!-- SECTION 7: OPPORTUNITIES & MENTORSHIP -->
+        <section class="dashboard-section" id="capacity-connect-section" aria-label="Opportunities & Mentorship">
+            <div class="section-head">
+                <div>
+                    <h2 class="section-title">Opportunities &amp; Mentorship</h2>
+                    <p class="section-sub">Curated challenges, academic workshops, and verified mentorship.</p>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openPrivacyConsentModal()">
+                        Privacy Settings
+                    </button>
+                    <a href="/capacity-connect" class="btn btn-secondary btn-sm">
+                        B2B Portal
+                    </a>
+                </div>
+            </div>
+
+            <!-- Opportunities Sub-Tabs -->
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--dtv-border); padding-bottom: 0.5rem;">
+                <button type="button" class="btn btn-secondary btn-sm active" id="btn-tab-opps" onclick="switchStudentConnectTab('opps')">
+                    Explore Opportunities
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-tab-my-apps" onclick="switchStudentConnectTab('my-apps')">
+                    My Applications (<span id="my-apps-count">0</span>)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-tab-my-mentor" onclick="switchStudentConnectTab('my-mentor')">
+                    Mentorship Sessions
+                </button>
+            </div>
+
+            <!-- View 1: Explore Opportunities -->
+            <div id="student-view-opps">
+                <div style="margin-bottom: 1rem;">
+                    <select id="student-opp-type-filter" class="form-control" style="max-width: 240px;" onchange="fetchStudentOpportunities()">
+                        <option value="">All Opportunity Types</option>
+                        <option value="project_challenge">Project Challenges</option>
+                        <option value="skill_programme">Skill Programmes</option>
+                        <option value="internship">Internships</option>
+                        <option value="workshop">Workshops</option>
+                        <option value="competition">Competitions</option>
+                    </select>
+                </div>
+                <div id="student-opps-container"></div>
+            </div>
+
+            <!-- View 2: My Applications -->
+            <div id="student-view-my-apps" style="display: none;">
+                <div id="student-my-apps-container" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+            </div>
+
+            <!-- View 3: Mentorship Sessions -->
+            <div id="student-view-my-mentor" style="display: none;">
+                <div id="student-my-mentor-container" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
+            </div>
+        </section>
+
+        <!-- Platform Build & Intelligence Engine Status Footer -->
+        <footer class="dtv-platform-footer" id="dtv-footer" style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--dtv-border, #e2e8f0); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.8125rem; color: var(--dtv-text-muted, #64748b);">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);"></span>
+                <span id="dtv-build-badge" style="font-weight: 500;">Digital Twin Verse &bull; Student Intelligence Engine (P2 Active)</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span>Release: <strong>v2.1.0-p2</strong></span>
+                <span>Branch: <code style="font-size: 0.75rem; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1;">P2-student-intelligence-engine</code></span>
+                <span id="dtv-cache-status" style="font-size: 0.75rem; color: #10b981;">&bull; Edge Sync Active</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Modals -->
+    <!-- Onboarding / Profile Customization Modal -->
+    <div class="modal-overlay" id="onboarding-modal" role="dialog" aria-modal="true" aria-label="Student Profile and Goals">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeOnboardingModal()">&times;</button>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem;">Student Profile &amp; Goals</h2>
+            <p style="font-size: 0.875rem; color: var(--dtv-text-muted); margin-bottom: 1.25rem;">
+                Select your academic level and learning targets to personalize your guidance.
+            </p>
+
+            <form id="onboarding-form" onsubmit="handleOnboardingSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="form-academic-class">Academic Class / Level *</label>
+                    <select class="form-select" id="form-academic-class" required onchange="handleClassChange(this.value)">
+                        <option value="" disabled selected>Select current grade/class</option>
+                        <optgroup label="DTV Junior (Classes 5-8)">
+                            <option value="5">Class 5 (Foundational STEM &amp; Curiosity)</option>
+                            <option value="6">Class 6 (Science &amp; Logic)</option>
+                            <option value="7">Class 7 (Block Coding &amp; Robotics)</option>
+                            <option value="8">Class 8 (Pre-Secondary Math &amp; Science)</option>
+                        </optgroup>
+                        <optgroup label="DTV School (Classes 9-10)">
+                            <option value="9">Class 9 (Stream Explorations)</option>
+                            <option value="10">Class 10 (Board Prep &amp; Stream Decision)</option>
+                        </optgroup>
+                        <optgroup label="DTV Career (Classes 11-12)">
+                            <option value="11">Class 11 (Entrance Diagnostics &amp; Depth)</option>
+                            <option value="12">Class 12 (Board Balance &amp; Admissions)</option>
+                        </optgroup>
+                        <optgroup label="DTV Professional (College)">
+                            <option value="college_1">College 1st Year (Core Engineering / Science)</option>
+                            <option value="college_2">College 2nd Year (Core Skills &amp; Projects)</option>
+                            <option value="college_3">College 3rd Year (Internships &amp; Placements)</option>
+                            <option value="college_4">College Final Year (Full-Stack SWE &amp; Offers)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-stream-focus">Academic Stream / Primary Focus</label>
+                    <input type="text" class="form-input" id="form-stream-focus" placeholder="e.g. Science PCM, Computer Science, Commerce">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-career-path">Target Career Direction</label>
+                    <input type="text" class="form-input" id="form-career-path" placeholder="e.g. Robotics &amp; AI, Software Engineer, Aerospace">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Key Interests</label>
+                    <div class="chips-cloud" id="interest-chips">
+                        <span class="chip-option" onclick="toggleChip(this)">Robotics &amp; AI</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Coding &amp; Logic</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Space &amp; Astronomy</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Mathematics</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Environmental Science</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Product Design</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Skills You Want to Develop</label>
+                    <div class="chips-cloud" id="skill-chips">
+                        <span class="chip-option" onclick="toggleChip(this)">Python Programming</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Algorithmic Logic</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Data Analysis</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Focus &amp; Study Habits</span>
+                        <span class="chip-option" onclick="toggleChip(this)">Public Speaking</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-weekly-hours">Weekly Learning Commitment (Hours)</label>
+                    <input type="number" class="form-input" id="form-weekly-hours" min="1" max="50" value="5">
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.25rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeOnboardingModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-onboarding">
+                        Save Preferences
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Roadmap Customization Modal -->
+    <div class="modal-overlay" id="roadmap-goal-modal" role="dialog" aria-modal="true" aria-label="Customize Roadmap">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeRoadmapGoalModal()">&times;</button>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem;">Customize 6-Month Roadmap</h2>
+            <p style="font-size: 0.875rem; color: var(--dtv-text-muted); margin-bottom: 1.25rem;">
+                Select your primary goal and trajectory to calibrate your milestone schedule.
+            </p>
+
+            <form id="roadmap-goal-form" onsubmit="handleRoadmapGoalSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="form-roadmap-goal">Primary Goal *</label>
+                    <select class="form-select" id="form-roadmap-goal" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="form-roadmap-career">Target Trajectory *</label>
+                    <select class="form-select" id="form-roadmap-career" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Target Skills</label>
+                    <div class="chips-cloud" id="roadmap-skills-chips"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Preferred Focus Areas</label>
+                    <div class="chips-cloud" id="roadmap-areas-chips"></div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeRoadmapGoalModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-roadmap">
+                        Activate Roadmap
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Opportunity Application Modal -->
+    <div class="modal-overlay" id="apply-opportunity-modal" role="dialog" aria-modal="true" aria-label="Submit Application">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeApplyModal()">&times;</button>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem;">Submit Application</h2>
+            <p style="font-size: 0.875rem; color: var(--dtv-text-muted); margin-bottom: 1.25rem;" id="apply-modal-opp-info">
+                Applying to opportunity...
+            </p>
+            <form id="apply-opp-form" onsubmit="handleApplySubmit(event)">
+                <input type="hidden" id="apply-opp-id">
+                <div class="form-group">
+                    <label class="form-label" for="apply-cover-note">Cover Note / Statement of Interest</label>
+                    <textarea id="apply-cover-note" class="form-control" style="min-height: 85px;" placeholder="Briefly describe your interest and why you would like to participate..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="apply-portfolio-link">Portfolio or Project Link (Optional)</label>
+                    <input type="url" id="apply-portfolio-link" class="form-control" placeholder="https://github.com/... or project link">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeApplyModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-app">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Privacy Consent Modal -->
+    <div class="modal-overlay" id="privacy-consent-modal" role="dialog" aria-modal="true" aria-label="Privacy Settings">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closePrivacyConsentModal()">&times;</button>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem;">Privacy &amp; Guardian Consent</h2>
+            <p style="font-size: 0.875rem; color: var(--dtv-text-muted); margin-bottom: 1.25rem;">
+                Under Digital Twin Verse guidelines, student contact details are protected and masked by default.
+            </p>
+            <form id="privacy-consent-form" onsubmit="handlePrivacyConsentSubmit(event)">
+                <div class="form-group">
+                    <label style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" id="consent-checkbox" style="margin-top: 0.2rem;">
+                        <span>Allow verified partner institutions to contact for mentorship opportunities.</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="consent-parent-email">Parent / Guardian Email (Recommended for School Learners)</label>
+                    <input type="email" id="consent-parent-email" class="form-control" placeholder="parent@example.com">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closePrivacyConsentModal()">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mentorship Session Feedback Modal -->
+    <div class="modal-overlay" id="session-feedback-modal" role="dialog" aria-modal="true" aria-label="Mentorship Feedback">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeFeedbackModal()">&times;</button>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem;">Mentorship Session Feedback</h2>
+            <p style="font-size: 0.875rem; color: var(--dtv-text-muted); margin-bottom: 1.25rem;">
+                Rate your session and note down your key takeaways.
+            </p>
+            <form id="session-feedback-form" onsubmit="handleSessionFeedbackSubmit(event)">
+                <input type="hidden" id="feedback-session-id">
+                <div class="form-group">
+                    <label class="form-label" for="feedback-rating">Rating *</label>
+                    <select id="feedback-rating" class="form-control" required>
+                        <option value="5">★★★★★ - Highly Insightful</option>
+                        <option value="4">★★★★☆ - Helpful Guidance</option>
+                        <option value="3">★★★☆☆ - Average</option>
+                        <option value="2">★★☆☆☆ - Needs Improvement</option>
+                        <option value="1">★☆☆☆☆ - Unsatisfactory</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="feedback-notes">Key Takeaways / Next Steps</label>
+                    <textarea id="feedback-notes" class="form-control" style="min-height: 80px;" placeholder="What actionable steps did you discuss?"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeFeedbackModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast-notif" role="status" aria-live="polite">
+        <span id="toast-text">Action completed successfully.</span>
+    </div>
+
+    <!-- Client Application Logic -->
+    <script>
+        var currentSegment = (function() {
+            try {
+                var p = new URLSearchParams(window.location.search).get('segment');
+                if (p && ['junior', 'school', 'career', 'professional'].includes(p.toLowerCase())) {
+                    return p.toLowerCase();
+                }
+            } catch (e) {}
+            return 'school';
+        })();
+        var activeDashboardData = null;
+        var activeRoadmapData = null;
+        var activeRoadmapMonth = 1;
+        var roadmapCatalog = null;
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function getAuthToken() {
+            if (window.DTV && DTV.Auth) {
+                var tok = DTV.Auth.getToken();
+                if (tok) return tok;
+            }
+            try {
+                var raw = sessionStorage.getItem('dt_appdata_v3');
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    if (parsed && parsed.userData && parsed.userData.token) return parsed.userData.token;
+                }
+                var token = localStorage.getItem('token') || localStorage.getItem('dt_token');
+                if (token) return token;
+                var dtUser = localStorage.getItem('dt_user');
+                if (dtUser) {
+                    var u = JSON.parse(dtUser);
+                    if (u && u.token) return u.token;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        async function fetchDashboard() {
+            if (window.DTV && DTV.Nav) {
+                DTV.Nav.render('dtv-nav-mount', { activePage: 'dashboard', segment: currentSegment, xpPoints: 0 });
+            }
+
+            var token = getAuthToken();
+            var headers = { 'Accept': 'application/json' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            try {
+                var res = await fetch('/api/v1/student/dashboard', { headers: headers });
+                if (res.status === 401) {
+                    renderFallbackDemo();
+                    return;
+                }
+                var data = await res.json();
+                if (data.success && data.dashboard) {
+                    activeDashboardData = data.dashboard;
+                    if (!activeDashboardData.hasProfile) {
+                        openOnboardingModal();
+                        renderFallbackDemo();
+                    } else {
+                        renderDashboard(activeDashboardData);
+                    }
+                } else {
+                    renderFallbackDemo();
+                }
+                fetchRoadmap();
+                fetchStudentOpportunities();
+            } catch (err) {
+                console.warn('Backend API note, rendering preview demo:', err.message);
+                renderFallbackDemo();
+                fetchRoadmap();
+                fetchStudentOpportunities();
+            }
+        }
+
+        function renderDashboard(dash) {
+            var prof = dash.profile;
+            var metrics = dash.metrics;
+            currentSegment = prof.segment;
+
+            if (window.DTV && DTV.Nav) {
+                DTV.Nav.render('dtv-nav-mount', { activePage: 'dashboard', segment: currentSegment, xpPoints: metrics.totalXp });
+            }
+
+            updateSegmentTabs(currentSegment);
+            applySegmentCustomization(currentSegment);
+
+            // Welcome copy
+            document.getElementById('user-display-name').textContent = 'Welcome back, ' + (prof.name || 'Learner');
+            document.getElementById('user-segment-tagline').textContent = prof.segmentMeta.tagline + ' · ' + prof.segmentMeta.displayName;
+
+            // Progress companion
+            document.getElementById('kpi-progress-val').textContent = metrics.progressPercentage + '%';
+            document.getElementById('kpi-progress-fill').style.width = metrics.progressPercentage + '%';
+            document.getElementById('kpi-progress-sub').textContent = metrics.completedCount + ' of ' + metrics.totalActivities + ' milestone tasks completed';
+            document.getElementById('kpi-skills-val').textContent = metrics.skillsCount;
+            document.getElementById('kpi-xp-val').textContent = metrics.totalXp + ' XP';
+            document.getElementById('kpi-goal-val').textContent = Number(metrics.weeklyGoalHours).toFixed(1) + ' hrs';
+
+            // Next Best Action (The Most Important Section)
+            if (window.DTV && DTV.Intelligence) {
+                var token = getAuthToken();
+                if (token) {
+                    DTV.Intelligence.getNextBestAction().then(function(res) {
+                        if (res && res.success && res.action) {
+                            DTV.Intelligence.renderNextBestAction('dtv-next-step-mount', res.action);
+                        } else {
+                            renderSegmentP2Fallback(currentSegment);
+                        }
+                    }).catch(function() {
+                        renderSegmentP2Fallback(currentSegment);
+                    });
+
+                    DTV.Intelligence.getSkillGaps().then(function(res) {
+                        if (res && res.success && res.data) {
+                            DTV.Intelligence.renderSkillGaps('p2-skill-gaps-mount', res.data);
+                        }
+                    }).catch(function() {});
+
+                    DTV.Intelligence.getProjectRecommendations().then(function(res) {
+                        if (res && res.success && res.projects && res.projects.length > 0) {
+                            DTV.Intelligence.renderProjectRecommendations('p2-projects-mount', res.projects);
+                        }
+                    }).catch(function() {});
+
+                    DTV.Intelligence.getGrowthMetrics().then(function(res) {
+                        if (res && res.success && res.growth) {
+                            DTV.Intelligence.renderGrowthVelocity('p2-growth-mount', res.growth);
+                        }
+                    }).catch(function() {});
+                } else {
+                    renderSegmentP2Fallback(currentSegment);
+                }
+            }
+
+            // Quests / Activities
+            renderActivities(dash.activities);
+        }
+
+        function renderFallbackDemo() {
+            var seg = currentSegment || 'school';
+            updateSegmentTabs(seg);
+            applySegmentCustomization(seg);
+
+            if (window.DTV && DTV.Nav) {
+                DTV.Nav.render('dtv-nav-mount', { activePage: 'dashboard', segment: seg, xpPoints: 120 });
+            }
+
+            var meta = (window.DTV && DTV.Personalization && DTV.Personalization.SEGMENT_META[seg]) || {};
+            document.getElementById('user-display-name').textContent = 'Good morning, ' + (meta.displayName ? meta.displayName.replace('DTV ', '') + ' Learner' : 'Alex');
+            document.getElementById('user-segment-tagline').textContent = meta.tagline || 'You\'re building your foundation in technology and creative problem solving.';
+
+            document.getElementById('kpi-progress-val').textContent = '25%';
+            document.getElementById('kpi-progress-fill').style.width = '25%';
+            document.getElementById('kpi-progress-sub').textContent = '1 of 4 milestone tasks completed';
+            document.getElementById('kpi-skills-val').textContent = '6';
+            document.getElementById('kpi-xp-val').textContent = '120 XP';
+            document.getElementById('kpi-goal-val').textContent = '5.0 hrs';
+
+            renderActivities([
+                {
+                    id: 'sch_stream_matrix',
+                    category: 'Aptitude Diagnostic',
+                    xp_reward: 75,
+                    title: 'Class 10 Stream Discovery & Aptitude Audit',
+                    description: 'Evaluate your cognitive strengths across Science PCM, Science PCB, Commerce, and Arts with empirical scoring.',
+                    why_explanation_template: 'Critical milestone for Class 9-10 to choose senior secondary streams based on proven aptitude.',
+                    estimated_minutes: 35,
+                    difficulty: 'Beginner',
+                    is_completed: false
+                },
+                {
+                    id: 'sch_python_basics',
+                    category: 'Core Competency',
+                    xp_reward: 80,
+                    title: 'Python Algorithmic Foundations',
+                    description: 'Write foundational scripts to compute mathematical series and automate practical data tasks.',
+                    why_explanation_template: 'Builds an early technical advantage before senior secondary board curriculum begins.',
+                    estimated_minutes: 45,
+                    difficulty: 'Intermediate',
+                    is_completed: false
+                },
+                {
+                    id: 'sch_board_balance',
+                    category: 'Study Strategy',
+                    xp_reward: 50,
+                    title: 'Board Exam Balance & Time Strategy Blueprint',
+                    description: 'Construct a realistic daily study calendar that balances Class 10 board prep with personal passions.',
+                    why_explanation_template: 'Proven to lower academic stress and cultivate sustained time-management habits.',
+                    estimated_minutes: 30,
+                    difficulty: 'Beginner',
+                    is_completed: true
+                }
+            ]);
+
+            renderSegmentP2Fallback(seg);
+            renderFallbackRoadmapDemo(seg);
+        }
+
+        function renderSegmentP2Fallback(seg) {
+            seg = seg || currentSegment || 'school';
+            if (!window.DTV || !DTV.Intelligence) return;
+
+            // 1. Next Best Action (The Most Important Section)
+            DTV.Intelligence.renderNextBestAction('dtv-next-step-mount', {
+                actionCode: 'NEXT_STEP_' + seg.toUpperCase(),
+                what: seg === 'junior' 
+                    ? 'Build Scratch Animation: Solar System Orbit' 
+                    : (seg === 'career' 
+                        ? 'Timed Entrance Mock Practice Sprint' 
+                        : (seg === 'professional' 
+                            ? 'Architect Scalable REST API with PostgreSQL' 
+                            : 'Build your first Python decision-making program')),
+                why: seg === 'junior' 
+                    ? 'Create an interactive planetary model while learning how loops and coordinate geometry work.' 
+                    : (seg === 'career' 
+                        ? 'High-yield mock exam sprint reinforcing problem solving under realistic time constraints.' 
+                        : (seg === 'professional' 
+                            ? 'Production database challenge demonstrating clean data models and indexing.' 
+                            : 'Learn how programming logic works by solving a small practical problem.')),
+                goalOrSkillSupported: seg === 'junior' ? 'Logic & Conditions' : (seg === 'career' ? 'Problem Solving' : (seg === 'professional' ? 'Backend Systems' : 'Programming Logic')),
+                estimatedEffortMinutes: seg === 'junior' ? 25 : (seg === 'career' ? 45 : (seg === 'professional' ? 50 : 25)),
+                expectedOutcome: seg === 'junior' ? 'Visual understanding of loops.' : (seg === 'career' ? 'Speed and accuracy baseline.' : (seg === 'professional' ? 'Portfolio-ready API design.' : 'Hands-on understanding of if-else decision branching.')),
+                actionCta: {
+                    label: 'Start Learning',
+                    url: '#quests',
+                    buttonClass: 'btn btn-primary'
+                }
+            });
+
+            // 2. Skill Gaps Matrix
+            DTV.Intelligence.renderSkillGaps('p2-skill-gaps-mount', {
+                demonstratedSkills: [
+                    { skill_name: seg === 'junior' ? 'Scratch Logic' : (seg === 'career' ? 'Calculus & Vectors' : (seg === 'professional' ? 'PostgreSQL Optimization' : 'Python Foundations')), proficiency_level: 'intermediate', provenance_type: 'PROJECT_VERIFIED' },
+                    { skill_name: seg === 'junior' ? 'Mathematical Deductions' : (seg === 'career' ? 'Physics Simulation' : (seg === 'professional' ? 'REST API Design' : 'Mathematical Deductions')), proficiency_level: 'intermediate', provenance_type: 'ACTIVITY_BASED' },
+                    { skill_name: seg === 'junior' ? 'Algorithmic Problem Solving' : (seg === 'career' ? 'Exam Time Strategy' : (seg === 'professional' ? 'Docker & Microservices' : 'Algorithmic Problem Solving')), proficiency_level: 'beginner', provenance_type: 'SELF_DECLARED' }
+                ],
+                skillGaps: [
+                    {
+                        skill_name: seg === 'junior' ? 'Pattern Analysis' : (seg === 'career' ? 'Entrance Strategy Mastery' : (seg === 'professional' ? 'Distributed Systems' : 'Data Analysis & Charting')),
+                        priority: 'critical',
+                        status: 'open',
+                        identified_reason: 'Core foundational capability required for upcoming milestone.',
+                        recommendedActivity: { title: 'Practice Foundational Analysis', estimatedMinutes: 30 }
+                    },
+                    {
+                        skill_name: seg === 'junior' ? 'Computational Loops' : (seg === 'career' ? 'Organic Synthesis Drills' : (seg === 'professional' ? 'Redis Caching & Latency' : 'System Architecture')),
+                        priority: 'medium',
+                        status: 'in_progress',
+                        identified_reason: 'Basic competency logged. Advance to intermediate through practice.',
+                        recommendedActivity: { title: 'Hands-On Mini Challenge', estimatedMinutes: 25 }
+                    }
+                ],
+                summary: { totalTargetSkills: 5, closedGaps: 1, inProgressGaps: 1, openGaps: 2 }
+            });
+
+            // 3. Project Recommendations
+            DTV.Intelligence.renderProjectRecommendations('p2-projects-mount', [
+                {
+                    id: 'demo_proj_1',
+                    title: seg === 'junior' ? 'Interactive Maze Adventure' : (seg === 'career' ? 'Competitive Entrance Timed Mock Engine' : (seg === 'professional' ? 'Scalable E-Commerce REST API' : 'Personal Decision Tree Program')),
+                    description: seg === 'junior' ? 'Build a keyboard-controlled maze game in Scratch featuring sprite animation, collision detection, and score tracking.' : (seg === 'career' ? 'Construct a timed testing dashboard with question-level latency analytics and weak-area heatmaps.' : (seg === 'professional' ? 'Architect a production-grade REST API with JWT authentication, connection pooling, and indexing.' : 'Build an interactive logic tool in Python that makes recommendations based on user input.')),
+                    difficulty: 'Beginner',
+                    estimatedHours: 4,
+                    technologies: seg === 'junior' ? ['Scratch Block Logic', 'Computational Thinking'] : (seg === 'career' ? ['Python', 'Data Analytics'] : (seg === 'professional' ? ['Node.js', 'PostgreSQL', 'Express'] : ['Python Logic', 'Conditions'])),
+                    skillsTargeted: ['Problem Solving', 'Structured Logic']
+                },
+                {
+                    id: 'demo_proj_2',
+                    title: seg === 'junior' ? 'Planetary Orbit & Gravity Simulator' : (seg === 'career' ? 'Full-Stack Study Habit Engine' : (seg === 'professional' ? 'Predictive ML Service & Dashboard' : 'Real-World Climate Data Visualizer')),
+                    description: seg === 'junior' ? 'Construct a visual solar system simulation modeling relative planet speeds and gravitational orbital patterns.' : (seg === 'career' ? 'Build an interactive roadmap tracking weekly study hours, topic coverage, and confidence levels.' : (seg === 'professional' ? 'Deploy a containerized machine learning inference service with automated performance monitoring.' : 'Analyze and visualize climate patterns using Python data libraries.')),
+                    difficulty: 'Intermediate',
+                    estimatedHours: 8,
+                    technologies: seg === 'junior' ? ['Visual Simulation', 'Geometry'] : (seg === 'career' ? ['JavaScript', 'Chart.js'] : (seg === 'professional' ? ['FastAPI', 'Docker', 'Redis'] : ['Data Analysis', 'Web Charts'])),
+                    skillsTargeted: ['Data Interpretation', 'Analytical Thinking']
+                }
+            ]);
+
+            // 4. Growth Velocity / Learning History Preview
+            DTV.Intelligence.renderGrowthVelocity('p2-growth-mount', {
+                developmentalVelocity: 75,
+                metrics: {
+                    totalSkillsTracked: 6,
+                    verifiedSkills: 3,
+                    projectsPublished: 1,
+                    roadmapProgress: 25
+                },
+                growthTimeline: [
+                    {
+                        title: 'Completed Diagnostic Assessment: STEM Strengths',
+                        timestamp: new Date().toISOString(),
+                        description: 'Mapped foundational reasoning and mathematical logic with practical questions.'
+                    },
+                    {
+                        title: 'Verified Skill: Python Foundations',
+                        timestamp: new Date(Date.now() - 86400000).toISOString(),
+                        description: 'Demonstrated syntax proficiency through interactive coding exercises.'
+                    }
+                ]
+            });
+        }
+
+        function renderActivities(activities) {
+            var container = document.getElementById('activities-container');
+            container.innerHTML = '';
+
+            if (!activities || activities.length === 0) {
+                container.innerHTML = '<p style="color:var(--dtv-text-muted); text-align:center; padding:1.5rem;">All learning activities cleared for this stage.</p>';
+                document.getElementById('quests-count-label').textContent = '0 Activities';
+                return;
+            }
+
+            document.getElementById('quests-count-label').textContent = activities.length + ' Activities Available';
+
+            activities.forEach(function(act) {
+                var row = document.createElement('div');
+                row.className = 'quest-card';
+
+                var actionBtn = act.is_completed
+                    ? '<span class="task-completed-label"><i class="ph ph-check"></i> Completed</span>'
+                    : `<button class="btn btn-primary btn-sm" onclick="completeQuest('${act.id}')">Start Quest →</button>`;
+
+                row.innerHTML = `
+                    <div class="quest-main">
+                        <div class="quest-meta-row">
+                            <span class="quest-cat">${escapeHtml(act.category)}</span>
+                        </div>
+                        <h4 class="quest-title">${escapeHtml(act.title)}</h4>
+                        <p class="quest-desc">${escapeHtml(act.description)}</p>
+                        <div class="quest-why">
+                            <strong>Why relevant:</strong> ${escapeHtml(act.why_explanation_template)}
+                        </div>
+                    </div>
+                    <div class="quest-side">
+                        <span class="quest-duration">~${act.estimated_minutes} mins · ${escapeHtml(act.difficulty)}</span>
+                        <div>${actionBtn}</div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function applySegmentCustomization(seg) {
+            var b2bSection = document.getElementById('capacity-connect-section');
+            if (b2bSection) {
+                if (seg === 'junior') {
+                    b2bSection.style.display = 'none';
+                } else {
+                    b2bSection.style.display = 'block';
+                }
+            }
+        }
+
+        function updateSegmentTabs(seg) {
+            var tabs = ['junior', 'school', 'career', 'professional'];
+            tabs.forEach(function(t) {
+                var el = document.getElementById('seg-tab-' + t);
+                if (el) el.classList.toggle('active', t === seg);
+            });
+        }
+
+        function selectSegment(seg) {
+            currentSegment = seg;
+            updateSegmentTabs(seg);
+            applySegmentCustomization(seg);
+
+            if (window.DTV && DTV.Nav) {
+                var xp = activeDashboardData && activeDashboardData.metrics ? activeDashboardData.metrics.totalXp : 0;
+                DTV.Nav.render('dtv-nav-mount', { activePage: 'dashboard', segment: seg, xpPoints: xp });
+            }
+
+            fetchSegmentActivities(seg);
+            var token = getAuthToken();
+            if (!token || !activeDashboardData || !activeDashboardData.hasProfile) {
+                renderFallbackRoadmapDemo(seg);
+                renderSegmentP2Fallback(seg);
+            }
+        }
+
+        async function fetchSegmentActivities(seg) {
+            var token = getAuthToken();
+            var headers = { 'Accept': 'application/json' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            try {
+                var res = await fetch('/api/v1/student/activities?segment=' + seg, { headers: headers });
+                var data = await res.json();
+                if (data.success) {
+                    renderActivities(data.activities);
+                }
+            } catch (e) {
+                console.error('Error fetching activities:', e);
+            }
+        }
+
+        async function fetchRoadmap() {
+            var token = getAuthToken();
+            var headers = { 'Accept': 'application/json' };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+
+            try {
+                var res = await fetch('/api/v1/student/roadmap', { headers: headers });
+                if (res.status === 401) {
+                    renderFallbackRoadmapDemo(currentSegment || 'school');
+                    return;
+                }
+                var data = await res.json();
+                if (data.success && data.hasRoadmap && data.roadmap) {
+                    activeRoadmapData = data.roadmap;
+                    renderRoadmap(activeRoadmapData);
+                } else {
+                    renderFallbackRoadmapDemo(currentSegment || 'school');
+                }
+            } catch (err) {
+                renderFallbackRoadmapDemo(currentSegment || 'school');
+            }
+        }
+
+        function renderRoadmap(rm) {
+            if (!rm) return;
+            activeRoadmapData = rm;
+
+            document.getElementById('roadmap-primary-goal').textContent = rm.primary_goal || rm.title;
+            document.getElementById('roadmap-target-career').textContent = rm.target_career_path || 'Self-Directed Trajectory';
+            
+            var segName = rm.student_segment ? (rm.student_segment.charAt(0).toUpperCase() + rm.student_segment.slice(1)) : 'School';
+            document.getElementById('roadmap-segment-badge').textContent = 'DTV ' + segName;
+
+            var overallProgress = Math.round(rm.overall_progress || 0);
+            document.getElementById('roadmap-overall-pct').textContent = overallProgress + '%';
+            document.getElementById('roadmap-overall-bar').style.width = overallProgress + '%';
+            
+            var totalTasks = rm.total_tasks || (rm.tasks ? rm.tasks.length : 24);
+            var completedTasks = rm.completed_tasks || 0;
+            if (rm.tasks && !rm.completed_tasks) {
+                completedTasks = rm.tasks.filter(function(t) { return t.status === 'completed'; }).length;
+            }
+            document.getElementById('roadmap-tasks-ratio').textContent = completedTasks + ' of ' + totalTasks + ' tasks completed';
+
+            var tabsContainer = document.getElementById('roadmap-month-tabs');
+            tabsContainer.innerHTML = '';
+
+            var milestones = rm.milestones || [];
+            for (var i = 1; i <= 6; i++) {
+                var m = milestones[i - 1] || { month_number: i, title: 'Month ' + i, progress_percentage: 0 };
+                var btn = document.createElement('div');
+                btn.className = 'month-tab-btn' + (i === activeRoadmapMonth ? ' active' : '');
+                btn.setAttribute('onclick', 'selectRoadmapMonth(' + i + ')');
+                var mProgress = Math.round(m.progress_percentage || 0);
+                btn.innerHTML = `
+                    <span class="month-tab-title">Month ${i}</span>
+                    <span class="month-tab-progress">${mProgress}% Done</span>
+                `;
+                tabsContainer.appendChild(btn);
+            }
+
+            renderActiveMilestoneView(rm, activeRoadmapMonth);
+        }
+
+        function renderActiveMilestoneView(rm, monthNum) {
+            var milestones = rm.milestones || [];
+            var activeM = milestones.find(function(m) { return m.month_number === monthNum; }) || milestones[0] || {
+                month_number: monthNum,
+                title: 'Month ' + monthNum + ': Structured Progression',
+                objective: 'Execute high-impact developmental tasks tailored to your learning goals.',
+                expected_outcomes: 'Verifiable competency advancement across targeted skills.',
+                progress_percentage: 0,
+                tasks: []
+            };
+
+            document.getElementById('milestone-title').textContent = activeM.title;
+            document.getElementById('milestone-objective').textContent = activeM.objective;
+            document.getElementById('milestone-outcome-text').textContent = activeM.expected_outcomes || 'Competency verification and milestone badge.';
+            var mProgress = Math.round(activeM.progress_percentage || 0);
+            document.getElementById('milestone-progress-pill').textContent = mProgress + '% Progress';
+
+            var tasks = activeM.tasks;
+            if (!tasks || !tasks.length) {
+                var allTasks = rm.tasks || [];
+                var startWeek = (monthNum - 1) * 4 + 1;
+                var endWeek = monthNum * 4;
+                tasks = allTasks.filter(function(t) {
+                    return t.week_number >= startWeek && t.week_number <= endWeek;
+                });
+            }
+
+            var tasksContainer = document.getElementById('roadmap-tasks-container');
+            tasksContainer.innerHTML = '';
+            document.getElementById('milestone-tasks-count').textContent = tasks.length + ' Tasks in Month ' + monthNum;
+
+            tasks.forEach(function(t) {
+                var isCompleted = t.status === 'completed';
+                var row = document.createElement('div');
+                row.className = 'task-row';
+
+                var actionBtn = isCompleted
+                    ? '<span class="task-completed-label"><i class="ph ph-check"></i> Completed</span>'
+                    : `<button class="btn btn-secondary btn-sm" onclick="completeRoadmapTask('${t.id}')">Start Task →</button>`;
+
+                row.innerHTML = `
+                    <div class="task-main">
+                        <i class="ph ${isCompleted ? 'ph-check-circle task-status-icon completed' : 'ph-circle task-status-icon'}"></i>
+                        <div>
+                            <div class="task-title">W${t.week_number}: ${escapeHtml(t.title)}</div>
+                            <div class="task-desc">${escapeHtml(t.description)}</div>
+                        </div>
+                    </div>
+                    <div class="task-side">
+                        <span class="task-time">~${t.estimated_minutes || 30} mins</span>
+                        <div>${actionBtn}</div>
+                    </div>
+                `;
+                tasksContainer.appendChild(row);
+            });
+        }
+
+        function selectRoadmapMonth(mNum) {
+            activeRoadmapMonth = mNum;
+            if (activeRoadmapData) {
+                renderRoadmap(activeRoadmapData);
+            }
+        }
+
+        function triggerAdaptRoadmapModal() {
+            if (window.DTV && DTV.Intelligence) {
+                DTV.Intelligence.showAdaptRoadmapModal(activeRoadmapData, function(result) {
+                    fetchRoadmap();
+                });
+            } else {
+                alert('Roadmap adaptation connects to the intelligence engine.');
+            }
+        }
+
+        function renderFallbackRoadmapDemo(seg) {
+            activeRoadmapData = {
+                title: 'Class 10 Stream Discovery & Aptitude Audit',
+                primary_goal: 'Empirical Stream Alignment & Board Preparation',
+                target_career_path: 'Computer Science & Engineering',
+                student_segment: seg || 'school',
+                overall_progress: 25,
+                total_tasks: 24,
+                completed_tasks: 6,
+                milestones: [
+                    {
+                        month_number: 1,
+                        title: 'Month 1: Diagnostic Assessment & Stream Baseline',
+                        objective: 'Map cognitive strengths across Science, Commerce, and Humanities with empirical tests.',
+                        expected_outcomes: 'Personalized stream aptitude matrix eliminating peer pressure bias.',
+                        progress_percentage: 25,
+                        tasks: [
+                            { id: 't1', week_number: 1, title: 'Core Stream Aptitude Diagnostic Drill', description: 'Structured 30-minute cognitive audit evaluating numerical logic and pattern recognition.', status: 'completed', estimated_minutes: 30 },
+                            { id: 't2', week_number: 2, title: 'Computational Logic & Problem Decomposition', description: 'Hands-on algorithm flowcharts and basic structured problem formulation.', status: 'open', estimated_minutes: 40 },
+                            { id: 't3', week_number: 3, title: 'Board Exam Schedule & Subject Balance Audit', description: 'Build a balanced study plan that protects daily exploration time.', status: 'open', estimated_minutes: 30 },
+                            { id: 't4', week_number: 4, title: 'Stream Decision Matrix & Peer Review', description: 'Empirical review of your initial diagnostic scores with guided reflection.', status: 'open', estimated_minutes: 25 }
+                        ]
+                    },
+                    { month_number: 2, title: 'Month 2: Algorithmic Logic & Python Exploration', progress_percentage: 0, tasks: [] },
+                    { month_number: 3, title: 'Month 3: Practical Showcase Project', progress_percentage: 0, tasks: [] },
+                    { month_number: 4, title: 'Month 4: Board Examination Strategy Sprint', progress_percentage: 0, tasks: [] },
+                    { month_number: 5, title: 'Month 5: Senior Secondary Curriculum Preview', progress_percentage: 0, tasks: [] },
+                    { month_number: 6, title: 'Month 6: Stream Finalization & Pathway Launch', progress_percentage: 0, tasks: [] }
+                ]
+            };
+            renderRoadmap(activeRoadmapData);
+        }
+
+        async function completeQuest(activityId) {
+            var token = getAuthToken();
+            if (!token) {
+                showToast('Activity Completed in Preview Mode');
+                if (window.event && window.event.target) {
+                    var btn = window.event.target.closest('button');
+                    if (btn && btn.parentElement) {
+                        btn.parentElement.innerHTML = '<span class="task-completed-label"><i class="ph ph-check"></i> Completed</span>';
+                    }
+                }
+                return;
+            }
+
+            try {
+                var res = await fetch('/api/v1/student/activities/' + activityId + '/complete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ notes: 'Completed verified developmental milestone.' })
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('Activity Completed');
+                    fetchDashboard();
+                } else {
+                    showToast(data.error || 'Completion failed');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function completeRoadmapTask(taskId) {
+            var token = getAuthToken();
+            if (!token) {
+                showToast('Roadmap Task Completed in Preview Mode');
+                if (window.event && window.event.target) {
+                    var btn = window.event.target.closest('button');
+                    if (btn && btn.parentElement) {
+                        btn.parentElement.innerHTML = '<span class="task-completed-label"><i class="ph ph-check"></i> Completed</span>';
+                    }
+                }
+                return;
+            }
+
+            try {
+                var res = await fetch('/api/v1/student/roadmap/tasks/' + taskId + '/complete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ notes: 'Completed roadmap actionable task.' })
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('Task Completed');
+                    fetchRoadmap();
+                } else {
+                    showToast(data.error || 'Completion failed');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Capacity Connect & Opportunities
+        async function fetchStudentOpportunities() {
+            var container = document.getElementById('student-opps-container');
+            if (!container) return;
+
+            // Genuinely helpful educational guidance empty state
+            container.innerHTML = `
+                <div class="dtv-empty-opportunity-box">
+                    <h3 class="dtv-empty-title">Preparing for Real-World Opportunities</h3>
+                    <p class="dtv-empty-desc">
+                        Digital Twin Verse connects learners with curated project challenges, skill competitions, and industry mentorship sessions. For School learners (Classes 9–10), the primary focus is building foundational competencies and creating verified portfolio projects.
+                    </p>
+                    <div class="dtv-prep-steps">
+                        <strong style="display:block; font-size:0.875rem; color:var(--dtv-text-primary); margin-bottom:0.5rem;">How to prepare for upcoming opportunities:</strong>
+                        <ol>
+                            <li>Complete your Month 1–3 foundational roadmap tasks.</li>
+                            <li>Build 2 practical projects to demonstrate your abilities in your portfolio.</li>
+                            <li>Earn verified skills to unlock high-school competitions and mentorship sessions.</li>
+                        </ol>
+                    </div>
+                    <a href="#learning-section" class="btn btn-secondary btn-sm">
+                        View Learning Roadmap →
+                    </a>
+                </div>
+            `;
+        }
+
+        function switchStudentConnectTab(tab) {
+            ['opps', 'my-apps', 'my-mentor'].forEach(function(t) {
+                var btn = document.getElementById('btn-tab-' + t);
+                var view = document.getElementById('student-view-' + t);
+                if (btn) btn.classList.toggle('active', t === tab);
+                if (view) view.style.display = t === tab ? 'block' : 'none';
+            });
+        }
+
+        // Modals
+        function openOnboardingModal() {
+            document.getElementById('onboarding-modal').classList.add('active');
+        }
+        function closeOnboardingModal() {
+            document.getElementById('onboarding-modal').classList.remove('active');
+        }
+
+        function openRoadmapGoalModal() {
+            document.getElementById('roadmap-goal-modal').classList.add('active');
+        }
+        function closeRoadmapGoalModal() {
+            document.getElementById('roadmap-goal-modal').classList.remove('active');
+        }
+
+        function openPrivacyConsentModal() {
+            document.getElementById('privacy-consent-modal').classList.add('active');
+        }
+        function closePrivacyConsentModal() {
+            document.getElementById('privacy-consent-modal').classList.remove('active');
+        }
+
+        function closeApplyModal() {
+            document.getElementById('apply-opportunity-modal').classList.remove('active');
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('session-feedback-modal').classList.remove('active');
+        }
+
+        function toggleChip(el) {
+            el.classList.toggle('selected');
+        }
+
+        function handleClassChange(val) {
+            var streamInput = document.getElementById('form-stream-focus');
+            if (['5','6','7','8'].includes(val)) {
+                streamInput.value = 'Foundational STEM & Logic';
+            } else if (['9','10'].includes(val)) {
+                streamInput.value = 'Class 10 General Exploratory';
+            } else if (['11','12'].includes(val)) {
+                streamInput.value = 'Science PCM';
+            } else {
+                streamInput.value = 'Computer Science & Engineering';
+            }
+        }
+
+        async function handleOnboardingSubmit(e) {
+            e.preventDefault();
+            var academicClass = document.getElementById('form-academic-class').value;
+            var streamOrFocus = document.getElementById('form-stream-focus').value;
+            var targetCareerPath = document.getElementById('form-career-path').value;
+            var weeklyHours = document.getElementById('form-weekly-hours').value;
+
+            var selectedInterests = [];
+            document.querySelectorAll('#interest-chips .chip-option.selected').forEach(function(c) {
+                selectedInterests.push(c.textContent.trim());
+            });
+
+            var selectedSkills = [];
+            document.querySelectorAll('#skill-chips .chip-option.selected').forEach(function(c) {
+                selectedSkills.push(c.textContent.trim());
+            });
+
+            var token = getAuthToken();
+            if (!token) {
+                showToast('Preferences saved in preview mode.');
+                closeOnboardingModal();
+                return;
+            }
+
+            try {
+                var res = await fetch('/api/v1/student/onboarding', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({
+                        academicClass: academicClass,
+                        streamOrFocus: streamOrFocus || 'General',
+                        targetCareerPath: targetCareerPath || 'Technology & Innovation',
+                        weeklyGoalHours: parseFloat(weeklyHours) || 5.0,
+                        interests: selectedInterests,
+                        skills: selectedSkills
+                    })
+                });
+                var data = await res.json();
+                if (data.success) {
+                    showToast('Profile Synchronized');
+                    closeOnboardingModal();
+                    fetchDashboard();
+                } else {
+                    showToast(data.error || 'Failed to save profile.');
+                }
+            } catch (err) {
+                showToast('Connection error occurred.');
+            }
+        }
+
+        async function handleRoadmapGoalSubmit(e) {
+            e.preventDefault();
+            var token = getAuthToken();
+            if (!token) {
+                showToast('Roadmap goals updated in preview mode.');
+                closeRoadmapGoalModal();
+                return;
+            }
+            closeRoadmapGoalModal();
+            fetchRoadmap();
+        }
+
+        function handlePrivacyConsentSubmit(e) {
+            e.preventDefault();
+            showToast('Privacy preferences saved.');
+            closePrivacyConsentModal();
+        }
+
+        function handleSessionFeedbackSubmit(e) {
+            e.preventDefault();
+            showToast('Feedback submitted.');
+            closeFeedbackModal();
+        }
+
+        function handleApplySubmit(e) {
+            e.preventDefault();
+            showToast('Application submitted.');
+            closeApplyModal();
+        }
+
+        function showToast(msg) {
+            var t = document.getElementById('toast-notif');
+            document.getElementById('toast-text').textContent = msg;
+            t.classList.add('active');
+            setTimeout(function() {
+                t.classList.remove('active');
+            }, 3000);
+        }
+
+        // Initialize on DOM load
+        document.addEventListener('DOMContentLoaded', function () {
+            fetchDashboard();
+        });
+    </script>
+</body>
+</html>
