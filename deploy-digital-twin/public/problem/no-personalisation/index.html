@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>No Personalisation in Traditional Counseling | Digital Twin Verse</title>
+    <meta name="description" content="Discover why generic career advice fails modern students and how AI-powered personal digital twins deliver hyper-personalized career trajectories.">
+    <link rel="canonical" href="https://digitaltwinvrs.com/problem/no-personalisation">
+    <link rel="stylesheet" href="/dist/main.04ec0bdd.css?v=5025575e6af9d709">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #FAFAFA !important;
+            background-color: #FAFAFA !important;
+            color: #09090b;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .prob-page-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .prob-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: #09090b;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        .prob-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(167, 139, 250, 0.12);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            color: #a78bfa;
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .prob-back-btn:hover {
+            background: rgba(167, 139, 250, 0.25);
+            color: #09090b;
+            transform: translateX(-3px);
+        }
+        .prob-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 5rem;
+        }
+        .prob-badge {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        .prob-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #09090b;
+            line-height: 1.25;
+            margin-bottom: 1.2rem;
+        }
+        .prob-title span {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: #a78bfa;
+        }
+        .prob-lead {
+            font-size: 1.15rem;
+            color: #52525b;
+            line-height: 1.7;
+            background: #FFFFFF;
+            border-left: 4px solid #a78bfa;
+            padding: 1.2rem 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2.5rem;
+        }
+        .prob-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+        .stat-box {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #a78bfa;
+            margin-bottom: 0.3rem;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #09090b;
+            margin-bottom: 0.4rem;
+        }
+        .stat-sub {
+            font-size: 0.8rem;
+            color: #71717a;
+        }
+        .prob-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #09090b;
+            margin-top: 3rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .prob-content-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 16px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+        .prob-content-card h3 {
+            font-size: 1.1rem;
+            color: #18181b;
+            margin-top: 0;
+            margin-bottom: 0.6rem;
+        }
+        .prob-content-card p {
+            color: #71717a;
+            margin: 0;
+            line-height: 1.7;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+        .news-card {
+            background: rgba(167, 139, 250, 0.05);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .news-meta {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #a78bfa;
+            margin-bottom: 0.5rem;
+        }
+        .news-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #09090b;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        .news-text {
+            font-size: 0.85rem;
+            color: #52525b;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .solution-box {
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.12), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 3.5rem;
+        }
+        .solution-box h2 {
+            font-size: 1.5rem;
+            color: #09090b;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        .solution-box ul {
+            padding-left: 1.2rem;
+            color: #52525b;
+            line-height: 1.8;
+            margin-bottom: 1.8rem;
+        }
+        .action-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn-primary-dtv {
+            background: linear-gradient(135deg, #7c3aed, #a78bfa);
+            color: #09090b;
+            padding: 0.8rem 1.6rem;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-primary-dtv:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(124, 58, 237, 0.6);
+        }
+        .btn-secondary-dtv {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.2);
+            color: #09090b;
+            padding: 0.8rem 1.6rem;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.3s ease;
+        }
+        .btn-secondary-dtv:hover {
+            background: #FAFAFA;
+        }
+
+        /* LIVE AI MENTOR DRAWER MODAL */
+        .ai-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .ai-drawer-overlay.active { display: flex; }
+        .ai-drawer-box {
+            background: #FFFFFF;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(167, 139, 250, 0.2);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 650px;
+            height: 80vh;
+            max-height: 650px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        .ai-drawer-header {
+            padding: 1.2rem 1.5rem;
+            background: #FFFFFF;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .ai-drawer-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #09090b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .ai-drawer-status {
+            font-size: 0.72rem;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.15);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+        .ai-drawer-close {
+            background: none;
+            border: none;
+            color: #71717a;
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .ai-drawer-close:hover { color: #09090b; }
+        .ai-chat-messages {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .chat-msg.ai {
+            background: rgba(167, 139, 250, 0.12);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            color: #09090b;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .chat-msg.user {
+            background: #7c3aed;
+            color: #09090b;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .ai-quick-prompts {
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .prompt-pill {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #52525b;
+            font-size: 0.78rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .prompt-pill:hover {
+            background: rgba(167, 139, 250, 0.2);
+            color: #09090b;
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+        .ai-drawer-input {
+            padding: 1rem 1.5rem;
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            gap: 0.8rem;
+        }
+        .ai-drawer-input input {
+            flex: 1;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+            color: #09090b;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .ai-drawer-input button {
+            background: #7c3aed;
+            border: none;
+            color: #09090b;
+            font-weight: 700;
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .ai-drawer-input button:hover { background: #6d28d9; }
+
+        /* SKILL ROADMAP BUILDER MODAL */
+        .roadmap-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .roadmap-modal-overlay.active { display: flex; }
+        .roadmap-card {
+            background: linear-gradient(135deg, #1e1b4b, #0f172a);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 35px rgba(124, 58, 237, 0.25);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 620px;
+            padding: 2rem;
+            position: relative;
+            color: #09090b;
+        }
+        .roadmap-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            color: #71717a;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .roadmap-close:hover { color: #09090b; }
+        .roadmap-select-box select {
+            width: 100%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 0.6rem 0.8rem;
+            color: #09090b;
+            outline: none;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+        .roadmap-select-box select option { background: #0f172a; color: #09090b; }
+        .roadmap-phase-list {
+            background: #FFFFFF;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .prob-stats-grid { grid-template-columns: 1fr; }
+            .news-grid { grid-template-columns: 1fr; }
+            .action-btns { flex-direction: column; }
+            .action-btns button, .action-btns a { text-align: center; justify-content: center; width: 100%; }
+        }
+    </style>
+    
+<link rel="stylesheet" href="/css/premium-theme.css?v=light3">
+</head>
+<body>
+    <header class="prob-page-header">
+        <a href="/" class="prob-brand">
+            <span>✨ Digital Twin Verse</span>
+        </a>
+        <a href="/" class="prob-back-btn">
+            &larr; Back to Home
+        </a>
+    </header>
+
+    <main class="prob-container">
+        <span class="prob-badge">🎯 The Problem Breakdown</span>
+        <h1 class="prob-title">No Personalisation in Counseling.<br><span>One size fits none in modern careers.</span></h1>
+        
+        <div class="prob-lead">
+            Traditional career counseling uses static 20-minute multiple-choice tests or broad advice like "Science has scope" or "Commerce is safe". They ignore your unique cognitive profile, emerging AI technologies, personal interests, and real skill speed.
+        </div>
+
+        <div class="prob-stats-grid">
+            <div class="stat-box">
+                <div class="stat-num">91%</div>
+                <div class="stat-label">Generic Advice Rate</div>
+                <div class="stat-sub">Counseling uses template responses</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">15 Mins</div>
+                <div class="stat-label">Average Session Time</div>
+                <div class="stat-sub">Insufficient to map potential</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">80+</div>
+                <div class="stat-label">New AI Career Roles</div>
+                <div class="stat-sub">Ignored by traditional counselors</div>
+            </div>
+        </div>
+
+        <h2 class="prob-section-title">🔍 Deep Dive Analysis</h2>
+        
+        <div class="prob-content-card">
+            <h3>1. The Flaw of Static Psychometric Tests</h3>
+            <p>Paper-based tests evaluate a student's mood on a single day with 30 static questions. They fail to track how fast a student learns, how they perform under real project challenges, or their creative problem-solving ability.</p>
+        </div>
+
+        <div class="prob-content-card">
+            <h3>2. Ignorance of Modern 2026 Tech &amp; AI Roles</h3>
+            <p>Most traditional advisors are unaware of cutting-edge fields like Prompt Engineering, AI Ethics &amp; Compliance, Bio-Informatics, and Autonomous Systems Engineering, restricting students to 4–5 traditional professions.</p>
+        </div>
+
+        <h2 class="prob-section-title">📰 2026 Industry News &amp; Market Insights</h2>
+
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-meta">TechCrunch India · Feb 2026</div>
+                <div class="news-title">Skill-First Hiring Overtakes College Tier Rankings</div>
+                <p class="news-text">Leading tech employers report 65% of hiring decisions in 2026 are based on verified project simulation portfolios rather than degree titles or institute names.</p>
+            </div>
+            <div class="news-card">
+                <div class="news-meta">Forbes Tech · Jan 2026</div>
+                <div class="news-title">Hyper-Personalized AI Education Outperforms Standard Coaching</div>
+                <p class="news-text">Adaptive AI platforms that tailor guidance to a student's cognitive twin see a 3x higher retention and career satisfaction rate.</p>
+            </div>
+        </div>
+
+        <div class="solution-box">
+            <h2>✨ How Digital Twin Verse Solves This</h2>
+            <ul>
+                <li><strong>Dynamic AI Digital Twin:</strong> Your twin continuously learns from every quiz, simulation, and interaction, building a 360-degree real-time skill map.</li>
+                <li><strong>Customized Skill Roadmaps:</strong> Get step-by-step learning paths tailored to your current level, target role, and preferred learning pace.</li>
+                <li><strong>Real-World Project Avatars:</strong> Build verified portfolio projects inside the platform to prove your ability to top employers.</li>
+            </ul>
+
+            <div class="action-btns">
+                <button onclick="openLiveAIMentor('no-personalisation')" class="btn-primary-dtv">Talk to AI Career Mentor &rarr;</button>
+                <button onclick="openRoadmapModal()" class="btn-secondary-dtv">Generate My AI Skill Roadmap 🧬</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- LIVE AI MENTOR DRAWER MODAL -->
+    <div id="ai-mentor-overlay" class="ai-drawer-overlay">
+        <div class="ai-drawer-box">
+            <div class="ai-drawer-header">
+                <div class="ai-drawer-title">
+                    🤖 DTV AI Career Mentor
+                    <span class="ai-drawer-status">● Live 24/7</span>
+                </div>
+                <button class="ai-drawer-close" onclick="closeLiveAIMentor()">&times;</button>
+            </div>
+            <div class="ai-chat-messages" id="ai-chat-body">
+                <div class="chat-msg ai">
+                    👋 <strong>Hello! I am your DTV AI Career Advisor.</strong><br>
+                    I don't give template advice! Tell me your current grade/degree, favorite subjects, and hobbies to receive a personalized AI career roadmap.
+                </div>
+            </div>
+            <div class="ai-quick-prompts">
+                <span class="prompt-pill" onclick="sendQuickPrompt('Build a personalized roadmap for AI Engineering')">🤖 AI Engineer Roadmap</span>
+                <span class="prompt-pill" onclick="sendQuickPrompt('How does DTV personalize my skill twin?')">🧬 How Skill Twin works</span>
+                <span class="prompt-pill" onclick="sendQuickPrompt('Generate Skill Roadmap')">🧬 Skill Roadmap</span>
+            </div>
+            <div class="ai-drawer-input">
+                <input type="text" id="ai-user-input" placeholder="Type your career question..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendUserMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKILL ROADMAP BUILDER MODAL -->
+    <div id="skill-roadmap-overlay" class="roadmap-modal-overlay">
+        <div class="roadmap-card">
+            <button class="roadmap-close" onclick="closeRoadmapModal()">&times;</button>
+            <h2 style="margin-top:0; font-size:1.4rem; color: #09090b;">🧬 Instant AI Skill Roadmap Builder</h2>
+            <p style="color: #52525b; font-size:0.85rem; margin-bottom:1rem;">Select your target 2026 career role to build a 4-phase personalized skill milestone checklist.</p>
+            
+            <div class="roadmap-select-box">
+                <select id="roadmap-target-role" onchange="renderRoadmapPhases()">
+                    <option value="ai-eng">Full-Stack AI Engineer (Python, PyTorch, LLM Agents)</option>
+                    <option value="ai-pm">AI Product Manager (PRDs, Metrics, User Journey)</option>
+                    <option value="design">AI UI/UX Architect (Figma, Prompt Interface, Systems)</option>
+                </select>
+            </div>
+
+            <div class="roadmap-phase-list" id="roadmap-phase-box">
+                <!-- Dynamically Rendered -->
+            </div>
+
+            <div style="margin-top:1.5rem; text-align:center;">
+                <button onclick="closeRoadmapModal(); openLiveAIMentor('no-personalisation');" class="btn-primary-dtv" style="width:100%; justify-content:center;">Track Skill Twin Milestones Free &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLiveAIMentor(topic) {
+            document.getElementById('ai-mentor-overlay').classList.add('active');
+            document.getElementById('ai-user-input').focus();
+        }
+        function closeLiveAIMentor() {
+            document.getElementById('ai-mentor-overlay').classList.remove('active');
+        }
+        function openRoadmapModal() {
+            document.getElementById('skill-roadmap-overlay').classList.add('active');
+            renderRoadmapPhases();
+        }
+        function closeRoadmapModal() {
+            document.getElementById('skill-roadmap-overlay').classList.remove('active');
+        }
+        function renderRoadmapPhases() {
+            const role = document.getElementById('roadmap-target-role').value;
+            const box = document.getElementById('roadmap-phase-box');
+            
+            if (role === 'ai-eng') {
+                box.innerHTML = `
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#a78bfa; font-weight:700;">Phase 1 (Month 1): Python &amp; Data Structures</div>
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#34d399; font-weight:700;">Phase 2 (Month 2): Neural Networks &amp; PyTorch</div>
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#facc15; font-weight:700;">Phase 3 (Month 3): LangChain, RAG &amp; Vector DBs</div>
+                    <div style="font-size:0.88rem; color:#60a5fa; font-weight:700;">Phase 4 (Month 4): DTV Avatar Portfolio Deployment</div>
+                `;
+            } else if (role === 'ai-pm') {
+                box.innerHTML = `
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#a78bfa; font-weight:700;">Phase 1 (Month 1): AI Product Strategy &amp; PRDs</div>
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#34d399; font-weight:700;">Phase 2 (Month 2): User Feedback Loops &amp; A/B Metrics</div>
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#facc15; font-weight:700;">Phase 3 (Month 3): Model Economics &amp; API Costs</div>
+                    <div style="font-size:0.88rem; color:#60a5fa; font-weight:700;">Phase 4 (Month 4): DTV AI PM Case Study Avatar</div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#a78bfa; font-weight:700;">Phase 1 (Month 1): Visual Hierarchy &amp; Figma Systems</div>
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#34d399; font-weight:700;">Phase 2 (Month 2): Generative AI Design Tools</div>
+                    <div style="margin-bottom:0.8rem; font-size:0.88rem; color:#facc15; font-weight:700;">Phase 3 (Month 3): Conversational UI &amp; Voice Interfaces</div>
+                    <div style="font-size:0.88rem; color:#60a5fa; font-weight:700;">Phase 4 (Month 4): DTV Spatial Design Portfolio Avatar</div>
+                `;
+            }
+        }
+        function sendQuickPrompt(text) {
+            if (text.includes('Skill Roadmap')) {
+                closeLiveAIMentor();
+                openRoadmapModal();
+                return;
+            }
+            document.getElementById('ai-user-input').value = text;
+            sendUserMessage();
+        }
+        function handleChatKeyPress(e) {
+            if (e.key === 'Enter') sendUserMessage();
+        }
+        function sendUserMessage() {
+            const input = document.getElementById('ai-user-input');
+            const val = input.value.trim();
+            if (!val) return;
+            
+            const chatBody = document.getElementById('ai-chat-body');
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg user';
+            userMsg.textContent = val;
+            chatBody.appendChild(userMsg);
+            
+            input.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+            
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'chat-msg ai';
+                
+                let response = "";
+                const lower = val.toLowerCase();
+                if (lower.includes('roadmap') || lower.includes('ai engineer')) {
+                    response = "🤖 <strong>Personalized AI Engineer Roadmap (2026):</strong><br>1. <strong>Core Math &amp; Logic:</strong> Linear algebra + Python fundamentals.<br>2. <strong>AI Frameworks:</strong> PyTorch, LangChain, Transformers.<br>3. <strong>Avatar Simulation:</strong> Build 2 LLM Agent projects on DTV.<br>4. <strong>Salary Expectation:</strong> ₹14L–₹22L starting CTC.";
+                } else if (lower.includes('compare') || lower.includes('design')) {
+                    response = "⚖️ <strong>CS vs UI/UX Personalisation:</strong><br>• If you love structured problem-solving &amp; logic -> CS / AI Engineering.<br>• If you love visual psychology, user research &amp; aesthetics -> Product Design / UI/UX.";
+                } else {
+                    response = "✨ <strong>Hyper-Personalized AI Advice:</strong><br>Unlike 20-minute static tests, your DTV digital twin continuously tracks your learning velocity across projects, ensuring your roadmap stays updated in real time.";
+                }
+                
+                aiMsg.innerHTML = response;
+                chatBody.appendChild(aiMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>

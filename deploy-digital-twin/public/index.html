@@ -12,7 +12,7 @@
 
         gtag('config', 'G-G79C8YZYXF');
     </script>
-    <script src="/dist/analytics.d7758758.js?v=097aa6ebccdd3c24"></script>
+    <script src="/dist/analytics.d7758758.js?v=5025575e6af9d709"></script>
     <meta name="google-site-verification" content="JqI4ie5AN2FqEf6IiFaV1aagZj-uKcFR91x1r8khGCw">
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <meta name="msvalidate.01" content="BING_VERIFICATION_CODE_HERE">
@@ -116,12 +116,12 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="preload" href="/dist/main.ec205e06.css?v=097aa6ebccdd3c24" as="style">
+    <link rel="preload" href="/dist/main.04ec0bdd.css?v=5025575e6af9d709" as="style">
 
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/dist/main.ec205e06.css?v=097aa6ebccdd3c24">
+    <link rel="stylesheet" href="/dist/main.04ec0bdd.css?v=5025575e6af9d709">
     <link rel="stylesheet" href="/css/premium-theme.css?v=dark-fix2">
     <link rel="stylesheet" href="/css/dtv-design-system.css?v=saas-2.2">
     <link rel="stylesheet" href="/css/dtv-homepage-intelligence.css?v=p2-live">
@@ -497,173 +497,199 @@
 
     <div class="noise-overlay"></div>
     <!-- NAV -->
-    <nav id="nav" class="nav-modern">
-        <div class="logo-modern" onclick="goHome()">
-            <img src="/img/dtv-logo.jpg" alt="DTV" fetchpriority="high" width="38" height="38">
-            <div class="logo-text-modern">
-                <h1>Digital<em>Twin Verse</em> <span
-                        style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">-
-                        AI-Powered Career Guidance &amp; Personalized Learning for Your Future</span></h1>
-                <div class="logo-sub">by DTV Family</div>
-            </div>
-        </div>
-
-        <div class="nav-right-container">
-            <div class="nav-links-modern">
-                <a href="/genesis" class="nav-link" style="color: var(--dtv-orange-500); font-weight: 700;">Diagnostic (Genesis™)</a>
-                <a href="#intelligence-engine" class="nav-link">Intelligence Engine</a>
-
-                <div class="nav-dropdown">
-                    <span class="nav-link dropdown-toggle">Student Platform <svg width="12" height="12" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" style="margin-bottom:-2px; margin-left: 2px;">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg></span>
-                    <div class="dropdown-menu">
-                        <a href="/student-dashboard.html">Student Dashboard</a>
-                        <a href="/student-dashboard.html#onboarding">Student Intelligence Profile</a>
-                        <a href="/student-dashboard.html#skills-section">Skill Gap Analysis</a>
-                        <a href="/student-dashboard.html#learning-section">Adaptive Learning Roadmap</a>
-                        <a href="/student-dashboard.html#projects-section">Projects &amp; Portfolio</a>
-                        <a href="/student-dashboard.html#growth-section">Growth Intelligence</a>
-                        <a href="/capacity-connect.html">Opportunities &amp; Placement</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <span class="nav-link dropdown-toggle">Student Journeys <svg width="12" height="12" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" style="margin-bottom:-2px; margin-left: 2px;">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg></span>
-                    <div class="dropdown-menu">
-                        <a href="/student-dashboard.html?segment=junior">🌟 DTV Junior (Class 5–8)</a>
-                        <a href="/student-dashboard.html?segment=school">🎯 DTV School (Class 9–10)</a>
-                        <a href="/student-dashboard.html?segment=career">🚀 DTV Career (Class 11–12)</a>
-                        <a href="/student-dashboard.html?segment=professional">💼 DTV College &amp; Professional</a>
-                    </div>
-                </div>
-
-                <a href="/parent" class="nav-link" style="color: #a78bfa; font-weight: 600;">Parent Portal</a>
-                <a href="/institutions" class="nav-link" style="color: #60a5fa; font-weight: 700;">For Colleges</a>
-
-                <div class="nav-dropdown">
-                    <span class="nav-link dropdown-toggle">More <svg width="12" height="12" viewBox="0 0 24 24"
-                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                            stroke-linejoin="round" style="margin-bottom:-2px; margin-left: 2px;">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                        </svg></span>
-                    <div class="dropdown-menu">
-                        <a href="#how" data-workspace="public">How It Works</a>
-                        <a href="#dashboard"
-                            onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);}">Career
-                            Explorer</a>
-                        <a href="/leaderboard.html">Weekly Leaderboard</a>
-                        <a href="/blog">Blog &amp; Resources</a>
-                        <a href="/organization">Organization Workspace</a>
-                        <a href="#rev" data-workspace="public">Reviews</a>
-                    </div>
+    <header class="dtv-site-header">
+        <nav id="nav" class="nav-modern dtv-navbar" role="navigation" aria-label="Main Navigation">
+            <!-- ZONE 1: BRAND IDENTITY -->
+            <div class="dtv-nav-brand logo-modern" onclick="goHome()" role="banner">
+                <img src="/img/dtv-logo.jpg" alt="DTV" fetchpriority="high" width="38" height="38">
+                <div class="logo-text-modern">
+                    <h1>Digital<em>Twin Verse</em> <span
+                            style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">-
+                            AI-Powered Career Guidance &amp; Personalized Learning for Your Future</span></h1>
+                    <div class="logo-sub">by DTV Family</div>
                 </div>
             </div>
 
-            <div class="nav-divider"></div>
+            <!-- ZONE 2: CENTER NAVIGATION & DROPDOWNS -->
+            <div class="dtv-nav-center nav-links-modern" id="nav-center-links">
+                <ul class="dtv-nav-list" role="menubar">
+                    <li role="none"><a href="/genesis" class="dtv-nav-link dtv-nav-link-highlight" role="menuitem">Diagnostic (Genesis™)</a></li>
+                    <li role="none"><a href="#intelligence-engine" class="dtv-nav-link" role="menuitem">Intelligence Engine</a></li>
 
-            <div class="nav-actions-modern">
+                    <li class="dtv-dropdown nav-dropdown" role="none">
+                        <button type="button" class="dtv-dropdown-trigger nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
+                            <span>Student Platform</span>
+                            <svg class="dtv-dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <ul class="dtv-dropdown-menu dropdown-menu" role="menu" aria-label="Student Platform">
+                            <li role="none"><a href="/student-dashboard.html" role="menuitem">Student Dashboard</a></li>
+                            <li role="none"><a href="/student-dashboard.html#onboarding" role="menuitem">Student Intelligence Profile</a></li>
+                            <li role="none"><a href="/student-dashboard.html#skills-section" role="menuitem">Skill Gap Analysis</a></li>
+                            <li role="none"><a href="/student-dashboard.html#learning-section" role="menuitem">Adaptive Learning Roadmap</a></li>
+                            <li role="none"><a href="/student-dashboard.html#projects-section" role="menuitem">Projects &amp; Portfolio</a></li>
+                            <li role="none"><a href="/student-dashboard.html#growth-section" role="menuitem">Growth Intelligence</a></li>
+                            <li role="none"><a href="/capacity-connect.html" role="menuitem">Opportunities &amp; Placement</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dtv-dropdown nav-dropdown" role="none">
+                        <button type="button" class="dtv-dropdown-trigger nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
+                            <span>Student Journeys</span>
+                            <svg class="dtv-dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <ul class="dtv-dropdown-menu dropdown-menu" role="menu" aria-label="Student Journeys">
+                            <li role="none"><a href="/student-dashboard.html?segment=junior" role="menuitem">🌟 DTV Junior (Class 5–8)</a></li>
+                            <li role="none"><a href="/student-dashboard.html?segment=school" role="menuitem">🎯 DTV School (Class 9–10)</a></li>
+                            <li role="none"><a href="/student-dashboard.html?segment=career" role="menuitem">🚀 DTV Career (Class 11–12)</a></li>
+                            <li role="none"><a href="/student-dashboard.html?segment=professional" role="menuitem">💼 DTV College &amp; Professional</a></li>
+                        </ul>
+                    </li>
+
+                    <li role="none" class="dtv-nav-item-secondary"><a href="/parent" class="dtv-nav-link dtv-nav-link-parent" role="menuitem">Parent Portal</a></li>
+                    <li role="none" class="dtv-nav-item-secondary"><a href="/institutions" class="dtv-nav-link dtv-nav-link-colleges" role="menuitem">For Colleges</a></li>
+
+                    <li class="dtv-dropdown nav-dropdown" role="none">
+                        <button type="button" class="dtv-dropdown-trigger nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
+                            <span>More</span>
+                            <svg class="dtv-dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                        <ul class="dtv-dropdown-menu dropdown-menu" role="menu" aria-label="More Resources">
+                            <li role="none" class="dtv-dropdown-item-condensed"><a href="/parent" role="menuitem" style="color: #a78bfa; font-weight: 600;">👨‍👩‍👧 Parent Portal</a></li>
+                            <li role="none" class="dtv-dropdown-item-condensed"><a href="/institutions" role="menuitem" style="color: #60a5fa; font-weight: 700;">🏛️ For Colleges</a></li>
+                            <li role="none"><a href="#how" data-workspace="public" role="menuitem">How It Works</a></li>
+                            <li role="none"><a href="#dashboard" onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);}" role="menuitem">Career Explorer</a></li>
+                            <li role="none"><a href="/leaderboard.html" role="menuitem">Weekly Leaderboard</a></li>
+                            <li role="none"><a href="/blog" role="menuitem">Blog &amp; Resources</a></li>
+                            <li role="none"><a href="/organization" role="menuitem">Organization Workspace</a></li>
+                            <li role="none"><a href="#rev" data-workspace="public" role="menuitem">Reviews</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ZONE 3: ACTIONS & UTILITIES -->
+            <div class="dtv-nav-actions nav-actions-modern">
                 <!-- Theme Toggle -->
                 <div class="theme-switcher-menu" id="theme-switcher">
-                    <button class="account-btn theme-btn-modern" onclick="toggleDarkLight()" title="Toggle Dark/Light Mode">
+                    <button type="button" class="account-btn theme-btn-modern dtv-theme-toggle-btn" onclick="toggleDarkLight()" title="Toggle Dark/Light Mode" aria-label="Toggle Dark or Light theme">
                         <i id="theme-icon" class="ph-fill dtv-icon ph-moon"></i>
                     </button>
                 </div>
 
                 <!-- Analyzer -->
-                <button type="button" onclick="openAnalyzer()" class="dtv-btn dtv-btn-secondary"><i
-                        class="ph-fill dtv-icon ph-brain"></i> Analyzer</button>
+                <button type="button" onclick="openAnalyzer()" class="dtv-btn dtv-btn-secondary dtv-nav-cta-analyzer" aria-label="Open Achievement Analyzer">
+                    <i class="ph-fill dtv-icon ph-brain"></i> <span class="dtv-btn-text">Analyzer</span>
+                </button>
 
                 <!-- Free Forever Access -->
-                <button type="button" onclick="window.location.href='/student-dashboard.html'; return false;" class="dtv-btn dtv-btn-primary"><i class="ph-fill dtv-icon ph-sparkle"></i> 100% Free Forever</button>
+                <button type="button" onclick="window.location.href='/student-dashboard.html'; return false;" class="dtv-btn dtv-btn-primary dtv-nav-cta-free" aria-label="Access 100% Free Forever Student Dashboard">
+                    <i class="ph-fill dtv-icon ph-sparkle"></i> <span class="dtv-btn-text">100% Free Forever</span>
+                </button>
 
                 <!-- Account -->
-                <div class="account-menu" id="nav-account-wrap">
-                    <button class="account-btn" id="nav-account-btn" onclick="toggleAccountMenu(event)">
+                <div class="account-menu dtv-account-menu" id="nav-account-wrap">
+                    <button type="button" class="account-btn dtv-account-btn" id="nav-account-btn" onclick="toggleAccountMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="User Account Menu">
                         <span class="account-avatar" id="nav-account-avatar">DT</span>
-                        <span id="nav-account-label" class="hide-mobile">Account</span>
+                        <span id="nav-account-label" class="dtv-account-label hide-mobile">Account</span>
                     </button>
-                    <div class="account-panel" id="nav-account-panel">
+                    <div class="account-panel dtv-account-panel" id="nav-account-panel" role="menu">
                         <div class="acc-item" id="nav-account-link-code"
                             style="display:none; cursor:default; color:#a78bfa; justify-content:space-between;">
-                            <span>Parent Code:</span> <strong id="ui-link-code">-</strong></div>
-                        <button class="acc-item" id="nav-account-signin"
+                            <span>Parent Code:</span> <strong id="ui-link-code">-</strong>
+                        </div>
+                        <button type="button" class="acc-item" id="nav-account-signin"
                             onclick="openLoginGate(); hideAccountMenu()">Sign In</button>
-                        <button class="acc-item" id="nav-account-signup"
+                        <button type="button" class="acc-item" id="nav-account-signup"
                             onclick="openLoginGate('signup'); hideAccountMenu()">Create Account</button>
-                        <!-- Developer DB button removed from public markup -->
-                        <button class="acc-item logout" id="nav-account-logout"
+                        <button type="button" class="acc-item logout" id="nav-account-logout"
                             onclick="if (doLogout()) hideAccountMenu()">Log Out</button>
                     </div>
                 </div>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button type="button" class="hbg dtv-hamburger" id="hbg" onclick="togMenu()" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MOBILE DRAWER BACKDROP -->
+    <div class="dtv-mob-backdrop" id="mob-backdrop" onclick="togMenu(false)" aria-hidden="true"></div>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div class="mob dtv-mob-drawer" id="mob" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+        <div class="dtv-mob-header">
+            <div class="dtv-mob-header-brand" onclick="goHome(); togMenu(false);">
+                <img src="/img/dtv-logo.jpg" alt="DTV" width="28" height="28">
+                <span>Digital<strong>Twin Verse</strong></span>
+            </div>
+            <button type="button" class="dtv-mob-close" onclick="togMenu(false)" aria-label="Close navigation menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="dtv-mob-content">
+            <button type="button" onclick="window.location.href='/student-dashboard.html'; togMenu(false); return false;" class="btn-reset dtv-mob-cta-primary"><i class="ph-fill dtv-icon ph-sparkle"></i> 100% Free Forever</button>
+            <a href="/genesis" class="btn-reset dtv-mob-cta-secondary" style="color: var(--dtv-orange-500) !important;" onclick="togMenu(false)">Diagnostic (Genesis™)</a>
+            <button type="button" onclick="openAnalyzer(); togMenu(false);" class="btn-reset dtv-mob-cta-secondary"><i class="ph-fill dtv-icon ph-brain"></i> Achievement Analyzer</button>
+
+            <button type="button" id="mob-signin" onclick="openLoginGate(); togMenu(false)" class="btn-reset">Sign In</button>
+            <button type="button" id="mob-signup" onclick="openLoginGate('signup'); togMenu(false)" class="btn-reset">Sign Up (Free Forever)</button>
+            <button type="button" id="mob-logout" onclick="if (doLogout()) togMenu(false)" class="btn-reset">Log Out</button>
+            <div id="mob-account-link-code"
+                style="display:none; padding: 0.75rem 0.85rem; color:#a78bfa; font-size: 1rem; font-weight: 600; cursor:default;">
+                Parent Code: <strong id="mob-ui-link-code">-</strong>
+            </div>
+
+            <div class="dtv-mob-section-label" style="color: var(--dtv-orange-400);">Student Intelligence Platform</div>
+            <a href="/student-dashboard.html" onclick="togMenu(false)"><i class="ph-bold ph-squares-four"></i> Student Dashboard</a>
+            <a href="/student-dashboard.html#onboarding" onclick="togMenu(false)"><i class="ph-bold ph-brain"></i> Intelligence Profile</a>
+            <a href="/student-dashboard.html#skills-section" onclick="togMenu(false)"><i class="ph-bold ph-chart-polar"></i> Skill Gap Analysis</a>
+            <a href="/student-dashboard.html#learning-section" onclick="togMenu(false)"><i class="ph-bold ph-compass"></i> Learning Roadmap</a>
+            <a href="/student-dashboard.html#projects-section" onclick="togMenu(false)"><i class="ph-bold ph-git-branch"></i> Projects &amp; Portfolio</a>
+            <a href="/student-dashboard.html#growth-section" onclick="togMenu(false)"><i class="ph-bold ph-chart-line-up"></i> Growth Analytics</a>
+            <a href="/capacity-connect.html" onclick="togMenu(false)"><i class="ph-bold ph-briefcase"></i> Opportunity Matching</a>
+
+            <div class="dtv-mob-section-label" style="color: #34d399;">Four Student Journeys</div>
+            <a href="/student-dashboard.html?segment=junior" onclick="togMenu(false)">🌟 DTV Junior (Class 5–8)</a>
+            <a href="/student-dashboard.html?segment=school" onclick="togMenu(false)">🎯 DTV School (Class 9–10)</a>
+            <a href="/student-dashboard.html?segment=career" onclick="togMenu(false)">🚀 DTV Career (Class 11–12)</a>
+            <a href="/student-dashboard.html?segment=professional" onclick="togMenu(false)">💼 DTV Professional (College)</a>
+
+            <div class="dtv-mob-section-label" style="color: var(--dtv-text-muted);">Solutions &amp; Ecosystem</div>
+            <a href="/parent" style="color: #a78bfa; font-weight: 600;" onclick="togMenu(false)">👨‍👩‍👧 Parent Portal</a>
+            <a href="/institutions" style="color: #60a5fa; font-weight: 600;" onclick="togMenu(false)">🏛️ For Colleges (TPO Pilot)</a>
+            <a href="/leaderboard.html" style="color: #fbbf24; font-weight: 600;" onclick="togMenu(false)"><i class="ph-fill dtv-icon ph-trophy"></i> Leaderboard</a>
+            <a href="/blog" onclick="togMenu(false)">📰 Blog &amp; Resources</a>
+            <a href="/organization" style="color: #4ade80; font-weight: 600;" onclick="togMenu(false)">🏢 Organization Workspace</a>
+            <a href="#how" onclick="togMenu(false)" data-workspace="public">ℹ️ How It Works</a>
+
+            <div style="padding: 1rem 0 0.5rem; border-top: 1px solid var(--dtv-border-subtle, rgba(255, 255, 255, 0.08)); margin-top: 0.5rem;">
+                <p style="color: var(--dtv-text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">Select Theme</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <button type="button" onclick="setTheme('midnight'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: rgba(255, 255, 255, 0.06); border-radius: 6px; font-size: 0.85rem; color: #ffffff;">Midnight</button>
+                    <button type="button" onclick="setTheme('light'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: #ffffff; border-radius: 6px; font-size: 0.85rem; color: #000000;">Light</button>
+                    <button type="button" onclick="setTheme('navy'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: rgba(255, 255, 255, 0.06); border-radius: 6px; font-size: 0.85rem; color: #60a5fa;">Navy</button>
+                    <button type="button" onclick="setTheme('slate'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: rgba(255, 255, 255, 0.06); border-radius: 6px; font-size: 0.85rem; color: #94a3b8;">Slate</button>
+                    <button type="button" onclick="setTheme('forest'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: rgba(255, 255, 255, 0.06); border-radius: 6px; font-size: 0.85rem; color: #4ade80;">Forest</button>
+                    <button type="button" onclick="setTheme('crimson'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: rgba(255, 255, 255, 0.06); border-radius: 6px; font-size: 0.85rem; color: #f87171;">Crimson</button>
+                    <button type="button" onclick="setTheme('magenta'); togMenu(false)" class="btn-reset"
+                        style="padding: 0.4rem 0.8rem; background: rgba(255, 255, 255, 0.06); border-radius: 6px; font-size: 0.85rem; color: #f472b6;">Magenta</button>
+                </div>
             </div>
         </div>
-
-        <div class="hbg" id="hbg" onclick="togMenu()"><span></span><span></span><span></span></div>
-    </nav>
-    <div class="mob" id="mob">
-        <a href="/genesis" style="color: var(--dtv-orange-500); font-weight: 700; font-size: 1.15rem;" onclick="togMenu()">Diagnostic (Genesis™)</a>
-        <button type="button" id="mob-signin" onclick="openLoginGate(); togMenu()" class="btn-reset">Sign In</button>
-        <button type="button" id="mob-signup" onclick="openLoginGate('signup'); togMenu()" class="btn-reset">Sign Up (Free Forever)</button>
-        <!-- Developer DB button removed from mobile markup -->
-        <button type="button" id="mob-logout" onclick="if (doLogout()) togMenu()" class="btn-reset">Log Out</button>
-        <div id="mob-account-link-code"
-            style="display:none; padding: 1rem 1.5rem; color:#a78bfa; font-size: 1.1rem; font-weight: 600; cursor:default;">
-            Parent Code: <strong id="mob-ui-link-code">-</strong></div>
-
-        <div style="padding: 0.75rem 1.5rem 0.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dtv-orange-400);">Student Intelligence Platform</div>
-        <a href="/student-dashboard.html" onclick="togMenu()"><i class="ph-bold ph-squares-four"></i> Student Dashboard</a>
-        <a href="/student-dashboard.html#onboarding" onclick="togMenu()"><i class="ph-bold ph-brain"></i> Intelligence Profile</a>
-        <a href="/student-dashboard.html#skills-section" onclick="togMenu()"><i class="ph-bold ph-chart-polar"></i> Skill Gap Analysis</a>
-        <a href="/student-dashboard.html#learning-section" onclick="togMenu()"><i class="ph-bold ph-compass"></i> Learning Roadmap</a>
-        <a href="/student-dashboard.html#projects-section" onclick="togMenu()"><i class="ph-bold ph-git-branch"></i> Projects &amp; Portfolio</a>
-        <a href="/student-dashboard.html#growth-section" onclick="togMenu()"><i class="ph-bold ph-chart-line-up"></i> Growth Analytics</a>
-        <a href="/capacity-connect.html" onclick="togMenu()"><i class="ph-bold ph-briefcase"></i> Opportunity Matching</a>
-
-        <div style="padding: 0.75rem 1.5rem 0.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #34d399;">Four Student Journeys</div>
-        <a href="/student-dashboard.html?segment=junior" onclick="togMenu()">🌟 DTV Junior (Class 5–8)</a>
-        <a href="/student-dashboard.html?segment=school" onclick="togMenu()">🎯 DTV School (Class 9–10)</a>
-        <a href="/student-dashboard.html?segment=career" onclick="togMenu()">🚀 DTV Career (Class 11–12)</a>
-        <a href="/student-dashboard.html?segment=professional" onclick="togMenu()">💼 DTV Professional (College)</a>
-
-        <div style="padding: 0.75rem 1.5rem 0.25rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mu);">Solutions &amp; Ecosystem</div>
-        <a href="/parent" style="color: #a78bfa; font-weight: 600;" onclick="togMenu()">👨‍👩‍👧 Parent Portal</a>
-        <a href="/institutions" style="color: #60a5fa; font-weight: 600;" onclick="togMenu()">🏛️ For Colleges (TPO Pilot)</a>
-        <a href="/leaderboard.html" style="color: #fbbf24; font-weight: 600;" onclick="togMenu()"><i class="ph-fill dtv-icon ph-trophy"></i> Leaderboard</a>
-        <a href="/blog" onclick="togMenu()">📰 Blog &amp; Resources</a>
-        <a href="/organization" style="color: #4ade80; font-weight: 600;" onclick="togMenu()">🏢 Organization Workspace</a>
-        <a href="#how" onclick="togMenu()" data-workspace="public">ℹ️ How It Works</a>
-        <button type="button" onclick="window.location.href='/student-dashboard.html'; togMenu(); return false;" class="btn-reset" style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: #10b981; width: 100%; text-align: left; font-size: 1.1rem; font-weight: 700;"><i class="ph-fill dtv-icon ph-sparkle"></i> 100% Free Forever</button>
-        <button type="button" onclick="openAnalyzer(); togMenu();" class="btn-reset"
-            style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: var(--wh, #fff); width: 100%; text-align: left; font-size: 1.1rem; font-weight: 600;"><i
-                class="ph-fill dtv-icon ph-brain"></i>
-            Achievement Analyzer</button>
-        <div style="padding: 1rem 1.5rem; border-top: 1px solid rgba(15, 23, 42, 0.1); margin-top: 0.5rem;">
-            <p style="color: var(--mu); font-size: 0.9rem; margin-bottom: 0.5rem;">Select Theme</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <button onclick="setTheme('midnight'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: rgba(15, 23, 42, 0.1); border-radius: 6px; font-size: 0.9rem; color: var(--wh);">Midnight</button>
-                <button onclick="setTheme('light'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: #fff; border-radius: 6px; font-size: 0.9rem; color: #000;">Light</button>
-                <button onclick="setTheme('navy'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: rgba(15, 23, 42, 0.1); border-radius: 6px; font-size: 0.9rem; color: #60a5fa;">Navy</button>
-                <button onclick="setTheme('slate'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: rgba(15, 23, 42, 0.1); border-radius: 6px; font-size: 0.9rem; color: var(--mu);">Slate</button>
-                <button onclick="setTheme('forest'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: rgba(15, 23, 42, 0.1); border-radius: 6px; font-size: 0.9rem; color: #4ade80;">Forest</button>
-                <button onclick="setTheme('crimson'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: rgba(15, 23, 42, 0.1); border-radius: 6px; font-size: 0.9rem; color: #f87171;">Crimson</button>
-                <button onclick="setTheme('magenta'); togMenu()" class="btn-reset"
-                    style="padding: 0.4rem 0.8rem; background: rgba(15, 23, 42, 0.1); border-radius: 6px; font-size: 0.9rem; color: #f472b6;">Magenta</button>
-            </div>
-        </div>
-
     </div>
 
     <!-- TOAST -->
@@ -1886,9 +1912,9 @@
 
 
 
-    <script defer="" src="/dist/careers.e4a25189.js?v=097aa6ebccdd3c24"></script>
-    <script defer="" src="/dist/app.d204d04f.js?v=097aa6ebccdd3c24"></script>
-    <script defer="" src="/dist/ux-engine.f675feed.js?v=097aa6ebccdd3c24"></script>
+    <script defer="" src="/dist/careers.e4a25189.js?v=5025575e6af9d709"></script>
+    <script defer="" src="/dist/app.2eb6d3ec.js?v=5025575e6af9d709"></script>
+    <script defer="" src="/dist/ux-engine.f675feed.js?v=5025575e6af9d709"></script>
 
 
     <!-- PROBLEM INSIGHT MODAL -->

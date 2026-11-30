@@ -3742,16 +3742,87 @@ function renderCareers(filter) {
         }
 
         /* ═══ NAV ════════════════════════════════════════════════════ */
-        function togMenu() {
-            document.getElementById('hbg').classList.toggle('open');
-            document.getElementById('mob').classList.toggle('open');
+        function togMenu(force) {
+            var hbg = document.getElementById('hbg');
+            var mob = document.getElementById('mob');
+            var backdrop = document.getElementById('mob-backdrop');
+            var isOpen;
+            if (typeof force === 'boolean') {
+                isOpen = force;
+                if (hbg) hbg.classList.toggle('open', isOpen);
+                if (mob) mob.classList.toggle('open', isOpen);
+            } else {
+                if (hbg) isOpen = hbg.classList.toggle('open');
+                if (mob) isOpen = mob.classList.toggle('open');
+            }
+            if (backdrop) backdrop.classList.toggle('open', !!isOpen);
+            if (hbg) hbg.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         }
+
         var navEl = document.getElementById('nav');
-        if (navEl) {
+        var siteHeader = document.querySelector('.dtv-site-header');
+        if (navEl || siteHeader) {
             window.addEventListener('scroll', function() {
-                navEl.classList.toggle('sc', window.scrollY > 40);
+                var isScrolled = window.scrollY > 30;
+                if (navEl) navEl.classList.toggle('sc', isScrolled);
+                if (siteHeader) siteHeader.classList.toggle('sc', isScrolled);
             }, { passive: true });
         }
+
+        // Dropdown toggle interactions and accessibility
+        function initNavDropdowns() {
+            var triggers = document.querySelectorAll('.dtv-dropdown-trigger');
+            triggers.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var parent = btn.closest('.dtv-dropdown');
+                    if (!parent) return;
+                    var wasOpen = parent.classList.contains('open');
+                    document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
+                        if (d !== parent) {
+                            d.classList.remove('open');
+                            var b = d.querySelector('.dtv-dropdown-trigger');
+                            if (b) b.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    parent.classList.toggle('open', !wasOpen);
+                    btn.setAttribute('aria-expanded', !wasOpen ? 'true' : 'false');
+                });
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initNavDropdowns);
+        } else {
+            initNavDropdowns();
+        }
+
+        // Accessibility: Escape key closes drawers and menus
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                var mob = document.getElementById('mob');
+                if (mob && mob.classList.contains('open')) {
+                    togMenu(false);
+                }
+                if (typeof hideAccountMenu === 'function') hideAccountMenu();
+                document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
+                    d.classList.remove('open');
+                    var btn = d.querySelector('.dtv-dropdown-trigger');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+        // Outside click closes dropdowns
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dtv-dropdown')) {
+                document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
+                    d.classList.remove('open');
+                    var btn = d.querySelector('.dtv-dropdown-trigger');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
 
         /* ═══ DECORATIVE PARALLAX ═════════════════════════════════ */
         function initDecorativeMotion() {

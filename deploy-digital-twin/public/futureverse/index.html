@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#FAFAFA">
+
+    <title>DTV Futureverse — The Infinite Knowledge Universe | Digital Twin Verse</title>
+    <meta name="description" content="Step beyond the screen. Explore the Futureverse, a massive 3D interactive knowledge universe featuring insights on AI, Human Skills, Future Careers, BioTech, Web3, and Emerging Tech.">
+    
+    <link rel="canonical" href="https://digitaltwinvrs.com/futureverse">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Three.js & GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        body, html { margin: 0; padding: 0; overflow: hidden; background-color: #030712; color: #fff; width: 100%; height: 100%; }
+        #canvas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; }
+        
+        .ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+        .pointer-events-auto { pointer-events: auto; }
+        
+        .glass-panel {
+            background: rgba(10, 15, 30, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .fade-in { animation: fadeIn 1s ease-out forwards; }
+        .fade-out { animation: fadeOut 0.5s ease-out forwards; pointer-events: none; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.98); } }
+
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        
+        .topic-btn { transition: all 0.3s ease; }
+        .topic-btn:hover { background: rgba(255,255,255,0.1); padding-left: 1rem; border-left: 4px solid currentColor; }
+        
+        .planet-label {
+            position: absolute; color: white; font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase;
+            pointer-events: none; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        
+        #loading-screen {
+            position: fixed; inset: 0; z-index: 999; background: #030712;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1s ease;
+        }
+
+        #warp-drive-btn {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(167, 139, 250, 0.2));
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+            transition: all 0.3s ease;
+        }
+        #warp-drive-btn:hover {
+            box-shadow: 0 0 25px rgba(167, 139, 250, 0.6);
+            transform: scale(1.05);
+        }
+    
+        /* Futureverse 2.0 CSS */
+        .hud-panel {
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .challenge-option {
+            transition: all 0.2s ease;
+        }
+        .challenge-option:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        .challenge-option.selected {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.8);
+        }
+        .challenge-option.correct {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.8);
+        }
+        .challenge-option.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.8);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        @keyframes holographicGlitch {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+            10% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -2px); }
+            20% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+            30% { clip-path: inset(40% 0 40% 0); transform: translate(2px, -2px); }
+            40% { clip-path: inset(60% 0 10% 0); transform: translate(-2px, 2px); }
+            50% { clip-path: inset(15% 0 80% 0); transform: translate(2px, -2px); }
+            60% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+            70% { clip-path: inset(20% 0 60% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 2px); }
+            90% { clip-path: inset(5% 0 80% 0); transform: translate(2px, -2px); }
+            100% { clip-path: inset(30% 0 50% 0); transform: translate(-2px, 2px); }
+        }
+
+        .glitch-anim {
+            position: relative;
+        }
+        
+        .glitch-anim::before, .glitch-anim::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: inherit;
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        .glitch-active::before {
+            animation: holographicGlitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            background: rgba(255,0,0,0.2);
+            left: -4px;
+        }
+
+        .glitch-active::after {
+            animation: holographicGlitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite reverse;
+            background: rgba(0,255,255,0.2);
+            left: 4px;
+        }
+        
+        @keyframes warpShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+            50% { transform: translate(2px, -2px) rotate(0.5deg); }
+            75% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+            100% { transform: translate(2px, 2px) rotate(0.5deg); }
+        }
+        .warp-shake {
+            animation: warpShake 0.1s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="w-16 h-16 rounded-full border-4 border-slate-800 border-t-purple-500 animate-spin mb-6"></div>
+        <h1 class="text-3xl font-display font-bold text-white tracking-widest uppercase">Initializing The Infinite Universe</h1>
+        <p class="text-slate-500 mt-2 font-mono text-sm" id="loading-text">Loading 9 Realms & 60+ Data Nodes...</p>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-container"></div>
+    
+    <!-- Planet Labels injected here by JS -->
+    <div id="labels-container" class="ui-layer"></div>
+
+    
+    <!-- First-Time User Guide -->
+    <div id="guide-modal" class="hidden absolute inset-0 z-[200] bg-black/90 backdrop-blur-md items-center justify-center p-4 pointer-events-auto opacity-0 transition-opacity duration-300">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl relative text-center max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl md:text-3xl font-display font-bold text-white mb-6 uppercase tracking-widest">How To Explore</h2>
+            
+            <div class="space-y-6 text-left text-slate-300">
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold shrink-0">1</div>
+                    <div><strong class="text-white">MOVE:</strong> Look around the universe (Drag / Touch).</div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold shrink-0">2</div>
+                    <div><strong class="text-white">DISCOVER:</strong> Every world contains deep knowledge. Click a glowing planet to enter.</div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">3</div>
+                    <div><strong class="text-white">INTERACT:</strong> Decode knowledge nodes inside each world.</div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold shrink-0">4</div>
+                    <div><strong class="text-white">CHALLENGE:</strong> Complete adaptive challenges to increase your Mastery and Level.</div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-8 h-8 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold shrink-0">5</div>
+                    <div><strong class="text-white">EVOLVE:</strong> The universe adapts to how you learn. No final endpoint.</div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex flex-col gap-3">
+                <button onclick="dismissGuide()" class="px-8 py-3 rounded-full bg-white text-black font-bold tracking-widest uppercase hover:scale-105 transition">Start Exploring</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ai-loading-overlay" class="hidden absolute inset-0 z-[200] bg-black/80 backdrop-blur-md items-center justify-center p-4 pointer-events-auto flex-col gap-4 glitch-anim glitch-active">
+        <div class="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+        <div class="text-indigo-400 font-bold uppercase tracking-widest text-sm animate-pulse">Warping to Unknown Sector...</div>
+        <div class="text-slate-400 text-xs">Generating Deep AI Insight</div>
+    </div>
+
+    <!-- UI Layer -->
+    <div class="ui-layer flex flex-col justify-between p-6 md:p-10">
+        
+        <button id="journey-btn" class="absolute top-24 left-6 md:left-10 px-6 py-3 rounded-full bg-indigo-600 text-white font-bold text-xs uppercase tracking-widest shadow-[0_0_20px_rgba(79,70,229,0.5)] fade-in hover:bg-indigo-500 transition z-50 pointer-events-auto" onclick="showJourneyModal()">View Journey Analysis</button>
+
+        <!-- Header Nav -->
+        <header class="flex justify-between items-center pointer-events-auto w-full max-w-[1920px] mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs border border-white/20">DT</div>
+                <span class="font-display font-bold tracking-widest uppercase text-sm">Futureverse</span>
+            </div>
+            
+            <!-- Desktop HUD Stats -->
+            <div class="flex gap-4 items-center">
+                <div class="hidden md:flex gap-3">
+                    <div class="flex flex-col items-end">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Level <span id="hud-level" class="text-white">1</span></span>
+                        <div class="w-24 h-1.5 bg-white/10 rounded-full mt-1 overflow-hidden">
+                            <div id="hud-xp-bar" class="h-full bg-purple-500 w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Mastery</span>
+                        <span id="hud-mastery" class="text-sm font-mono text-emerald-400">0</span>
+                    </div>
+                    <div class="flex flex-col items-end ml-4">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Profile Power</span>
+                        <span id="hud-power" class="text-sm font-mono text-amber-400">0%</span>
+                    </div>
+                </div>
+                
+                <!-- Mobile Compact Stats -->
+                <div class="flex md:hidden items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
+                    <span class="text-[10px] font-mono text-purple-400">Lv.<span id="hud-level-mobile">1</span></span>
+                    <span class="text-white/30">|</span>
+                    <span class="text-[10px] font-mono text-amber-400"><span id="hud-power-mobile">0</span>%</span>
+                </div>
+                
+                <button onclick="showGuide()" class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition bg-white/5 px-3 py-1.5 rounded-full border border-white/10" aria-label="How to Explore">?</button>
+
+                <button id="warp-drive-btn" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-purple-300 px-4 py-2 rounded-full pointer-events-auto" onclick="warpToRandomTopic()">
+                    ⚡ Warp Drive
+                </button>
+                <div id="progress-indicator" class="hidden md:flex items-center gap-2 text-xs font-mono text-slate-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    <span id="progress-text">0/9 Worlds Explored</span>
+                </div>
+                <button onclick="showLeaderboard()" class="text-xs font-bold uppercase tracking-widest text-amber-400 hover:text-amber-300 transition bg-amber-500/10 px-3 py-1.5 rounded-full border border-amber-500/20" title="Leaderboard">🏆</button>
+                <a href="/" class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition bg-white/5 px-4 py-2 rounded-full border border-white/10">Exit</a>
+            </div>
+        </header>
+
+        <!-- Entry Sequence Overlay -->
+        <div id="entry-overlay" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-auto z-50">
+            <h1 class="text-5xl md:text-8xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-500 mb-4 tracking-tighter text-center px-4">
+                FUTUREVERSE
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 font-light mb-12 tracking-wide text-center">9 Worlds. 60+ Deep Insights. Infinite Possibilities.</p>
+            <button id="enter-btn" class="px-10 py-4 rounded-full bg-white text-black font-bold tracking-widest uppercase text-sm hover:scale-105 transition shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                Enter The Universe
+            </button>
+        </div>
+
+        <!-- World Info Panel -->
+        <div id="world-panel" class="hidden absolute top-28 md:top-24 bottom-24 md:bottom-10 inset-x-4 md:inset-auto md:right-10 md:w-[450px] lg:w-[500px] glass-panel rounded-3xl p-6 md:p-8 flex flex-col pointer-events-auto transition-transform duration-500 translate-x-full z-40">
+            <button id="back-to-universe-btn" class="self-start text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition flex items-center gap-2 mb-6">
+                &larr; Return to Universe
+            </button>
+            
+            <div id="world-header" class="mb-6 md:mb-8">
+                <h2 id="world-title" class="text-3xl md:text-4xl font-display font-bold mb-2">World Title</h2>
+                <p id="world-desc" class="text-slate-400 text-sm leading-relaxed">Description</p>
+                <div class="mt-4 text-xs font-mono text-slate-500 uppercase tracking-widest flex items-center gap-2">
+                    <span id="world-progress">0</span> / <span id="world-total">0</span> Nodes Decoded
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto custom-scroll pr-4 mb-4">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Select a Data Node</h3>
+                <div id="topics-list" class="space-y-2">
+                    <!-- Topics injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Detail Modal -->
+        <div id="topic-modal" class="hidden absolute inset-0 z-[100] bg-black/80 backdrop-blur-md items-center justify-center p-4 pointer-events-auto opacity-0 transition-opacity duration-300">
+            <div class="glass-panel w-full max-w-4xl max-h-[90vh] rounded-3xl flex flex-col overflow-hidden border border-white/20 relative shadow-2xl">
+                <button id="close-topic-btn" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition z-10">✕</button>
+                
+                <div class="p-6 md:p-12 overflow-y-auto custom-scroll flex-1">
+                    <div id="topic-meta" class="text-xs font-bold uppercase tracking-widest mb-4">WORLD &bull; NODE DECODED</div>
+                    <h2 id="topic-title" class="text-3xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">Topic Title</h2>
+                    
+                    <div class="prose prose-invert max-w-none font-sans text-slate-300 leading-relaxed text-lg" id="topic-content">
+                        <!-- Content injected here -->
+                    </div>
+                
+                <div id="challenge-section" class="hidden border-t border-white/10 bg-black/60 p-6 md:p-12">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-display font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                            <span class="text-purple-400">⚡</span> Mastery Challenge
+                        </h3>
+                        <span id="challenge-diff-badge" class="text-xs px-2 py-1 bg-white/10 rounded text-slate-300 font-mono">Difficulty: 1.0x</span>
+                    </div>
+                    
+                    <p id="challenge-question" class="text-lg text-slate-200 mb-6 font-medium">Question goes here?</p>
+                    
+                    <div id="challenge-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <!-- Options injected here -->
+                    </div>
+                    
+                    <div id="challenge-feedback" class="hidden mb-6 p-4 rounded-xl border">
+                        <p id="feedback-text" class="text-sm font-medium mb-2"></p>
+                        <p id="feedback-explanation" class="text-slate-400 text-sm"></p>
+                    </div>
+                    
+                    <button id="submit-challenge-btn" class="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-full uppercase tracking-widest text-sm transition opacity-50 cursor-not-allowed">
+                        Submit Answer
+                    </button>
+                </div>
+
+                </div>
+                <div class="border-t border-white/10 bg-black/40 p-6 flex justify-between items-center">
+                    <button class="text-slate-400 hover:text-white text-sm font-bold uppercase tracking-widest transition flex items-center gap-2" onclick="closeTopicAndReturnToWorld()">
+                        &larr; Back to World
+                    </button>
+                    <button class="text-purple-400 hover:text-purple-300 text-sm font-bold uppercase tracking-widest transition flex items-center gap-2" onclick="warpToRandomTopic()">
+                        Warp to Next Node ⚡
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Journey Summary Modal -->
+        <div id="journey-modal" class="hidden absolute inset-0 z-[100] bg-black/95 backdrop-blur-xl items-center justify-center p-4 pointer-events-auto opacity-0 transition-opacity duration-500">
+            <div class="max-w-2xl text-center">
+                <h3 class="text-indigo-400 font-bold uppercase tracking-widest mb-4 text-xs md:text-sm">Exploration Analysis</h3>
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-8">Your Cognitive Footprint</h2>
+                
+                <div class="glass-panel p-6 md:p-8 rounded-3xl mb-8">
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <div class="text-4xl font-bold text-white mb-2" id="stat-worlds">0</div>
+                            <div class="text-xs text-slate-400 uppercase tracking-widest">Worlds Explored</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-white mb-2" id="stat-topics">0</div>
+                            <div class="text-xs text-slate-400 uppercase tracking-widest">Data Nodes Decoded</div>
+                        </div>
+                    </div>
+                    <div class="border-t border-white/10 pt-6 text-left">
+                        <h4 class="text-sm font-bold text-white mb-2 uppercase">Archetype Analysis</h4>
+                        <p class="text-slate-300 leading-relaxed" id="archetype-desc">Analyzing...</p>
+                    </div>
+                </div>
+                
+                <button onclick="document.getElementById('journey-modal').classList.add('hidden')" class="px-8 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold transition border border-white/20">
+                    Resume Exploration
+                </button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="leaderboard-modal" class="hidden absolute inset-0 z-[100] bg-black/95 backdrop-blur-xl items-center justify-center p-4 pointer-events-auto opacity-0 transition-opacity duration-300">
+            <div class="w-full max-w-2xl">
+                <div class="text-center mb-8">
+                    <p class="text-amber-400 font-bold uppercase tracking-widest text-xs mb-2">🏆 Cosmic Ranking</p>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white">Explorer Leaderboard</h2>
+                </div>
+                <div class="glass-panel rounded-3xl overflow-hidden border border-white/10">
+                    <div id="leaderboard-list" class="divide-y divide-white/5 max-h-[50vh] overflow-y-auto custom-scroll">
+                        <div class="p-8 text-center text-slate-400 text-sm">Loading rankings...</div>
+                    </div>
+                </div>
+                <div class="text-center mt-6 flex gap-3 justify-center">
+                    <button onclick="showShareCard()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm transition">
+                        📤 Share My Score
+                    </button>
+                    <button onclick="closeLeaderboard()" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition border border-white/20">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Card Modal -->
+        <div id="share-modal" class="hidden absolute inset-0 z-[110] bg-black/95 backdrop-blur-xl items-center justify-center p-4 pointer-events-auto opacity-0 transition-opacity duration-300">
+            <div class="w-full max-w-sm">
+                <!-- The shareable card -->
+                <div id="share-card" class="rounded-2xl overflow-hidden border border-purple-500/30 shadow-2xl shadow-purple-500/20" style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);">
+                    <div class="p-8 text-center">
+                        <div class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-6">Digital Twin Verse · Futureverse</div>
+                        <div class="text-7xl font-display font-bold text-white mb-2" id="share-power">0%</div>
+                        <div class="text-xs text-slate-400 uppercase tracking-widest mb-6">Profile Power</div>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-white/5 rounded-xl p-3">
+                                <div class="text-2xl font-bold text-white" id="share-level">1</div>
+                                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Level</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3">
+                                <div class="text-2xl font-bold text-emerald-400" id="share-nodes">0</div>
+                                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Nodes</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3">
+                                <div class="text-2xl font-bold text-amber-400" id="share-correct">0</div>
+                                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Correct</div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-500">digitaltwinvrs.com/futureverse</div>
+                    </div>
+                </div>
+                <div class="text-center mt-4 flex gap-3 justify-center flex-wrap">
+                    <button onclick="shareToTwitter()" class="px-5 py-2 rounded-full bg-[#1DA1F2] hover:bg-[#1a90d8] text-white font-bold text-sm transition">
+                        𝕏 Share on X
+                    </button>
+                    <button onclick="copyShareLink()" class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition border border-white/20" id="copy-link-btn">
+                        🔗 Copy Link
+                    </button>
+                    <button onclick="document.getElementById('share-modal').classList.add('hidden', 'opacity-0'); document.getElementById('share-modal').classList.remove('flex');" class="px-5 py-2 rounded-full bg-white/5 text-slate-400 hover:text-white font-bold text-sm transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Hint -->
+        <div id="controls-hint" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs text-slate-500 font-mono tracking-widest uppercase hidden md:block opacity-0 transition-opacity duration-1000">
+            Drag to Rotate &bull; Scroll to Zoom &bull; Click to Enter Planet
+        </div>
+    </div>
+
+    <!-- CONTENT DATABASE -->
+    <script src="/futureverse/data.js"></script>
+    <script>
+        // --- FUTUREVERSE 2.0 PROGRESSION ENGINE ---
+        let fvProgress = {
+            level: 1,
+            xp: 0,
+            mastery: 0,
+            exploredNodes: [],
+            exploredWorlds: [],
+            completedChallenges: {},
+            stats: {
+                correct: 0,
+                incorrect: 0,
+                consecutiveCorrect: 0
+            },
+            difficultyMultiplier: 1.0,
+            hasSeenGuide: false
+        };
+        
+        let currentUser = null;
+        
+        async function initProgression() {
+            // 1. Check Auth
+            try {
+                const storedUser = localStorage.getItem('dt_user');
+                if (storedUser) {
+                    currentUser = JSON.parse(storedUser);
+                }
+            } catch(e) {}
+            
+            // 2. Load Progress
+            let loadedFromBackend = false;
+            try {
+                const token = localStorage.getItem('dt_token');
+                if (token) {
+                    const res = await fetch('/api/futureverse/progress', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (res.ok) {
+                        const parsed = await res.json();
+                        if (parsed.progress) {
+                            fvProgress = { ...fvProgress, ...parsed.progress };
+                        }
+                        loadedFromBackend = true;
+                    }
+                }
+            } catch(e) { console.warn('Backend load failed', e); }
+            
+            if (!loadedFromBackend) {
+                try {
+                    const storedProgress = localStorage.getItem('dtv_fv_progress');
+                    if (storedProgress) {
+                        const parsed = JSON.parse(storedProgress);
+                        fvProgress = { ...fvProgress, ...parsed };
+                    }
+                } catch(e) {}
+            }
+
+            // Restore Sets
+            if(fvProgress.exploredNodes) fvProgress.exploredNodes.forEach(n => exploredNodes.add(n));
+            if(fvProgress.exploredWorlds) fvProgress.exploredWorlds.forEach(w => exploredWorlds.add(w));
+            
+            // 3. Greeting
+            const overlayTitle = document.querySelector('#entry-overlay h1');
+            const overlayDesc = document.querySelector('#entry-overlay p');
+            
+            if (currentUser && currentUser.name) {
+                const firstName = currentUser.name.split(' ')[0];
+                overlayDesc.innerHTML = `Welcome back, ${firstName}.<br>Your universe has evolved.`;
+            } else {
+                overlayDesc.innerHTML = `Welcome, Explorer.<br><a href="/login.html" class="text-purple-400 hover:underline">Sign in to save your journey</a>`;
+            }
+            
+            updateHUD();
+            
+            // 4. Guide
+            if (!fvProgress.hasSeenGuide) {
+                setTimeout(showGuide, 1000);
+            }
+        }
+        
+        function saveProgress() {
+            fvProgress.exploredNodes = Array.from(exploredNodes);
+            fvProgress.exploredWorlds = Array.from(exploredWorlds);
+            
+            // Local fallback
+            localStorage.setItem('dtv_fv_progress', JSON.stringify(fvProgress));
+            
+            // Backend sync
+            try {
+                const token = localStorage.getItem('dt_token');
+                if (token) {
+                    fetch('/api/futureverse/progress', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(fvProgress)
+                    }).catch(e => console.warn('Background sync failed', e));
+                }
+            } catch(e) {}
+            
+            updateHUD();
+        }
+        
+        function updateHUD() {
+            const xpForNext = 100 * fvProgress.level;
+            const xpPercent = Math.min(100, (fvProgress.xp / xpForNext) * 100);
+            
+            document.getElementById('hud-level').textContent = fvProgress.level;
+            document.getElementById('hud-xp-bar').style.width = xpPercent + '%';
+            document.getElementById('hud-mastery').textContent = Math.round(fvProgress.mastery);
+            
+            // Calculate Profile Power
+            const power = Math.min(100, Math.round((fvProgress.level * 5) + (fvProgress.mastery * 1.5) + (fvProgress.stats.consecutiveCorrect * 2)));
+            document.getElementById('hud-power').textContent = power + '%';
+            
+            // Sync mobile HUD
+            const mobLevel = document.getElementById('hud-level-mobile');
+            const mobPower = document.getElementById('hud-power-mobile');
+            if (mobLevel) mobLevel.textContent = fvProgress.level;
+            if (mobPower) mobPower.textContent = power;
+        }
+
+        const proceduralTemplates = {
+            ai: {
+                prefixes: ['Quantum', 'Neural', 'Generative', 'Autonomous', 'Cognitive', 'Predictive', 'Algorithmic', 'Hyper'],
+                nouns: ['Networks', 'Synthesis', 'Alignment', 'Inference', 'Optimization', 'Heuristics', 'Perception', 'Swarm'],
+                contexts: ['in High-Frequency Systems', 'for Emotional Intelligence', 'in Deep Space Exploration', 'for Biological Mapping', 'at the Edge']
+            },
+            careers: {
+                prefixes: ['Post-AGI', 'Decentralized', 'Augmented', 'Synthetic', 'Hybrid', 'Virtual', 'Resilient'],
+                nouns: ['Workforce', 'Economy', 'Portfolio', 'Freelancing', 'Guilds', 'Specialization', 'Adaptation'],
+                contexts: ['in the Metaverse', 'without Universal Basic Income', 'for Prompt Engineers', 'in the Gig Economy 2.0']
+            }
+        };
+
+        async function generateProceduralNode(worldId) {
+            const loadingOverlay = document.getElementById('ai-loading-overlay');
+            if (loadingOverlay) {
+                loadingOverlay.classList.remove('hidden');
+                loadingOverlay.classList.add('flex');
+            }
+            if (window.gsap) {
+                warpTween = gsap.to(window, { warpSpeed: 30, duration: 1.5, ease: "power2.in" });
+                document.body.classList.add('warp-shake');
+            }
+
+            try {
+                const exploredTitles = allTopicsList
+                    .filter(t => t.worldId === worldId && exploredNodes.has(t.topic.id))
+                    .map(t => t.topic.title);
+
+                const token = localStorage.getItem('dt_token') || localStorage.getItem('token');
+                const res = await fetch('/api/futureverse/generate-node', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ worldId, level: fvProgress.level, exploredTitles })
+                });
+
+                if (!res.ok) throw new Error('Failed to generate node');
+                
+                const data = await res.json();
+                if (data && data.node) {
+                    if (loadingOverlay) {
+                        loadingOverlay.classList.remove('flex');
+                        loadingOverlay.classList.add('hidden');
+                    }
+                    if (window.gsap && warpTween) {
+                        gsap.to(window, { warpSpeed: 1, duration: 0.5, ease: "power2.out" });
+                        document.body.classList.remove('warp-shake');
+                    }
+                    return data.node;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+
+            if (loadingOverlay) {
+                loadingOverlay.classList.remove('flex');
+                loadingOverlay.classList.add('hidden');
+            }
+            
+            if (window.gsap && warpTween) {
+                gsap.to(window, { warpSpeed: 1, duration: 0.5, ease: "power2.out" });
+                document.body.classList.remove('warp-shake');
+            }
+            
+            return {
+                id: `${worldId}-proc-fallback-${Date.now()}`,
+                title: `Encrypted Sector ${worldId}`,
+                content: `<h3>[CORRUPTED DATA]</h3><p>The neural link was interrupted, but fragments of knowledge remain.</p>`,
+                challenge: {
+                    type: "scenario",
+                    question: `How do you proceed through the corrupted sector?`,
+                    options: [
+                        { id: "A", text: "Wait for a patch", correct: false },
+                        { id: "B", text: "Run manual synthesis diagnostics", correct: true },
+                        { id: "C", text: "Ignore the data", correct: false },
+                        { id: "D", text: "Restart the node", correct: false }
+                    ],
+                    explanation: `In uncertain environments, manual diagnostics reveal hidden paths.`
+                }
+            };
+        }
+        
+        function showGuide() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+        
+        function dismissGuide() {
+            fvProgress.hasSeenGuide = true;
+            saveProgress();
+            
+            const modal = document.getElementById('guide-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+        
+        // --- CHALLENGE ENGINE ---
+        let currentActiveChallenge = null;
+        let selectedOptionId = null;
+        
+        function renderChallenge(topic) {
+            const section = document.getElementById('challenge-section');
+            const challenge = topic.challenge;
+            
+            if (!challenge) {
+                section.classList.add('hidden');
+                return;
+            }
+            
+            if (fvProgress.completedChallenges[topic.id]) {
+                // Already completed
+                section.classList.add('hidden');
+                return;
+            }
+            
+            currentActiveChallenge = { topic, challenge };
+            selectedOptionId = null;
+            
+            section.classList.remove('hidden');
+            document.getElementById('challenge-question').textContent = challenge.question;
+            document.getElementById('challenge-diff-badge').textContent = `Difficulty: ${fvProgress.difficultyMultiplier.toFixed(1)}x`;
+            
+            const optionsContainer = document.getElementById('challenge-options');
+            optionsContainer.innerHTML = '';
+            
+            // Randomize Options Order (Anti-cheat)
+            const shuffledOptions = [...challenge.options].sort(() => 0.5 - Math.random());
+            const labels = ['A', 'B', 'C', 'D'];
+            
+            shuffledOptions.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'challenge-option w-full text-left p-4 rounded-xl border border-white/10 bg-white/5 text-slate-300 text-sm font-medium opacity-50 cursor-not-allowed';
+                btn.innerHTML = `<strong class="text-white mr-2">${labels[index]}.</strong> ${opt.text}`;
+                btn.setAttribute('data-id', opt.id);
+                btn.disabled = true;
+                btn.onclick = () => selectOption(opt.id, btn);
+                optionsContainer.appendChild(btn);
+            });
+            
+            document.getElementById('challenge-feedback').classList.add('hidden');
+            const submitBtn = document.getElementById('submit-challenge-btn');
+            submitBtn.classList.remove('hidden');
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            submitBtn.disabled = true;
+            submitBtn.onclick = submitChallenge;
+
+            // Anti-Cheat Reading Timer
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = topic.content;
+            const wordCount = (tempDiv.textContent || tempDiv.innerText || "").trim().split(/\s+/).length;
+            
+            let waitTime = Math.max(5, Math.ceil(wordCount / 2.5)); // ~2.5 words per second reading speed
+            window.isTimerLocked = true;
+            submitBtn.textContent = `🔒 Read Content First... (${waitTime}s)`;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            submitBtn.disabled = true;
+
+            if(window.currentChallengeTimer) clearInterval(window.currentChallengeTimer);
+            window.currentChallengeTimer = setInterval(() => {
+                waitTime--;
+                if (waitTime > 0) {
+                    submitBtn.textContent = `🔒 Read Content First... (${waitTime}s)`;
+                } else {
+                    clearInterval(window.currentChallengeTimer);
+                    window.isTimerLocked = false;
+                    document.querySelectorAll('.challenge-option').forEach(btn => {
+                        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        btn.disabled = false;
+                    });
+                    if (selectedOptionId) {
+                        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Submit Answer';
+                    } else {
+                        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        submitBtn.textContent = '⚡ Select an Option Above';
+                    }
+                }
+            }, 1000);
+        }
+        
+        function selectOption(id, btnElement) {
+            selectedOptionId = id;
+            document.querySelectorAll('.challenge-option').forEach(b => b.classList.remove('selected'));
+            btnElement.classList.add('selected');
+            
+            // If timer is still running, don't unlock submit yet
+            if (window.isTimerLocked) return;
+            
+            const submitBtn = document.getElementById('submit-challenge-btn');
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Answer';
+        }
+        
+        function submitChallenge() {
+            if (!selectedOptionId || !currentActiveChallenge) return;
+            
+            const challenge = currentActiveChallenge.challenge;
+            const selectedOpt = challenge.options.find(o => o.id === selectedOptionId);
+            const isCorrect = selectedOpt.correct;
+            
+            const feedbackBox = document.getElementById('challenge-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+            
+            feedbackBox.classList.remove('hidden', 'bg-emerald-500/20', 'border-emerald-500/50', 'bg-red-500/20', 'border-red-500/50');
+            
+            // Highlight correct/incorrect buttons
+            document.querySelectorAll('.challenge-option').forEach(btn => {
+                const btnId = btn.getAttribute('data-id');
+                const opt = challenge.options.find(o => o.id === btnId);
+                btn.disabled = true;
+                if (opt.correct) btn.classList.add('correct');
+                else if (btnId === selectedOptionId) btn.classList.add('incorrect');
+            });
+            
+            document.getElementById('submit-challenge-btn').classList.add('hidden');
+            
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-500/20', 'border-emerald-500/50');
+                feedbackText.className = 'text-sm font-bold mb-2 text-emerald-400';
+                feedbackText.textContent = 'SYSTEM: Answer Validated.';
+                
+                if (activePlanet) {
+                    spawnParticleBurst(activePlanet.position, 0x10b981); // Emerald green burst
+                }
+                
+                // Adaptive Engine: Increase difficulty, add XP
+                fvProgress.stats.correct++;
+                fvProgress.stats.consecutiveCorrect++;
+                
+                let xpGain = Math.round(20 * fvProgress.difficultyMultiplier);
+                
+                // 1.75x difficulty escalation behavior implemented intelligently
+                if (fvProgress.stats.consecutiveCorrect >= 2) {
+                    fvProgress.difficultyMultiplier = Math.min(5.0, fvProgress.difficultyMultiplier * 1.75);
+                    fvProgress.mastery += 2.5;
+                } else {
+                    fvProgress.difficultyMultiplier = Math.min(5.0, fvProgress.difficultyMultiplier + 0.1);
+                    fvProgress.mastery += 1.0;
+                }
+                
+                fvProgress.xp += xpGain;
+                fvProgress.completedChallenges[currentActiveChallenge.topic.id] = true;
+                
+                // Level Up Check
+                const xpForNext = 100 * fvProgress.level;
+                if (fvProgress.xp >= xpForNext) {
+                    fvProgress.level++;
+                    fvProgress.xp -= xpForNext;
+                    showLevelUpNotification();
+                }
+                
+            } else {
+                feedbackBox.classList.add('bg-red-500/20', 'border-red-500/50');
+                feedbackText.className = 'text-sm font-bold mb-2 text-red-400';
+                feedbackText.textContent = 'SYSTEM: Validation Failed.';
+                
+                // Adaptive Engine: Decrease difficulty
+                fvProgress.stats.incorrect++;
+                fvProgress.stats.consecutiveCorrect = 0;
+                fvProgress.difficultyMultiplier = Math.max(1.0, fvProgress.difficultyMultiplier * 0.8);
+                fvProgress.mastery = Math.max(0, fvProgress.mastery - 0.5);
+                
+                // Add retry button
+                const submitBtn = document.getElementById('submit-challenge-btn');
+                submitBtn.classList.remove('hidden');
+                submitBtn.textContent = 'Retry Challenge';
+                submitBtn.onclick = () => renderChallenge(currentActiveChallenge.topic); // Reset
+            }
+            
+            feedbackExplanation.textContent = challenge.explanation || 'Apply the core insight from the content above to reinforce your understanding.';
+            saveProgress();
+        }
+        
+        function showLevelUpNotification() {
+            // Simple visual feedback for level up
+            const flash = document.createElement('div');
+            flash.className = 'fixed inset-0 z-[300] pointer-events-none flex items-center justify-center';
+            flash.innerHTML = `
+                <div class="absolute inset-0 bg-white/20"></div>
+                <h1 class="text-6xl md:text-8xl font-display font-bold text-white drop-shadow-[0_0_30px_rgba(255,255,255,1)] animate-bounce relative z-10">LEVEL UP</h1>
+            `;
+            document.body.appendChild(flash);
+            
+            setTimeout(() => {
+                flash.style.transition = 'opacity 1s';
+                flash.style.opacity = '0';
+                setTimeout(() => flash.remove(), 1000);
+            }, 1500);
+        }
+
+        // --- TRACKING STATE ---
+        let exploredNodes = new Set();
+        let exploredWorlds = new Set();
+        let totalTopics = 0;
+        let allTopicsList = []; // For warp drive
+        
+        Object.keys(universeData).forEach(wKey => {
+            const w = universeData[wKey];
+            w.id = wKey; // ensure id exists on data
+            totalTopics += w.topics.length;
+            w.topics.forEach(t => allTopicsList.push({ worldId: wKey, topic: t }));
+        });
+
+        function updateProgress() {
+            const worldCount = exploredWorlds.size;
+            document.getElementById('progress-text').textContent = `${worldCount}/9 Worlds Explored`;
+        }
+
+        function showJourneyModal() {
+            const modal = document.getElementById('journey-modal');
+            document.getElementById('stat-worlds').textContent = exploredWorlds.size;
+            document.getElementById('stat-topics').textContent = exploredNodes.size;
+            
+            let archetype = "The Explorer";
+            if (exploredWorlds.has('ai') && exploredWorlds.has('cyber') && exploredWorlds.has('future')) archetype = "The Deep Tech Architect";
+            else if (exploredWorlds.has('human') && exploredWorlds.has('career') && exploredWorlds.has('education')) archetype = "The Future-Proof Leader";
+            else if (exploredWorlds.has('creator') && exploredWorlds.has('biotech') && exploredWorlds.has('space')) archetype = "The Visionary Builder";
+            else archetype = "The Digital Polymath";
+
+            document.getElementById('archetype-desc').innerHTML = `Based on your unique path across ${exploredNodes.size} data nodes, your cognitive footprint aligns with <strong>${archetype}</strong>. You possess a critical blend of technical curiosity and strategic foresight.`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        async function warpToRandomTopic() {
+            let unreadTopics = [];
+            let targetWorldId = null;
+            let isProcedural = false;
+            let chosenTopic = null;
+            
+            // Try to find unread topics in the CURRENT world (if active)
+            if (activePlanet && activePlanet.userData && activePlanet.userData.id) {
+                targetWorldId = activePlanet.userData.id;
+                unreadTopics = allTopicsList.filter(t => t.worldId === targetWorldId && !exploredNodes.has(t.topic.id));
+                
+                if (unreadTopics.length === 0) {
+                    // World exhausted -> Generate procedural phase
+                    isProcedural = true;
+                    chosenTopic = await generateProceduralNode(targetWorldId);
+                }
+            } else {
+                // If in universe view, pick from anywhere
+                unreadTopics = allTopicsList.filter(t => !exploredNodes.has(t.topic.id));
+                if (unreadTopics.length === 0) {
+                    // Entire universe exhausted -> Generate random procedural phase
+                    isProcedural = true;
+                    const wKeys = Object.keys(universeData);
+                    targetWorldId = wKeys[Math.floor(Math.random() * wKeys.length)];
+                    chosenTopic = await generateProceduralNode(targetWorldId);
+                } else {
+                    const random = unreadTopics[Math.floor(Math.random() * unreadTopics.length)];
+                    targetWorldId = random.worldId;
+                    chosenTopic = random.topic;
+                }
+            }
+            
+            if (!isProcedural && !chosenTopic) {
+                const random = unreadTopics[Math.floor(Math.random() * unreadTopics.length)];
+                targetWorldId = random.worldId;
+                chosenTopic = random.topic;
+            }
+            
+            const targetPlanet = planets.find(p => p.userData.id === targetWorldId);
+            
+            // If already in a topic modal, close it first
+            document.getElementById('topic-modal').classList.add('opacity-0');
+            setTimeout(() => {
+                document.getElementById('topic-modal').classList.add('hidden');
+                document.getElementById('topic-modal').classList.remove('flex');
+                
+                // Trigger planetary flight
+                if (targetPlanet) {
+                    if (targetPlanet === activePlanet) {
+                        openTopic(chosenTopic, universeData[targetWorldId]);
+                    } else {
+                        enterWorld(targetPlanet, () => {
+                            openTopic(chosenTopic, universeData[targetWorldId]);
+                        });
+                    }
+                }
+            }, 300);
+        }
+
+        // --- 3D ENGINE ---
+        let scene, camera, renderer, raycaster, mouse, controls;
+        let planets = [];
+        let satellites = [];
+        let particlesMesh;
+        let isNavigating = false;
+        let activePlanet = null;
+        let labelContainers = [];
+        let warpSpeed = 1;
+        let warpTween = null;
+        let particleBursts = [];
+
+        function init3D() {
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x030712, 0.003); // Lighter fog for deep space
+            
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1500);
+            camera.position.set(0, 150, 450);
+            camera.lookAt(0, 0, 0);
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+            
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxDistance = 500;
+            controls.minDistance = 50;
+            controls.enablePan = false;
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.15);
+            scene.add(ambientLight);
+            
+            const coreLight = new THREE.PointLight(0xffffff, 2, 500);
+            coreLight.position.set(0, 0, 0);
+            scene.add(coreLight);
+
+            // Core
+            const coreGeo = new THREE.SphereGeometry(10, 32, 32);
+            const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const core = new THREE.Mesh(coreGeo, coreMat);
+            scene.add(core);
+
+            // Core Glows
+            const glowGeo = new THREE.SphereGeometry(16, 32, 32);
+            const glowMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending });
+            scene.add(new THREE.Mesh(glowGeo, glowMat));
+
+            // Starfield
+            const particlesGeo = new THREE.BufferGeometry();
+            const particlesCount = window.innerWidth < 768 ? 2500 : 8000;
+            const posArray = new Float32Array(particlesCount * 3);
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 800;
+            }
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMat = new THREE.PointsMaterial({ size: 0.8, color: 0xa5b4fc, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending });
+            particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+            scene.add(particlesMesh);
+
+            // Create Worlds
+            const labelDomContainer = document.getElementById('labels-container');
+            const planetGeo = new THREE.SphereGeometry(1, 32, 32); // Base size, scaled later
+            
+            Object.keys(universeData).forEach((key, index) => {
+                const data = universeData[key];
+                
+                // Dense Orbit Ring
+                const ringGeo = new THREE.RingGeometry(data.distance - 1.5, data.distance + 1.5, 128);
+                const ringMat = new THREE.MeshBasicMaterial({ color: data.color, transparent: true, opacity: 0.25, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+                const ring = new THREE.Mesh(ringGeo, ringMat);
+                ring.rotation.x = Math.PI / 2;
+                scene.add(ring);
+
+                // Planet
+                const planetMat = new THREE.MeshStandardMaterial({ 
+                    color: data.color, roughness: 0.5, metalness: 0.2, emissive: data.color, emissiveIntensity: 0.6
+                });
+                const planet = new THREE.Mesh(planetGeo, planetMat);
+                planet.scale.setScalar(data.radius);
+
+                // Add Glow Halo
+                const glowGeo = new THREE.SphereGeometry(1.2, 32, 32);
+                const glowMat = new THREE.MeshBasicMaterial({ 
+                    color: data.color, 
+                    transparent: true, 
+                    opacity: 0.4, 
+                    blending: THREE.AdditiveBlending,
+                    side: THREE.BackSide
+                });
+                const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+                planet.add(glowMesh);
+
+                // Add inner point light to cast actual glow
+                const planetLight = new THREE.PointLight(data.color, 2.5, data.radius * 6);
+                planet.add(planetLight);
+                
+                const angle = (index / Object.keys(universeData).length) * Math.PI * 2;
+                planet.position.set(Math.cos(angle) * data.distance, 0, Math.sin(angle) * data.distance);
+                
+                planet.userData = { id: key, angle: angle, speed: data.speed, distance: data.distance, data: data, type: 'planet' };
+                scene.add(planet);
+                planets.push(planet);
+
+                // Add small orbiting satellites for extra detail
+                for(let i=0; i<3; i++) {
+                    const satSize = Math.random() * 0.4 + 0.2;
+                    const satMesh = new THREE.Mesh(new THREE.SphereGeometry(satSize, 8, 8), new THREE.MeshBasicMaterial({color: 0xffffff}));
+                    const satAngle = Math.random() * Math.PI * 2;
+                    const satDist = data.radius + 1.5 + Math.random() * 2;
+                    
+                    satMesh.userData = { parent: planet, angle: satAngle, distance: satDist, speed: (Math.random() * 0.05 + 0.02) * (Math.random()>0.5?1:-1) };
+                    scene.add(satMesh);
+                    satellites.push(satMesh);
+                }
+
+                // HTML Label
+                const label = document.createElement('div');
+                label.className = 'planet-label';
+                label.textContent = data.name;
+                label.style.color = data.hex;
+                labelDomContainer.appendChild(label);
+                labelContainers.push({ mesh: planet, element: label });
+            });
+
+            window.addEventListener('resize', onWindowResize);
+            window.addEventListener('pointermove', onMouseMove);
+            
+            let pointerDownPos = { x: 0, y: 0 };
+            window.addEventListener('pointerdown', (e) => {
+                pointerDownPos.x = e.clientX;
+                pointerDownPos.y = e.clientY;
+            });
+            
+            window.addEventListener('pointerup', (e) => {
+                const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+                if (dist < 25) {
+                    onClick(e);
+                }
+            });
+
+            animate();
+            
+            setTimeout(() => {
+                const ls = document.getElementById('loading-screen');
+                ls.style.opacity = '0';
+                setTimeout(() => ls.style.display = 'none', 1000);
+                setTimeout(() => document.getElementById('controls-hint').classList.remove('opacity-0'), 2000);
+            }, 1800);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onMouseMove(event) {
+            if (isNavigating || activePlanet) return;
+            
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(planets, true);
+
+            planets.forEach(p => {
+                gsap.to(p.material, { emissiveIntensity: 0.6, duration: 0.3 });
+                document.body.style.cursor = 'default';
+            });
+            
+            labelContainers.forEach(l => l.element.style.opacity = '0');
+
+            if (intersects.length > 0) {
+                let planet = intersects[0].object;
+                while(planet && planet.userData.type !== 'planet') {
+                    planet = planet.parent;
+                }
+                if(planet) {
+                    document.body.style.cursor = 'pointer';
+                    gsap.to(planet.material, { emissiveIntensity: 1.5, duration: 0.2 });
+                    const labelObj = labelContainers.find(l => l.mesh === planet);
+                    if(labelObj) labelObj.element.style.opacity = '1';
+                }
+            }
+        }
+
+        function onClick(event) {
+            if (isNavigating || activePlanet) return;
+            
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(planets, true);
+            
+            if (intersects.length > 0) {
+                let planet = intersects[0].object;
+                while(planet && planet.userData.type !== 'planet') {
+                    planet = planet.parent;
+                }
+                if(planet) enterWorld(planet);
+            }
+        }
+
+        function spawnParticleBurst(position, colorHex) {
+            const burstCount = 150;
+            const burstGeo = new THREE.BufferGeometry();
+            const burstPos = new Float32Array(burstCount * 3);
+            const burstVel = new Float32Array(burstCount * 3);
+            
+            for (let i = 0; i < burstCount * 3; i+=3) {
+                burstPos[i] = position.x;
+                burstPos[i+1] = position.y;
+                burstPos[i+2] = position.z;
+                
+                burstVel[i] = (Math.random() - 0.5) * 2;
+                burstVel[i+1] = (Math.random() - 0.5) * 2;
+                burstVel[i+2] = (Math.random() - 0.5) * 2;
+            }
+            burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
+            const burstMat = new THREE.PointsMaterial({ size: 1.5, color: colorHex, transparent: true, opacity: 1, blending: THREE.AdditiveBlending });
+            const burstMesh = new THREE.Points(burstGeo, burstMat);
+            burstMesh.userData = { life: 1.0, velocities: burstVel };
+            scene.add(burstMesh);
+            particleBursts.push(burstMesh);
+        }
+
+        function enterWorld(planet, callback) {
+            isNavigating = true;
+            activePlanet = planet;
+            if (controls) controls.enabled = false;
+            
+            const intro = document.getElementById('entry-overlay');
+            if(intro) {
+                intro.classList.add('hidden');
+                intro.style.display = 'none';
+            }
+            document.getElementById('controls-hint').classList.add('hidden');
+            labelContainers.forEach(l => l.element.style.opacity = '0');
+
+            const data = planet.userData.data;
+            exploredWorlds.add(planet.userData.id);
+            updateProgress();
+
+            const offsetDist = window.innerWidth < 768 ? 45 : 35;
+            const targetPos = new THREE.Vector3();
+            targetPos.copy(planet.position).normalize().multiplyScalar(planet.userData.distance + offsetDist);
+            targetPos.y = 15;
+
+            const tl = gsap.timeline({
+                onComplete: () => {
+                    isNavigating = false;
+                    showWorldPanel(data);
+                    if(callback) callback();
+                }
+            });
+
+            tl.to(camera, {
+                fov: 100,
+                duration: 0.8,
+                ease: "power2.in",
+                onUpdate: () => camera.updateProjectionMatrix()
+            }, 0);
+
+            let shakeObj = { val: 0 };
+            tl.to(shakeObj, {
+                val: 1,
+                duration: 0.8,
+                onUpdate: () => {
+                    camera.position.x += (Math.random() - 0.5) * 4;
+                    camera.position.y += (Math.random() - 0.5) * 4;
+                    camera.position.z += (Math.random() - 0.5) * 4;
+                }
+            }, 0);
+
+            tl.to(camera.position, {
+                x: targetPos.x, y: targetPos.y, z: targetPos.z,
+                duration: 1.5,
+                ease: "power4.inOut",
+                onUpdate: () => camera.lookAt(planet.position)
+            }, 0.8);
+
+            tl.to(camera, {
+                fov: 60,
+                duration: 1.5,
+                ease: "power4.out",
+                onUpdate: () => camera.updateProjectionMatrix()
+            }, 0.8);
+            
+            const flash = document.createElement('div');
+            flash.style.position = 'fixed';
+            flash.style.inset = '0';
+            flash.style.backgroundColor = data.hex;
+            flash.style.opacity = '0';
+            flash.style.zIndex = '9999';
+            flash.style.pointerEvents = 'none';
+            document.body.appendChild(flash);
+            
+            tl.to(flash.style, {
+                opacity: 0.8,
+                duration: 0.2,
+                ease: "power2.in"
+            }, 1.6);
+            
+            tl.to(flash.style, {
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out",
+                onComplete: () => flash.remove()
+            }, 1.8);
+        }
+
+        function returnToUniverse() {
+            if(isNavigating) return;
+            isNavigating = true;
+            
+            const panel = document.getElementById('world-panel');
+            panel.classList.remove('translate-x-0');
+            panel.classList.add('translate-x-full');
+            
+            document.getElementById('journey-btn').classList.remove('hidden');
+
+            gsap.to(camera.position, {
+                x: 0, y: 150, z: 450,
+                duration: 2.5, ease: "power3.inOut",
+                onUpdate: () => {
+                    if(activePlanet) camera.lookAt(activePlanet.position);
+                },
+                onComplete: () => {
+                    activePlanet = null;
+                    isNavigating = false;
+                    camera.lookAt(0,0,0);
+                    if (controls) {
+                        controls.target.set(0,0,0);
+                        controls.enabled = true;
+                        controls.update();
+                    }
+                    setTimeout(() => panel.classList.add('hidden'), 500);
+                }
+            });
+        }
+
+        // --- DOM UI LOGIC ---
+        async function showWorldPanel(data) {
+            const panel = document.getElementById('world-panel');
+            document.getElementById('journey-btn').classList.add('hidden');
+            
+            document.getElementById('world-title').textContent = data.name;
+            document.getElementById('world-title').style.color = data.hex;
+            document.getElementById('world-desc').textContent = data.desc;
+            
+            let worldDecoded = 0;
+            data.topics.forEach(t => { if(exploredNodes.has(t.id)) worldDecoded++; });
+            
+            // Endless Content Generation
+            if (worldDecoded >= data.topics.length) {
+                const newTopic = await generateProceduralNode(data.id || Object.keys(universeData).find(k => universeData[k] === data));
+                data.topics.push(newTopic);
+                allTopicsList.push({ worldId: data.id, topic: newTopic });
+            }
+            
+            document.getElementById('world-progress').textContent = worldDecoded;
+            document.getElementById('world-total').textContent = data.topics.length;
+            
+            const list = document.getElementById('topics-list');
+            list.innerHTML = '';
+            
+            data.topics.forEach(topic => {
+                const isRead = exploredNodes.has(topic.id);
+                const btn = document.createElement('button');
+                btn.className = `topic-btn w-full text-left p-4 rounded-xl border border-white/10 flex justify-between items-center bg-black/40 ${isRead ? 'opacity-50' : 'hover:bg-white/5'}`;
+                btn.style.borderLeftColor = isRead ? '#3f3f46' : data.hex;
+                btn.innerHTML = `
+                    <span class="font-bold text-white text-sm">${topic.title}</span>
+                    <span class="text-xs ${isRead ? 'text-emerald-500' : 'text-slate-400'} font-bold tracking-widest uppercase">${isRead ? '✓ Decoded' : 'Decode &rarr;'}</span>
+                `;
+                btn.onclick = () => openTopic(topic, data);
+                list.appendChild(btn);
+            });
+
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('translate-x-full');
+                panel.classList.add('translate-x-0');
+            }, 50);
+        }
+
+        function openTopic(topic, worldData) {
+            exploredNodes.add(topic.id);
+            updateProgress(); // For total topics overall
+            
+            document.getElementById('topic-meta').textContent = `${worldData.name} • NODE DECODED`;
+            document.getElementById('topic-meta').style.color = worldData.hex;
+            document.getElementById('topic-title').textContent = topic.title;
+            document.getElementById('topic-content').innerHTML = topic.content;
+            renderChallenge(topic);
+            
+            const modal = document.getElementById('topic-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Holographic glitch trigger
+            modal.querySelector('.glass-panel').classList.add('glitch-anim', 'glitch-active');
+            
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                setTimeout(() => {
+                    modal.querySelector('.glass-panel').classList.remove('glitch-active');
+                }, 400);
+            }, 10);
+            
+            // Refresh world panel behind it
+            showWorldPanel(worldData);
+        }
+
+        function closeTopicAndReturnToWorld() {
+            const modal = document.getElementById('topic-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        document.getElementById('close-topic-btn').onclick = closeTopicAndReturnToWorld;
+        document.getElementById('back-to-universe-btn').onclick = returnToUniverse;
+
+        document.getElementById('enter-btn').onclick = () => {
+            initProgression();
+            const overlay = document.getElementById('entry-overlay');
+            overlay.classList.add('fade-out');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                overlay.classList.add('hidden');
+            }, 500);
+            document.getElementById('progress-indicator').classList.remove('hidden');
+            gsap.to(camera.position, {
+                y: 150, z: 450, duration: 4, ease: "power2.out", onUpdate: () => camera.lookAt(0,0,0)
+            });
+        };
+
+        // --- RENDER LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (controls && !activePlanet && !isNavigating) controls.update();
+
+            if(!activePlanet) {
+                scene.rotation.y -= 0.0003 * warpSpeed;
+                particlesMesh.rotation.y -= 0.0001 * (warpSpeed > 1 ? warpSpeed * 5 : 1);
+                particlesMesh.rotation.x += 0.00005 * warpSpeed;
+                
+                if (warpSpeed > 1) {
+                    particlesMesh.scale.z = warpSpeed;
+                } else {
+                    particlesMesh.scale.z = 1;
+                }
+            }
+
+            planets.forEach(planet => {
+                const data = planet.userData;
+                if(planet !== activePlanet) {
+                    data.angle += data.speed * 2.5;
+                    planet.position.x = Math.cos(data.angle) * data.distance;
+                    planet.position.z = Math.sin(data.angle) * data.distance;
+                }
+                planet.rotation.y += 0.01;
+            });
+            
+            // Satellites
+            satellites.forEach(sat => {
+                const data = sat.userData;
+                data.angle += data.speed * 2.5;
+                // Position relative to parent planet
+                sat.position.x = data.parent.position.x + Math.cos(data.angle) * data.distance;
+                sat.position.z = data.parent.position.z + Math.sin(data.angle) * data.distance;
+                sat.position.y = data.parent.position.y + Math.sin(data.angle * 2) * 1.5; // slight bobbing
+            });
+
+            // Animate Bursts
+            for (let i = particleBursts.length - 1; i >= 0; i--) {
+                let burst = particleBursts[i];
+                burst.userData.life -= 0.02;
+                if (burst.userData.life <= 0) {
+                    scene.remove(burst);
+                    particleBursts.splice(i, 1);
+                    continue;
+                }
+                const positions = burst.geometry.attributes.position.array;
+                const velocities = burst.userData.velocities;
+                for (let j = 0; j < positions.length; j += 3) {
+                    positions[j] += velocities[j];
+                    positions[j+1] += velocities[j+1];
+                    positions[j+2] += velocities[j+2];
+                }
+                burst.geometry.attributes.position.needsUpdate = true;
+                burst.material.opacity = burst.userData.life;
+            }
+
+            if(!activePlanet && !isNavigating) {
+                labelContainers.forEach(l => {
+                    const vector = l.mesh.position.clone();
+                    vector.project(camera);
+                    
+                    // Only show label if planet is roughly in front of camera
+                    if (vector.z < 1) {
+                        const x = (vector.x * .5 + .5) * window.innerWidth;
+                        const y = (vector.y * -.5 + .5) * window.innerHeight;
+                        l.element.style.left = `${x}px`;
+                        l.element.style.top = `${y - 45}px`;
+                    } else {
+                        l.element.style.left = '-1000px';
+                    }
+                });
+            }
+
+            if(!isNavigating && activePlanet) {
+                camera.lookAt(activePlanet.position);
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        if (window.THREE && window.gsap) {
+            init3D();
+        } else {
+            document.getElementById('loading-text').textContent = "Error: Required libraries failed to load.";
+        }
+    </script>
+
+    
+</script>
+
+    <!-- SEMANTIC HTML FOR SEO (Screen-reader & Crawler Accessible) -->
+    <div class="sr-only">
+        <h1>DTV Futureverse: The Infinite Knowledge Universe</h1>
+        <p>Step beyond the screen. Explore the Futureverse, a massive 3D interactive knowledge universe featuring insights on AI, Human Skills, Future Careers, BioTech, Web3, and Emerging Tech.</p>
+        <h2>AI & Automation</h2>
+        <p>The architecture of intelligence. Explore the algorithms redefining logic, generation, and automation across every industry.</p>
+        <ul>
+            <li>
+                <h3>Generative AI Fundamentals</h3>
+                <div><h3>Beyond the Chatbot</h3><p>Generative AI represents a shift from analytical processing to synthetic creation. By mapping the statistical probability of tokens in a high-dimensional vector space, LLMs construct coherent text, code, and reasoning pathways.</p><div class='bg-white/5 border border-white/10 p-5 rounded-xl my-6'><h4 class='text-white font-bold mb-2'>Student Application</h4><p class='text-sm text-slate-300 m-0'>Don't use it to write essays. Use it to generate Socratic counter-arguments to your thesis to stress-test your logic before writing.</p></div></div>
+            </li>
+            <li>
+                <h3>Autonomous Agents</h3>
+                <div><h3>The Digital Workforce</h3><p>An AI agent is an LLM wrapped in a control loop given access to tools. Instead of waiting for prompts, agents break down a goal, plan steps, and execute them autonomously. We are transitioning from 'AI as an Oracle' to 'AI as an Employee'.</p></div>
+            </li>
+            <li>
+                <h3>RAG (Retrieval-Augmented Generation)</h3>
+                <div><h3>The Cure for Hallucinations</h3><p>LLMs don't know private data. RAG solves this by converting documents into vector embeddings. When you ask a question, it retrieves the most relevant data and forces the AI to answer using ONLY that context.</p></div>
+            </li>
+            <li>
+                <h3>Algorithmic Ethics & Bias</h3>
+                <div><h3>The Math of Morality</h3><p>Models are mirrors reflecting historical data. If a company uses biased hiring data, the AI mathematically scales that bias. AI Alignment ensures outputs align with human values and safety constraints.</p></div>
+            </li>
+            <li>
+                <h3>Model Fine-Tuning (LoRA/PEFT)</h3>
+                <div><h3>Teaching Old Models New Tricks</h3><p>Fine-tuning adjusts a pre-trained model's weights using a custom dataset. Using parameter-efficient fine-tuning (PEFT) like LoRA, developers can train massive models on cheap consumer GPUs to speak in specific brand voices or output strict JSON.</p></div>
+            </li>
+            <li>
+                <h3>Computer Vision & Multimodality</h3>
+                <div><h3>When Machines See</h3><p>Multimodal models like GPT-4V or Gemini don't just read text; they process pixels. This unlocks massive potential in medical imaging, autonomous driving, and real-time environment analysis via smartphone cameras.</p></div>
+            </li>
+            <li>
+                <h3>Synthetic Data Generation</h3>
+                <div><h3>Creating the Training Grounds</h3><p>The world is running out of high-quality human data. Synthetic data generation uses AI to create mathematically realistic but fake datasets, allowing companies to train models without violating privacy laws (like GDPR or HIPAA).</p></div>
+            </li>
+            <li>
+                <h3>Edge AI</h3>
+                <div><h3>Intelligence on the Fringe</h3><p>Instead of sending data to the cloud, Edge AI runs models directly on your phone, IoT device, or car. This guarantees zero-latency inference and total privacy, crucial for autonomous vehicles and real-time translation.</p></div>
+            </li>
+        </ul>
+        <h2>Human Psychology</h2>
+        <p>The un-automatable core. Explore the psychological and cognitive skills machines cannot replicate.</p>
+        <ul>
+            <li>
+                <h3>Cognitive Empathy</h3>
+                <div><h3>The Foundation of Trust</h3><p>Cognitive empathy is the ability to consciously understand another person's perspective. It is the strategic ability to map emotional context. Real business runs on human trust and shared vulnerability—something an algorithm physically cannot possess.</p></div>
+            </li>
+            <li>
+                <h3>Complex Negotiation</h3>
+                <div><h3>Expanding the Pie</h3><p>Basic negotiation is haggling over price. Complex negotiation is uncovering the hidden, unstated desires of the other party (fear of failure, ego) and restructuring the deal so both sides win. This requires reading micro-expressions and improvising under pressure.</p></div>
+            </li>
+            <li>
+                <h3>Systems Thinking</h3>
+                <div><h3>Seeing the Forest</h3><p>Systems thinkers don't just solve immediate problems; they look for the feedback loops and root causes that created the problem. Instead of repeatedly fixing a bug, you redesign the architecture so the bug is mathematically impossible.</p></div>
+            </li>
+            <li>
+                <h3>Crisis Management</h3>
+                <div><h3>Decisions Under Darkness</h3><p>AI requires structured data to make predictions. In a true crisis, data is chaotic or absent. Human leaders must exercise judgment and take decisive action in the dark, managing the emotional panic of their teams.</p></div>
+            </li>
+            <li>
+                <h3>First Principles Reasoning</h3>
+                <div><h3>Boiling it Down</h3><p>AI relies entirely on analogies (training data). Innovation requires First Principles reasoning—ignoring conventional wisdom and boiling a problem down to fundamental physical or logical truths, then building up from there.</p></div>
+            </li>
+            <li>
+                <h3>High-Stakes Storytelling</h3>
+                <div><h3>The Engineering of Belief</h3><p>You can have the best product in the world, but if you cannot tell a compelling story, no one will buy it. Storytelling is the API for the human brain. AI can write a memo; it cannot inspire a team to work over the weekend.</p></div>
+            </li>
+            <li>
+                <h3>Behavioral Economics</h3>
+                <div><h3>Irrational Markets</h3><p>Humans do not act rationally. They are driven by loss aversion, sunk cost fallacies, and social proof. Understanding these biases allows you to design better products and anticipate market movements better than any linear predictive model.</p></div>
+            </li>
+            <li>
+                <h3>Cross-Cultural Communication</h3>
+                <div><h3>The Global Village</h3><p>The future of work is completely distributed. Navigating low-context (direct) vs high-context (indirect) cultures is critical. Misunderstandings across timezones kill projects faster than bad code.</p></div>
+            </li>
+        </ul>
+        <h2>Future Education</h2>
+        <p>The evolution of learning. How digital twins, adaptive logic, and AI tutors are rebuilding the classroom.</p>
+        <ul>
+            <li>
+                <h3>Adaptive Learning Systems</h3>
+                <div><h3>The End of the Bell Curve</h3><p>Traditional classrooms force 30 students to learn at the exact same pace. Adaptive systems track a student's cognitive model in real-time. If you fail calculus, it routes you back to the specific algebra concept you missed instantly.</p></div>
+            </li>
+            <li>
+                <h3>The Digital Twin of a Student</h3>
+                <div><h3>Your Cognitive Blueprint</h3><p>A digital twin in education is a secure data model representing your skills, learning speed, strengths, and weaknesses. It travels with you, helping AI tutors perfectly calibrate their instruction to your exact brain.</p></div>
+            </li>
+            <li>
+                <h3>Cryptographic Credentials</h3>
+                <div><h3>Beyond the Degree</h3><p>The future of credentials is cryptographic verification of actual projects built, code committed, and problems solved, immutably recorded on a ledger. Employers will verify what you *did*, not where you *sat*.</p></div>
+            </li>
+            <li>
+                <h3>Hyper-Personalized AI Tutors</h3>
+                <div><h3>The Aristotle Model</h3><p>Imagine an AI tutor that knows your interests. If you love basketball, it teaches you physics using projectile motion formulas of a 3-point shot. It is infinitely patient, available 24/7, and speaks your language.</p></div>
+            </li>
+            <li>
+                <h3>Project-Based Reality</h3>
+                <div><h3>Learning by Building</h3><p>The era of rote memorization is dead. Because AI can recall any fact instantly, the only valuable education is project-based learning: designing a product, testing it in the market, and learning the theory *while* building.</p></div>
+            </li>
+            <li>
+                <h3>Neuro-feedback in Learning</h3>
+                <div><h3>Closing the Loop</h3><p>Future learning environments will use non-invasive EEG headsets to measure cognitive load and focus. If the system detects you are zoning out or frustrated, it dynamically alters the difficulty or format of the lesson.</p></div>
+            </li>
+        </ul>
+        <h2>The New Economy</h2>
+        <p>The future of work. Discover hybrid roles, skill-based hiring, and how to build an un-automatable portfolio.</p>
+        <ul>
+            <li>
+                <h3>The Portfolio Career</h3>
+                <div><h3>The End of the Ladder</h3><p>Working for one company for 40 years is over. A portfolio career means maintaining multiple streams of income and identity: consulting, building a SaaS, and creating content. This creates extreme resilience against AI disruption.</p></div>
+            </li>
+            <li>
+                <h3>Hybrid AI Roles</h3>
+                <div><h3>The Domain Expert + AI</h3><p>The highest paid jobs won't be pure programmers. They will be hybrid roles. The 'AI-Augmented Lawyer' or 'AI-Augmented Doctor'. AI will not replace domain experts. Domain experts who use AI will replace those who don't.</p></div>
+            </li>
+            <li>
+                <h3>Proof of Work</h3>
+                <div><h3>The New Resume</h3><p>When everyone can use AI to write a perfect cover letter, resumes lose all value. Employers will only look at 'Proof of Work'—live code deployments, published research, video teardowns, and actual revenue generated.</p></div>
+            </li>
+            <li>
+                <h3>Skill-Based Hiring</h3>
+                <div><h3>Bypassing the Gatekeepers</h3><p>Major corporations are dropping degree requirements. They are implementing blind, skill-based assessments. If you can pass the technical rigorous assessment or build the required architecture, you get the job, regardless of your background.</p></div>
+            </li>
+            <li>
+                <h3>The Fractional Executive</h3>
+                <div><h3>C-Suite on Demand</h3><p>As companies become leaner (using AI to replace middle management), they will hire 'fractional' CMOs or CTOs—highly experienced professionals who work for 4 different companies simultaneously, providing strategic oversight without full-time bloat.</p></div>
+            </li>
+            <li>
+                <h3>Continuous Upskilling</h3>
+                <div><h3>The Red Queen Hypothesis</h3><p>The half-life of a learned technical skill is dropping from 5 years to 18 months. The most valuable career skill is meta-learning: the ability to rapidly unlearn outdated frameworks and assimilate new paradigms in weeks.</p></div>
+            </li>
+            <li>
+                <h3>Remote-First & Async</h3>
+                <div><h3>Death of the Office</h3><p>The best talent refuses to commute. Mastering asynchronous communication (writing clear briefs, recording Loom videos, leaving perfect documentation) is a mandatory career skill for the globalized workforce.</p></div>
+            </li>
+        </ul>
+        <h2>Creator & Builder</h2>
+        <p>The age of the sovereign builder. Leverage technology to build digital empires from a dorm room.</p>
+        <ul>
+            <li>
+                <h3>The Sovereign Individual</h3>
+                <div><h3>A Company of One</h3><p>Historically, building a tech company required millions in VC funding. Today, one student with an internet connection can prompt an AI to write the code, generate the assets, and optimize the ad spend. The bottleneck is taste and execution.</p></div>
+            </li>
+            <li>
+                <h3>Audience as Leverage</h3>
+                <div><h3>Distribution is King</h3><p>You can build the greatest software in the world, but if no one knows it exists, it fails. Building a highly engaged audience through writing, video, or open-source contribution is the ultimate career leverage.</p></div>
+            </li>
+            <li>
+                <h3>No-Code / Low-Code</h3>
+                <div><h3>Democratizing Software</h3><p>Platforms like Bubble, Webflow, and Make allow non-technical founders to build complex applications visually. When combined with AI coding assistants, the barrier to launching a software product has effectively dropped to zero.</p></div>
+            </li>
+            <li>
+                <h3>The Subscription Economy</h3>
+                <div><h3>Recurring Revenue</h3><p>Transitioning from selling time (freelancing) to selling access (newsletters, SaaS, communities). Building MRR (Monthly Recurring Revenue) is the mathematical foundation of financial independence for digital creators.</p></div>
+            </li>
+            <li>
+                <h3>Content Engineering</h3>
+                <div><h3>Algorithmic Empathy</h3><p>Understanding how recommendation algorithms (TikTok, YouTube, X) distribute content. It's not just making 'good videos'; it's engineering high-retention hooks, optimizing CTR (Click-Through Rate), and structuring narrative arcs.</p></div>
+            </li>
+            <li>
+                <h3>Digital Product Design</h3>
+                <div><h3>Selling Zero-Marginal Cost Assets</h3><p>Unlike physical goods, a digital product (a course, a template, a script) costs $0 to duplicate. Creators who master packaging their knowledge into high-value digital products create scalable wealth vehicles.</p></div>
+            </li>
+        </ul>
+        <h2>Future Hardware</h2>
+        <p>The physical bleeding edge. Explore how hardware innovations will reshape our reality.</p>
+        <ul>
+            <li>
+                <h3>Spatial Computing</h3>
+                <div><h3>The Death of the Screen</h3><p>Spatial computing maps digital interfaces directly into the physical world. Instead of opening an anatomy app on a laptop, a medical student dissects a holographic heart floating in their living room.</p></div>
+            </li>
+            <li>
+                <h3>Advanced Robotics & Humanoids</h3>
+                <div><h3>The Automation of Labor</h3><p>While AI automates cognitive work, general-purpose humanoid robots (like Tesla Optimus or Figure 01) powered by multimodal AI are preparing to automate physical labor, fundamentally restructuring global supply chains.</p></div>
+            </li>
+            <li>
+                <h3>3D Printing & Additive Manufacturing</h3>
+                <div><h3>Instant Infrastructure</h3><p>From printing rocket engines in 24 hours to printing biological tissue. Distributed manufacturing means we will email physical objects (blueprints) and print them locally, destroying traditional shipping logistics.</p></div>
+            </li>
+            <li>
+                <h3>Solid-State Batteries</h3>
+                <div><h3>The Energy Density Leap</h3><p>The bottleneck for drones, robots, and EVs is energy density. Solid-state batteries promise to double the range, eliminate fire risks, and charge in minutes, unlocking electric aviation and untethered robotics.</p></div>
+            </li>
+            <li>
+                <h3>Smart Dust & Micro-Sensors</h3>
+                <div><h3>The Omnipresent Network</h3><p>Sensors the size of a grain of sand, distributed across agricultural fields or integrated into concrete, forming massive mesh networks that monitor the physical health of the planet in absolute real-time.</p></div>
+            </li>
+            <li>
+                <h3>Neuromorphic Computing</h3>
+                <div><h3>Silicon Brains</h3><p>Current chips process data sequentially. Neuromorphic chips mimic the human brain's neural structure, processing information in parallel while consuming a fraction of the power, unlocking true mobile AI.</p></div>
+            </li>
+            <li>
+                <h3>Exoskeletons</h3>
+                <div><h3>Human Augmentation</h3><p>Robotic suits that multiply human strength and endurance. Initially developed for military and medical rehabilitation, they will soon become standard in construction, warehouse logistics, and eldercare.</p></div>
+            </li>
+        </ul>
+        <h2>Cyber & Web3</h2>
+        <p>The battleground of truth. Cryptography, decentralized ledgers, and zero-trust security.</p>
+        <ul>
+            <li>
+                <h3>Zero-Trust Architecture</h3>
+                <div><h3>Verify Everything</h3><p>The old security model (a strong perimeter with a soft inside) is dead. Zero Trust assumes the network is already breached. Every single request between servers must be cryptographically authenticated, every time.</p></div>
+            </li>
+            <li>
+                <h3>Quantum Cryptography</h3>
+                <div><h3>The Q-Day Threat</h3><p>When quantum computers become powerful enough, they will instantly shatter modern RSA encryption. The race is on right now to implement Post-Quantum Cryptography (PQC) before state-actors harvest encrypted data today to decrypt tomorrow.</p></div>
+            </li>
+            <li>
+                <h3>Decentralized Finance (DeFi)</h3>
+                <div><h3>Code as Law</h3><p>Replacing traditional banking infrastructure (brokers, clearinghouses) with automated smart contracts on a blockchain. It allows for peer-to-peer lending and trading with zero intermediaries and 100% transparency.</p></div>
+            </li>
+            <li>
+                <h3>Zero-Knowledge Proofs (ZKPs)</h3>
+                <div><h3>Privacy by Math</h3><p>A cryptographic breakthrough that allows you to prove you know a secret without revealing the secret itself. Example: Proving you are over 18 to a website without giving them your actual birthdate or ID.</p></div>
+            </li>
+            <li>
+                <h3>AI-Powered Cyber Warfare</h3>
+                <div><h3>Machine vs Machine</h3><p>Hackers are using AI to generate polymorphic malware that changes its code to evade detection. In response, AI defense systems autonomously patch vulnerabilities in milliseconds. It is a supersonic game of chess.</p></div>
+            </li>
+            <li>
+                <h3>Digital Identity & Deepfakes</h3>
+                <div><h3>The Crisis of Reality</h3><p>When AI can clone your voice and face perfectly, how do you prove who you are online? Cryptographic signatures embedded in cameras and decentralized identity protocols will become mandatory for digital trust.</p></div>
+            </li>
+        </ul>
+        <h2>BioTech & The Mind</h2>
+        <p>Hacking the biological code. Neural interfaces, genomic editing, and radical longevity.</p>
+        <ul>
+            <li>
+                <h3>Brain-Computer Interfaces (BCI)</h3>
+                <div><h3>The Final Frontier</h3><p>Connecting the human cortex directly to silicon. Early applications are restoring movement to paralyzed individuals. Future applications involve high-bandwidth thought-to-text communication, fundamentally altering what it means to be human.</p></div>
+            </li>
+            <li>
+                <h3>CRISPR & Gene Editing</h3>
+                <div><h3>Debugging DNA</h3><p>CRISPR acts as a molecular scissors, allowing scientists to cut out defective genetic code and paste in healthy sequences. We are moving from treating genetic diseases to outright curing them at the source code level.</p></div>
+            </li>
+            <li>
+                <h3>Synthetic Biology</h3>
+                <div><h3>Designing Life</h3><p>Instead of relying on nature, engineers are designing custom organisms from scratch to solve problems—like bacteria engineered to consume ocean plastic or produce sustainable biofuels.</p></div>
+            </li>
+            <li>
+                <h3>AI in Drug Discovery</h3>
+                <div><h3>Folding the Unknown</h3><p>Systems like AlphaFold have predicted the 3D structures of hundreds of millions of proteins. This allows AI to simulate how potential drugs will interact with diseases in a computer, cutting years and billions of dollars off pharmaceutical research.</p></div>
+            </li>
+            <li>
+                <h3>Radical Longevity</h3>
+                <div><h3>Solving Aging</h3><p>Aging is increasingly viewed not as an inevitability, but as a disease of cellular decay. Through senolytics, epigenetic reprogramming, and telomere extension, science is actively working to push the human healthspan past 120 years.</p></div>
+            </li>
+            <li>
+                <h3>Digital Phenotyping</h3>
+                <div><h3>Quantified Mental Health</h3><p>Using data from your smartphone (typing speed, scroll patterns, vocal tone) to detect the early onset of depression, anxiety, or Alzheimer's before you even realize you have symptoms.</p></div>
+            </li>
+        </ul>
+        <h2>Space & Physics</h2>
+        <p>The multi-planetary future. Orbital mechanics, fusion power, and cosmic expansion.</p>
+        <ul>
+            <li>
+                <h3>Reusable Rockets</h3>
+                <div><h3>The Economics of Orbit</h3><p>For 50 years, rockets were thrown away after one use. Reusability (like SpaceX's Falcon 9 and Starship) has dropped the cost of launching mass to orbit by 90%, opening space to commercial enterprise.</p></div>
+            </li>
+            <li>
+                <h3>Orbital Manufacturing</h3>
+                <div><h3>Zero-G Factories</h3><p>Certain materials, like flawless fiber optic cables (ZBLAN) or perfect protein crystals for pharmaceuticals, can only be manufactured in the microgravity of space. Factories are moving to Low Earth Orbit.</p></div>
+            </li>
+            <li>
+                <h3>Nuclear Fusion</h3>
+                <div><h3>Star Power on Earth</h3><p>Fusing atoms together releases nearly infinite clean energy with zero radioactive waste. Recent breakthroughs in magnetic confinement (Tokamaks) and laser ignition mean commercial fusion could power the grid by 2040.</p></div>
+            </li>
+            <li>
+                <h3>Asteroid Mining</h3>
+                <div><h3>The Trillion Dollar Rock</h3><p>A single metallic asteroid can contain more platinum and rare earth metals than have ever been mined in human history. The technology to capture, mine, and return these resources is currently in active development.</p></div>
+            </li>
+            <li>
+                <h3>Megaconstellations</h3>
+                <div><h3>The Orbital Internet</h3><p>Deploying tens of thousands of small satellites in Low Earth Orbit (like Starlink) to blanket the entire planet in high-speed, low-latency broadband, connecting the most remote regions on Earth.</p></div>
+            </li>
+            <li>
+                <h3>Quantum Supremacy</h3>
+                <div><h3>Breaking Classical Limits</h3><p>Quantum computers use qubits existing in superposition. They don't just calculate faster; they solve problems classical computers never could, simulating complex molecules to cure diseases and create new materials.</p></div>
+            </li>
+        </ul>
+    </div>
+
+<script>
+// ===========================
+// LEADERBOARD & SHARE SYSTEM
+// ===========================
+
+function showLeaderboard() {
+    const modal = document.getElementById('leaderboard-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => modal.classList.remove('opacity-0'), 10);
+    loadLeaderboard();
+}
+
+function closeLeaderboard() {
+    const modal = document.getElementById('leaderboard-modal');
+    modal.classList.add('opacity-0');
+    setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }, 300);
+}
+
+async function loadLeaderboard() {
+    const listEl = document.getElementById('leaderboard-list');
+    try {
+        const res = await fetch('/api/futureverse/leaderboard');
+        if (!res.ok) throw new Error('Failed to load');
+        const { leaderboard } = await res.json();
+
+        if (!leaderboard || leaderboard.length === 0) {
+            listEl.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">No explorers yet. Be the first! 🚀</div>';
+            return;
+        }
+
+        const medalColors = ['text-amber-400', 'text-slate-300', 'text-amber-700'];
+        const medals = ['🥇', '🥈', '🥉'];
+
+        listEl.innerHTML = leaderboard.map((entry, i) => `
+            <div class="flex items-center gap-4 px-6 py-4 hover:bg-white/5 transition ${i === 0 ? 'bg-amber-500/5' : ''}">
+                <div class="w-8 text-center text-lg ${medalColors[i] || 'text-slate-500'}">
+                    ${medals[i] || `<span class="font-mono text-sm">#${entry.rank}</span>`}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="font-bold text-white text-sm truncate">${entry.name}</div>
+                    <div class="text-xs text-slate-500 mt-0.5">${entry.worldsExplored} worlds · ${entry.nodesDecoded} nodes decoded</div>
+                </div>
+                <div class="text-right">
+                    <div class="font-mono font-bold text-amber-400 text-sm">${entry.profilePower}%</div>
+                    <div class="text-[10px] text-slate-500 uppercase tracking-widest">Lv.${entry.level} · ${entry.mastery} mastery</div>
+                </div>
+            </div>
+        `).join('');
+    } catch (e) {
+        listEl.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">Sign in to appear on the leaderboard.</div>';
+    }
+}
+
+function showShareCard() {
+    // Populate card data from current progress
+    const power = Math.min(100, Math.round((fvProgress.level * 5) + (fvProgress.mastery * 1.5) + (fvProgress.stats.consecutiveCorrect * 2)));
+    document.getElementById('share-power').textContent = power + '%';
+    document.getElementById('share-level').textContent = fvProgress.level;
+    document.getElementById('share-nodes').textContent = exploredNodes.size;
+    document.getElementById('share-correct').textContent = fvProgress.stats.correct || 0;
+
+    const modal = document.getElementById('share-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    setTimeout(() => modal.classList.remove('opacity-0'), 10);
+}
+
+function shareToTwitter() {
+    const power = document.getElementById('share-power').textContent;
+    const level = document.getElementById('share-level').textContent;
+    const nodes = document.getElementById('share-nodes').textContent;
+    const text = encodeURIComponent(
+        `🌌 My Futureverse Profile Power: ${power} | Level ${level} | ${nodes} Nodes Decoded\n\nExplore the infinite knowledge universe at @DigitalTwinVrs\n#Futureverse #DigitalTwinVerse`
+    );
+    const url = encodeURIComponent('https://digitaltwinvrs.com/futureverse');
+    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+}
+
+function copyShareLink() {
+    const power = document.getElementById('share-power').textContent;
+    const level = document.getElementById('share-level').textContent;
+    const text = `🌌 Futureverse Profile Power: ${power} | Level ${level} — Explore at https://digitaltwinvrs.com/futureverse`;
+    
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-link-btn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '🔗 Copy Link'; }, 2000);
+    }).catch(() => {
+        // Fallback for non-secure context
+        const btn = document.getElementById('copy-link-btn');
+        btn.textContent = '📋 Visit digitaltwinvrs.com/futureverse';
+        setTimeout(() => { btn.textContent = '🔗 Copy Link'; }, 3000);
+    });
+}
+</script>
+</body>
+</html>

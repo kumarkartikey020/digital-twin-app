@@ -160,6 +160,20 @@
                             if (typeof updateSubscriptionTracker === 'function') updateSubscriptionTracker();
                         }
                     }).catch(function(e) { logClientError('Backend load failed', e); });
+
+                    // Fetch auth/subscription status directly
+                    fetch('/api/v1/auth/me', {
+                        headers: { 'Authorization': 'Bearer ' + APP_DATA.userData.token }
+                    }).then(function(res) {
+                        if (res.ok) return res.json();
+                    }).then(function(json) {
+                        if (json && json.user) {
+                            Object.assign(APP_DATA.userData, json.user);
+                            try { localStorage.setItem('dt_user', JSON.stringify(APP_DATA.userData)); } catch(e) {}
+                            if (typeof updateSubscriptionTracker === 'function') updateSubscriptionTracker();
+                            if (typeof window.renderAll === 'function') window.renderAll();
+                        }
+                    }).catch(function(e) { logClientError('Auth fetch failed', e); });
                 }
                 if (typeof updateSubscriptionTracker === 'function') updateSubscriptionTracker();
             } catch (e) {
@@ -1657,34 +1671,73 @@ function renderCareers(filter) {
 
         function closeStudentOnboard() {
             var ov = document.getElementById('student-onboard-ov');
-            if (ov) ov.classList.remove('show');
+            if (ov) {
+                ov.classList.remove('show');
+                ov.style.setProperty('display', 'none', 'important'); // Force hide it
+            }
         }
 
         function selectStudentType(type) {
-            ensureStudentDefaults();
-            APP_DATA.studentProfile.type = type;
-            APP_DATA.studentProfile.updatedAt = new Date().toISOString();
-            syncData();
-            closeStudentOnboard();
-            // REMOVED: openLoginGate() to keep user in Guest Mode
+            try {
+                closeStudentOnboard();
+                setStudentType(type);
+            } catch (e) {
+                console.error("Error setting student type:", e);
+                // Even on error, force the UI to unlock
+                document.body.style.overflow = '';
+            }
         }
+        window.selectStudentType = selectStudentType;
+        window.closeStudentOnboard = closeStudentOnboard;
+        window.setStudentType = setStudentType;
 
         function setStudentType(type) {
             ensureStudentDefaults();
-            APP_DATA.studentProfile.type = type;
+            // Normalize type
+            var normType = type;
+            if (type === 'university') normType = 'professional';
+            APP_DATA.studentProfile.type = normType;
             APP_DATA.studentProfile.updatedAt = new Date().toISOString();
-            if (type === 'school' && !APP_DATA.studentProfile.classLevel) {
-                APP_DATA.studentProfile.classLevel = '9';
-            }
-            if (type === 'university' && !APP_DATA.studentProfile.uniLevel) {
+
+            if (normType === 'junior' && (!APP_DATA.studentProfile.classLevel || parseInt(APP_DATA.studentProfile.classLevel, 10) > 8)) {
+                APP_DATA.studentProfile.classLevel = '7';
+            } else if (normType === 'school' && (!APP_DATA.studentProfile.classLevel || parseInt(APP_DATA.studentProfile.classLevel, 10) < 9 || parseInt(APP_DATA.studentProfile.classLevel, 10) > 10)) {
+                APP_DATA.studentProfile.classLevel = '10';
+            } else if (normType === 'career' && (!APP_DATA.studentProfile.classLevel || parseInt(APP_DATA.studentProfile.classLevel, 10) < 11)) {
+                APP_DATA.studentProfile.classLevel = '12';
+            } else if (normType === 'professional' && !APP_DATA.studentProfile.uniLevel) {
                 APP_DATA.studentProfile.uniLevel = '1st Year';
             }
+
             renderStudentProfile();
             updateClassChips();
             updateFocusSummary();
             syncData();
+
+            // Sync with Student Intelligence Backend API if authenticated
+            if (APP_DATA.userData && APP_DATA.userData.token) {
+                fetch('/api/v1/student/onboarding', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + APP_DATA.userData.token
+                    },
+                    body: JSON.stringify({
+                        academicClass: APP_DATA.studentProfile.classLevel || '10',
+                        studentSegment: normType,
+                        streamOrFocus: APP_DATA.studentProfile.stream || 'General Exploratory'
+                    })
+                }).catch(function(e) { console.warn('Student onboarding sync:', e); });
+            }
+
             setDashboardOpen(true, true);
-            showToast('👋', type === 'school' ? 'School dashboard activated.' : 'College dashboard activated.');
+            var segmentNames = {
+                junior: '🌟 DTV Junior (Classes 5-8)',
+                school: '🎯 DTV School (Classes 9-10)',
+                career: '🚀 DTV Career (Classes 11-12)',
+                professional: '💼 DTV Professional'
+            };
+            showToast('👋', (segmentNames[normType] || 'Student') + ' ecosystem activated.');
             var dash = document.getElementById('student-dashboard');
             if (dash) {
                 setTimeout(function() {
@@ -1698,18 +1751,44 @@ function renderCareers(filter) {
 
         function setClassLevel(level) {
             ensureStudentDefaults();
+            var lv = parseInt(level, 10);
             APP_DATA.studentProfile.classLevel = String(level);
+            // Auto-assign segment based on class
+            if (lv <= 8) {
+                APP_DATA.studentProfile.type = 'junior';
+            } else if (lv <= 10) {
+                APP_DATA.studentProfile.type = 'school';
+            } else {
+                APP_DATA.studentProfile.type = 'career';
+            }
             APP_DATA.studentProfile.updatedAt = new Date().toISOString();
             updateClassChips();
             updateFocusSummary();
             renderStudentProfile();
             syncData();
+
+            // Sync with backend API
+            if (APP_DATA.userData && APP_DATA.userData.token) {
+                fetch('/api/v1/student/onboarding', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + APP_DATA.userData.token
+                    },
+                    body: JSON.stringify({
+                        academicClass: String(level),
+                        studentSegment: APP_DATA.studentProfile.type,
+                        streamOrFocus: APP_DATA.studentProfile.stream || 'General Exploratory'
+                    })
+                }).catch(function(e) { console.warn('Student onboarding sync:', e); });
+            }
         }
 
         function setUniLevel(level) {
             if (!level) return;
             ensureStudentDefaults();
             APP_DATA.studentProfile.uniLevel = level;
+            APP_DATA.studentProfile.type = 'professional';
             APP_DATA.studentProfile.updatedAt = new Date().toISOString();
             updateFocusSummary();
             renderStudentProfile();
@@ -1729,25 +1808,38 @@ function renderCareers(filter) {
             var effectiveType = type || 'school';
             var dash = document.getElementById('student-dashboard');
             if (dash) dash.setAttribute('data-student', effectiveType);
+
+            var segJunior = document.getElementById('seg-junior');
             var segSchool = document.getElementById('seg-school');
+            var segCareer = document.getElementById('seg-career');
             var segUni = document.getElementById('seg-university');
+
+            if (segJunior) segJunior.classList.toggle('active', effectiveType === 'junior');
             if (segSchool) segSchool.classList.toggle('active', effectiveType === 'school');
-            if (segUni) segUni.classList.toggle('active', effectiveType === 'university');
+            if (segCareer) segCareer.classList.toggle('active', effectiveType === 'career');
+            if (segUni) segUni.classList.toggle('active', effectiveType === 'professional' || effectiveType === 'university');
+
             var label = document.getElementById('profile-label');
             if (label) {
-                if (!type) label.textContent = 'Not selected';
-                else label.textContent = type === 'school' ? 'School Student' : 'College Student';
+                var labels = {
+                    junior: 'DTV Junior (5-8)',
+                    school: 'DTV School (9-10)',
+                    career: 'DTV Career (11-12)',
+                    professional: 'DTV Professional',
+                    university: 'DTV Professional'
+                };
+                label.textContent = labels[effectiveType] || 'Not selected';
             }
             var levelEl = document.getElementById('profile-level');
             if (levelEl) {
                 if (!type) {
                     levelEl.textContent = 'Select a profile';
-                } else if (type === 'school') {
-                    levelEl.textContent = APP_DATA.studentProfile.classLevel ? 'Class ' + APP_DATA.studentProfile.classLevel : 'Select class';
-                } else {
+                } else if (type === 'professional' || type === 'university') {
                     var lvl = APP_DATA.studentProfile.uniLevel || 'Select year';
                     if (APP_DATA.studentProfile.stream) lvl += ' - ' + APP_DATA.studentProfile.stream;
                     levelEl.textContent = lvl;
+                } else {
+                    levelEl.textContent = APP_DATA.studentProfile.classLevel ? 'Class ' + APP_DATA.studentProfile.classLevel : 'Select class';
                 }
             }
             var uniSelect = document.getElementById('uni-level');
@@ -3650,16 +3742,87 @@ function renderCareers(filter) {
         }
 
         /* ═══ NAV ════════════════════════════════════════════════════ */
-        function togMenu() {
-            document.getElementById('hbg').classList.toggle('open');
-            document.getElementById('mob').classList.toggle('open');
+        function togMenu(force) {
+            var hbg = document.getElementById('hbg');
+            var mob = document.getElementById('mob');
+            var backdrop = document.getElementById('mob-backdrop');
+            var isOpen;
+            if (typeof force === 'boolean') {
+                isOpen = force;
+                if (hbg) hbg.classList.toggle('open', isOpen);
+                if (mob) mob.classList.toggle('open', isOpen);
+            } else {
+                if (hbg) isOpen = hbg.classList.toggle('open');
+                if (mob) isOpen = mob.classList.toggle('open');
+            }
+            if (backdrop) backdrop.classList.toggle('open', !!isOpen);
+            if (hbg) hbg.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         }
+
         var navEl = document.getElementById('nav');
-        if (navEl) {
+        var siteHeader = document.querySelector('.dtv-site-header');
+        if (navEl || siteHeader) {
             window.addEventListener('scroll', function() {
-                navEl.classList.toggle('sc', window.scrollY > 40);
+                var isScrolled = window.scrollY > 30;
+                if (navEl) navEl.classList.toggle('sc', isScrolled);
+                if (siteHeader) siteHeader.classList.toggle('sc', isScrolled);
             }, { passive: true });
         }
+
+        // Dropdown toggle interactions and accessibility
+        function initNavDropdowns() {
+            var triggers = document.querySelectorAll('.dtv-dropdown-trigger');
+            triggers.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var parent = btn.closest('.dtv-dropdown');
+                    if (!parent) return;
+                    var wasOpen = parent.classList.contains('open');
+                    document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
+                        if (d !== parent) {
+                            d.classList.remove('open');
+                            var b = d.querySelector('.dtv-dropdown-trigger');
+                            if (b) b.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    parent.classList.toggle('open', !wasOpen);
+                    btn.setAttribute('aria-expanded', !wasOpen ? 'true' : 'false');
+                });
+            });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initNavDropdowns);
+        } else {
+            initNavDropdowns();
+        }
+
+        // Accessibility: Escape key closes drawers and menus
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                var mob = document.getElementById('mob');
+                if (mob && mob.classList.contains('open')) {
+                    togMenu(false);
+                }
+                if (typeof hideAccountMenu === 'function') hideAccountMenu();
+                document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
+                    d.classList.remove('open');
+                    var btn = d.querySelector('.dtv-dropdown-trigger');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+        // Outside click closes dropdowns
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dtv-dropdown')) {
+                document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
+                    d.classList.remove('open');
+                    var btn = d.querySelector('.dtv-dropdown-trigger');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
 
         /* ═══ DECORATIVE PARALLAX ═════════════════════════════════ */
         function initDecorativeMotion() {
@@ -4156,6 +4319,7 @@ function renderCareers(filter) {
 
         function updateAuthNav() {
             var loggedIn = isLoggedIn();
+            if (window.WorkspaceController) { window.WorkspaceController.setState(loggedIn); }
             var isAdmin = loggedIn && APP_DATA.userData && APP_DATA.userData.role === 'admin';
             var label = document.getElementById('nav-account-label');
             var avatar = document.getElementById('nav-account-avatar');
@@ -4274,16 +4438,7 @@ function renderCareers(filter) {
             var timeLeft = document.getElementById('tracker-time-left');
             var progressBar = document.getElementById('tracker-progress-bar');
             
-            // Backup check from localStorage
-            try {
-                var dtUser = localStorage.getItem('dt_user');
-                if (dtUser) {
-                    var u = JSON.parse(dtUser);
-                    if (u && u.subscriptionExpiresAt) {
-                        APP_DATA.userData = Object.assign(APP_DATA.userData || {}, u);
-                    }
-                }
-            } catch(e) {}
+            // Rely on APP_DATA as the single source of truth for the current session
 
             var loggedIn = isLoggedIn();
             if (!loggedIn && (!APP_DATA.userData || !APP_DATA.userData.subscriptionExpiresAt)) {
@@ -4472,6 +4627,14 @@ function renderCareers(filter) {
                 rzp1.on('payment.failed', function (response){
                     if(typeof showToast === 'function') showToast('⚠️', 'Payment failed. ' + response.error.description);
                 });
+
+                if (window.DtvAnalytics) {
+                    window.DtvAnalytics.track(window.DtvAnalytics.EVENTS.CHECKOUT_INITIATED, {
+                        plan: plan,
+                        amount: data.amount,
+                        currency: data.currency
+                    });
+                }
                 rzp1.open();
             })
             .catch(err => {
@@ -4506,9 +4669,17 @@ function renderCareers(filter) {
             .then(res => res.json())
             .then(data => {
                 if(data.success) {
+                    if (window.DtvAnalytics) {
+                        window.DtvAnalytics.track(window.DtvAnalytics.EVENTS.PAYMENT_CONVERTED, {
+                            order_id: order_id
+                        });
+                    }
                     showToast('✅', 'Payment successful! Premium Unlocked.');
                     if (APP_DATA && APP_DATA.userData) {
                         APP_DATA.userData.subscriptionExpiresAt = data.subscriptionExpiresAt;
+                        try {
+                            localStorage.setItem('dt_user', JSON.stringify(APP_DATA.userData));
+                        } catch(e) {}
                         if (typeof syncData === 'function') syncData();
                         updateSubscriptionTracker();
                     }
@@ -4659,10 +4830,10 @@ function renderCareers(filter) {
             if (rp) rp.classList.add('active');
         }
 
-        function openLoginGate() {
+        function openLoginGate(view = 'signin') {
             var mob = document.getElementById('mob');
             if (mob) mob.classList.remove('active');
-            window.location.href = '/login.html';
+            window.location.href = `/login.html?view=${view}`;
         }
 
         async function doLogout() {
@@ -5331,7 +5502,7 @@ function renderCareers(filter) {
 
         /* ════ INIT ═══════════════════════════════════════════════════════════════════════ */
         document.addEventListener('click', function(e) {
-            var target = e.target.closest('a[href="https://www.digitaltwinvrs.com/achievement-analyzer.html"]');
+            var target = e.target.closest('a[href="/achievement-analyzer.html"]');
             if (target) {
                 e.preventDefault();
                 openAnalyzer();
@@ -5422,6 +5593,10 @@ function renderCareers(filter) {
 
         async function initGoogleAnalytics() {
             try {
+                // Prevent duplicate analytics initialization if already loaded in HTML head
+                if (window.gtag || document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+                    return;
+                }
                 const res = await fetch('/api/v1/config');
                 if (!res.ok) return;
                 const config = await res.json();
@@ -5445,6 +5620,7 @@ function renderCareers(filter) {
         document.addEventListener('DOMContentLoaded', function() {
             initGoogleAnalytics();
             loadData();
+            setTimeout(function() { if (window.WorkspaceController) window.WorkspaceController.hideLoader(); }, 200);
             ensureStudentDefaults();
             ensureAuthDefaults();
             initAccessGate();
@@ -6242,38 +6418,32 @@ async function renderProgressComparison() {
 window.setTheme = function(themeName) {
     document.documentElement.setAttribute('data-theme', themeName);
     localStorage.setItem('dtv_theme', themeName);
-    
-    // Update theme toggle UI if it exists
-    var themeLabel = document.getElementById('theme-active-label');
-    if (themeLabel) {
-        var labels = {
-            'midnight': 'Midnight Dark',
-            'light': 'Light Professional',
-            'navy': 'Deep Navy',
-            'slate': 'Slate Graphite'
-        };
-        themeLabel.textContent = labels[themeName] || 'Midnight Dark';
-    }
-    
-    var dropdown = document.getElementById('theme-dropdown');
-    if (dropdown) dropdown.classList.remove('show');
+    updateThemeIcon(themeName);
 };
 
-window.toggleThemeDropdown = function() {
-    var dropdown = document.getElementById('theme-dropdown');
-    if (dropdown) {
-        dropdown.classList.toggle('open');
-    }
+window.toggleDarkLight = function() {
+    var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    var newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    window.setTheme(newTheme);
 };
 
-document.addEventListener('click', function(e) {
-    if (!e.target.closest('#theme-switcher')) {
-        var dropdown = document.getElementById('theme-dropdown');
-        if (dropdown && dropdown.classList.contains('open')) {
-            dropdown.classList.remove('open');
+function updateThemeIcon(theme) {
+    var icon = document.getElementById('theme-icon');
+    if (icon) {
+        if (theme === 'dark') {
+            icon.className = 'ph-fill dtv-icon ph-sun';
+        } else {
+            icon.className = 'ph-fill dtv-icon ph-moon';
         }
     }
+}
+
+// Initial theme load
+document.addEventListener('DOMContentLoaded', function() {
+    var storedTheme = localStorage.getItem('dtv_theme') || 'light';
+    window.setTheme(storedTheme);
 });
+
 
 
 /* Fetch Latest Blogs for Homepage */
@@ -7051,6 +7221,7 @@ async function completeSimulation(careerId) {
 
         function checkProtectedHashRoutes() {
             var hash = window.location.hash;
+            if (hash && window.WorkspaceController) { var sections = document.querySelectorAll('section[data-workspace="auth"]'); var isAuthSection = Array.from(sections).some(s => '#' + s.id === hash); if (isAuthSection && !isLoggedIn()) { window.location.hash = ''; openLoginGate(); } }
             var protectedPrefixes = ['#student-dashboard', '#ai-section', '#analyzer-promo', '#dashboard'];
             var isProtected = protectedPrefixes.some(function(p) { return hash === p || hash.startswith(p + '/'); });
             if (isProtected && !isLoggedIn()) {

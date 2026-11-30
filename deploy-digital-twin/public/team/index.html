@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>About the Team | Digital Twin Verse</title>
+  <meta name="description" content="Meet the team behind Digital Twin Verse. We are building the future of AI-powered personalized learning and career guidance.">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/premium-theme.css">
+  
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: rgba(24, 24, 27, 0.6);
+      --accent: #F97316;
+      --accent-glow: rgba(249, 115, 22, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-highlight: rgba(255, 255, 255, 0.15);
+      --card-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Force dark background regardless of global CSS */
+    body, html {
+      margin: 0;
+      background-color: var(--bg-dark) !important;
+      background-image: none !important;
+      color: #FAFAFA !important;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6, .outfit {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Animated background elements */
+    .bg-elements {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.5;
+      animation: float 20s infinite ease-in-out;
+    }
+    .orb-1 { width: 600px; height: 600px; background: rgba(234, 88, 12, 0.08); top: -200px; left: -100px; animation-delay: 0s; }
+    .orb-2 { width: 500px; height: 500px; background: rgba(14, 165, 233, 0.05); bottom: -100px; right: -100px; animation-delay: -5s; }
+    .orb-3 { width: 400px; height: 400px; background: rgba(168, 85, 247, 0.05); top: 30%; left: 40%; animation-delay: -10s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-50px) scale(1.05); }
+    }
+
+    .header-nav {
+      position: absolute;
+      top: 0; width: 100%;
+      padding: 30px 40px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    .back-btn {
+      color: #a1a1aa;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+    }
+    .back-btn:hover { 
+      color: #fff; 
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transform: translateX(-5px);
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      padding-top: 140px;
+      padding-bottom: 100px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-section {
+      text-align: center;
+      margin-bottom: 80px;
+      animation: fadeInUp 1s ease forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      animation: pulseGlow 3s infinite alternate;
+    }
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 10px rgba(249, 115, 22, 0.2); }
+      to { text-shadow: 0 0 20px rgba(249, 115, 22, 0.6); }
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #fff 20%, #71717a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+    }
+
+    .constellation-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1300px;
+      width: 95%;
+      padding: 20px;
+    }
+
+    /* Cards */
+    .member-card {
+      width: 340px;
+      min-height: 420px;
+      background: rgba(24, 24, 27, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .member-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      background: rgba(30, 30, 34, 0.8);
+    }
+    
+    .card-header-bg {
+      height: 120px;
+      width: 100%;
+      background: var(--card-gradient, linear-gradient(135deg, #3f3f46, #18181b));
+      position: relative;
+      opacity: 0.9;
+      transition: opacity 0.4s;
+    }
+    .member-card:hover .card-header-bg {
+      opacity: 1;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 32px 32px 32px;
+      position: relative;
+      margin-top: -50px;
+      flex-grow: 1;
+    }
+
+    .member-img-wrap {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      position: relative;
+      padding: 4px;
+      background: #121214; /* Matches card background cut out */
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+    .member-card:hover .member-img-wrap {
+      transform: scale(1.05);
+    }
+
+    .member-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--card-gradient, linear-gradient(135deg, #71717a, #3f3f46));
+      z-index: -1;
+    }
+
+    .member-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #18181b;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #fff;
+      border: 3px solid #121214; /* Creates cutout effect */
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .member-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .member-role {
+      font-size: 0.95rem;
+      color: #a1a1aa;
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .member-bio-preview {
+      font-size: 0.9rem;
+      color: #71717a;
+      line-height: 1.6;
+      text-align: center;
+      margin-bottom: 24px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-grow: 1;
+    }
+
+    .member-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #f4f4f5;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+      margin-top: auto;
+    }
+    
+    .member-card:hover .member-category {
+      background: var(--card-accent, #fff);
+      color: #000;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .profile-modal {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+      padding: 20px;
+    }
+    .profile-modal.active {
+      opacity: 1; visibility: visible;
+    }
+
+    .profile-content {
+      width: 100%; max-width: 900px;
+      background: #0f1115;
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .profile-modal.active .profile-content {
+      transform: scale(1) translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10;
+      transition: 0.3s;
+    }
+    .close-modal:hover { background: rgba(255,255,255,0.15); transform: rotate(90deg); }
+
+    .profile-left {
+      flex: 1;
+      background: linear-gradient(180deg, rgba(24,24,27,0.8), #09090b);
+      padding: 50px 30px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.05);
+    }
+    .profile-right {
+      flex: 2;
+      padding: 50px 40px;
+      background: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Ccircle cx="2" cy="2" r="1" fill="%23ffffff" fill-opacity="0.03"/%3E%3C/svg%3E');
+      overflow-y: auto;
+      max-height: 80vh;
+    }
+
+    .modal-img {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: #18181b;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      border: 4px solid #0f1115;
+      font-size: 2.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      position: relative;
+    }
+    .modal-img::after {
+      content:''; position: absolute; inset: -4px; border-radius: 50%;
+      background: var(--modal-gradient, linear-gradient(135deg, #71717a, #3f3f46));
+      z-index:-1;
+    }
+
+    .profile-bio {
+      font-size: 1.05rem; line-height: 1.7;
+      color: #d4d4d8; margin-bottom: 30px;
+    }
+    .skills-wrapper { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 6px 16px; border-radius: 20px;
+      font-size: 0.85rem; font-weight: 500; color: #e4e4e7;
+    }
+
+    .social-links { display: flex; gap: 15px; margin-top: 25px; }
+    .social-links a {
+      width: 44px; height: 44px;
+      border-radius: 50%; background: rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+    .social-links a:hover { background: var(--modal-accent, var(--accent)); border-color: var(--modal-accent, var(--accent)); transform: translateY(-3px); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .profile-content { flex-direction: column; max-height: 90vh; }
+      .profile-left { padding: 40px 20px 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+      .profile-right { padding: 30px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .bg-elements { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Elements -->
+  <div class="bg-elements">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="/" class="back-btn">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+    <img src="/img/dtv-logo-new.jpg" alt="Digital Twin Verse" style="width: 75px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+  </nav>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-subtitle">The Visionaries</div>
+      <h1 class="hero-title">Digital Twin Verse</h1>
+    </section>
+
+    <div class="constellation-wrapper" id="teamContainer">
+      <!-- Cards rendered via JS -->
+    </div>
+  </main>
+
+  <!-- Profile Modal -->
+  <div class="profile-modal" id="profileModal" aria-hidden="true" role="dialog">
+    <div class="profile-content">
+      <button class="close-modal" id="closeModalBtn" aria-label="Close modal"><i class="ph-bold ph-x"></i></button>
+      <div class="profile-left">
+        <div class="modal-img" id="modalImg"></div>
+        <h2 class="member-name outfit" id="modalName" style="margin-bottom: 5px; font-size: 2rem;"></h2>
+        <div class="member-role" id="modalRole" style="margin-bottom: 15px; font-size: 1.1rem; color: #a1a1aa;"></div>
+        <div class="member-category" id="modalCategory"></div>
+        <div class="social-links" id="modalSocials"></div>
+      </div>
+      <div class="profile-right">
+        <h3 class="outfit" style="color: #fff; margin-top: 0; font-size: 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">About</h3>
+        <div class="profile-bio" id="modalBio"></div>
+        <h3 class="outfit" id="skillsHeading" style="color: #fff; margin-top: 35px; font-size: 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">Core Expertise</h3>
+        <div class="skills-wrapper" id="modalSkills"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <script>
+    let teamData = [];
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth <= 768;
+
+    async function fetchTeam() {
+      try {
+        const res = await fetch('/api/v1/team');
+        const data = await res.json();
+        teamData = data.team || [];
+        renderTeam();
+      } catch (err) {
+        console.error('Failed to load team', err);
+        document.getElementById('teamContainer').innerHTML = '<p style="text-align:center; color:#94a3b8; font-weight: 500;">Failed to connect to the team network. Please try again later.</p>';
+      }
+    }
+
+    function getInitials(name) {
+      return name.split(' ').map(n => n[0]).join('').substring(0,2).toUpperCase();
+    }
+
+    function renderTeam() {
+      const container = document.getElementById('teamContainer');
+      container.innerHTML = '';
+
+      if (teamData.length === 0) {
+          container.innerHTML = '<p style="text-align:center; color:#94a3b8; font-weight: 500;">The team constellation is currently being updated. Check back soon.</p>';
+          return;
+      }
+
+      const palettes = [
+        { glow: 'rgba(59, 130, 246, 0.15)', accent: '#3b82f6', gradient: 'linear-gradient(135deg, #1d4ed8, #60a5fa)' },
+        { glow: 'rgba(139, 92, 246, 0.15)', accent: '#8b5cf6', gradient: 'linear-gradient(135deg, #6d28d9, #c084fc)' },
+        { glow: 'rgba(16, 185, 129, 0.15)', accent: '#10b981', gradient: 'linear-gradient(135deg, #047857, #34d399)' },
+        { glow: 'rgba(99, 102, 241, 0.15)', accent: '#6366f1', gradient: 'linear-gradient(135deg, #4338ca, #818cf8)' },
+        { glow: 'rgba(236, 72, 153, 0.15)', accent: '#ec4899', gradient: 'linear-gradient(135deg, #be185d, #f472b6)' }
+      ];
+
+      teamData.forEach((member, index) => {
+        const p = palettes[index % palettes.length];
+        const card = document.createElement('div');
+        card.className = 'member-card';
+        card.style.animationDelay = `${(index * 0.1) + 0.1}s`;
+        card.style.setProperty('--card-glow', p.glow);
+        card.style.setProperty('--card-accent', p.accent);
+        card.style.setProperty('--card-gradient', p.gradient);
+        
+        card.onclick = () => openProfile(member, p);
+
+        const imgHtml = member.image_url 
+          ? `<img src="${member.image_url}" class="member-img" alt="${member.name}" onerror="this.outerHTML='<div class=\\'member-img\\'>${getInitials(member.name)}</div>'"/>` 
+          : `<div class="member-img">${getInitials(member.name)}</div>`;
+
+        const bioPreview = member.bio ? `<div class="member-bio-preview">${member.bio.replace(/\\n/g, ' ')}</div>` : '';
+
+        card.innerHTML = `
+          <div class="card-header-bg"></div>
+          <div class="card-content">
+            <div class="member-img-wrap">
+              ${imgHtml}
+            </div>
+            <h3 class="member-name">${member.name}</h3>
+            <div class="member-role">${member.role}</div>
+            ${bioPreview}
+            ${member.category ? `<div class="member-category">${member.category}</div>` : ''}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function openProfile(member, p) {
+      const modal = document.getElementById('profileModal');
+      
+      const imgHtml = member.image_url 
+          ? `<img src="${member.image_url}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="${member.name}" onerror="this.outerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;\\'>${getInitials(member.name)}</div>'"/>` 
+          : getInitials(member.name);
+      
+      const imgContainer = document.getElementById('modalImg');
+      imgContainer.innerHTML = imgHtml;
+      
+      if (p) {
+        imgContainer.style.boxShadow = `0 15px 35px ${p.glow}`;
+        
+        // Use a dynamic pseudo element style by setting variables on modal
+        modal.style.setProperty('--modal-accent', p.accent);
+        modal.style.setProperty('--modal-glow', p.glow);
+        modal.style.setProperty('--modal-gradient', p.gradient);
+      }
+
+      document.getElementById('modalName').innerText = member.name;
+      document.getElementById('modalRole').innerText = member.role;
+      
+      const categoryEl = document.getElementById('modalCategory');
+      categoryEl.innerText = member.category || '';
+      if (p) {
+        categoryEl.style.color = '#000';
+        categoryEl.style.background = p.accent;
+        categoryEl.style.borderColor = 'transparent';
+        categoryEl.style.fontWeight = '600';
+      }
+      
+      document.getElementById('modalBio').innerHTML = member.bio ? member.bio.replace(/\\n/g, '<br/>') : 'No bio available.';
+      
+      const skillsBox = document.getElementById('modalSkills');
+        document.getElementById('skillsHeading').style.display = 'block';
+        skillsBox.style.display = 'flex';
+      skillsBox.innerHTML = '';
+      let skills = member.skills || [];
+      if (typeof skills === 'string') {
+        try { skills = JSON.parse(skills); } catch(e) {}
+      }
+      if (Array.isArray(skills) && skills.length > 0) {
+        skills.forEach(s => {
+          const span = document.createElement('span');
+          span.className = 'skill-tag';
+          span.innerText = s;
+          skillsBox.appendChild(span);
+        });
+      } else {
+        document.getElementById('skillsHeading').style.display = 'none';
+          skillsBox.style.display = 'none';
+      }
+
+      const socialBox = document.getElementById('modalSocials');
+      socialBox.innerHTML = '';
+      let socials = member.social_links || {};
+      if (typeof socials === 'string') {
+        try { socials = JSON.parse(socials); } catch(e){}
+      }
+      if (socials.linkedin) socialBox.innerHTML += `<a href="${socials.linkedin}" target="_blank" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>`;
+      if (socials.github) socialBox.innerHTML += `<a href="${socials.github}" target="_blank" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>`;
+      if (socials.twitter) socialBox.innerHTML += `<a href="${socials.twitter}" target="_blank" aria-label="Twitter"><i class="ph-fill ph-twitter-logo"></i></a>`;
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('profileModal');
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    
+    document.getElementById('profileModal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('profileModal')) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('profileModal').classList.contains('active')) {
+        closeModal();
+      }
+    });
+
+    fetchTeam();
+  </script>
+</body>
+</html>
+
+
+

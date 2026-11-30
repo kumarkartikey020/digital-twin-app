@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTV Capacity Connect — Organization Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F97316',
+                        dark: '#0F172A',
+                        surface: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f8fafc; }
+        .hidden { display: none !important; }
+        .view-section { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .nav-link { transition: all 0.2s ease; }
+        .nav-link.active { background: #fff7ed; color: #F97316; border-right: 3px solid #F97316; }
+        .stat-card { transition: transform 0.2s, box-shadow 0.2s; }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+        .badge-active { background:#dcfce7; color:#166534; }
+        .badge-draft { background:#fef9c3; color:#854d0e; }
+        .badge-archived { background:#f1f5f9; color:#475569; }
+        .badge-low { background:#fee2e2; color:#991b1b; }
+        .badge-medium { background:#fef9c3; color:#854d0e; }
+        .badge-high { background:#dcfce7; color:#166534; }
+        .ai-typing::after { content: '▋'; animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .sidebar { min-height: 100vh; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-nav { background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(8px); }
+        .confidence-low { color: #dc2626; } .confidence-medium { color: #d97706; } .confidence-high { color: #16a34a; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+<!-- Top Navigation -->
+<nav class="glass-nav text-white shadow-sm sticky top-0 z-50 h-16 border-b border-slate-800">
+    <div class="flex justify-between items-center h-full px-4 lg:px-6">
+        <div class="flex items-center gap-3">
+            <button id="sidebar-toggle" class="text-slate-400 hover:text-white md:hidden transition">
+                <i class="bi bi-list text-2xl"></i>
+            </button>
+            <span class="text-lg font-bold tracking-tight">
+                <span class="text-primary">DTV</span> <span class="text-slate-300 font-light hidden sm:inline">Capacity Connect</span>
+            </span>
+        </div>
+        <div class="flex items-center gap-3 sm:gap-5">
+            <button id="notif-bell" class="relative text-slate-400 hover:text-white transition" title="Notifications">
+                <i class="bi bi-bell text-xl"></i>
+                <span id="notif-badge" class="hidden absolute -top-1 -right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center shadow-sm">0</span>
+            </button>
+            <div class="text-sm text-right hidden md:block">
+                <div class="font-medium text-slate-100" id="nav-user-name">Loading...</div>
+                <div class="text-slate-400 text-xs" id="nav-org-name">—</div>
+            </div>
+            <a href="/" class="text-slate-400 hover:text-white text-sm hidden sm:block transition" title="Back to Student Portal">
+                Student Portal
+            </a>
+            <button id="logout-btn" class="bg-slate-800 border border-slate-700 hover:bg-slate-700 text-sm px-3 py-1.5 rounded-lg transition shadow-sm flex items-center">
+                <i class="bi bi-box-arrow-right mr-1.5"></i><span class="hidden sm:inline">Logout</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Notification Drawer -->
+<div id="notif-drawer" class="hidden fixed inset-y-0 right-0 w-80 bg-white shadow-2xl z-[60] overflow-y-auto transform transition-transform">
+    <div class="p-4 border-b flex justify-between items-center sticky top-0 bg-white/90 backdrop-blur-sm">
+        <span class="font-semibold text-slate-800">Notifications</span>
+        <button id="close-notif" class="text-slate-400 hover:text-slate-700 transition"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div id="notif-list" class="divide-y divide-slate-100">
+        <p class="text-sm text-slate-500 p-4">Loading...</p>
+    </div>
+</div>
+
+<!-- Sidebar Overlay -->
+<div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden transition-opacity backdrop-blur-sm"></div>
+
+<!-- Layout -->
+<div class="flex relative" style="min-height: calc(100vh - 4rem);">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar w-64 bg-white border-r flex-shrink-0 fixed inset-y-0 left-0 z-50 transform -translate-x-full md:relative md:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl md:shadow-none">
+        <div class="flex items-center justify-between p-4 md:hidden border-b">
+            <span class="text-lg font-bold text-slate-800">Menu</span>
+            <button id="close-sidebar" class="text-slate-400 hover:text-slate-800"><i class="bi bi-x-lg text-xl"></i></button>
+        </div>
+        <div class="p-3 pt-4">
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 mb-3" id="sidebar-role">ROLE</p>
+            <nav id="sidebar-nav" class="space-y-1"></nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+
+        <!-- DASHBOARD -->
+        <div id="view-dashboard" class="view-section">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-6 gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Welcome back, <span id="welcome-name" class="text-primary"></span> 👋</h1>
+                    <p class="text-sm text-slate-500 mt-1" id="current-date">Here's what's happening in your organization today.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 transition shadow-sm flex items-center gap-2" onclick="alert('Export functionality coming soon!')">
+                        <i class="bi bi-download text-slate-400"></i> <span class="hidden sm:inline">Export Report</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="admin-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6"></div>
+            
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100 flex flex-col h-full">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-semibold text-slate-800 flex items-center gap-2"><i class="bi bi-activity text-primary bg-orange-50 p-1.5 rounded-lg"></i> Recent Activity</h2>
+                        <button id="btn-view-all-activity" class="text-xs text-primary font-medium hover:underline">View All</button>
+                    </div>
+                    <div id="recent-activity-container" class="flex-1 flex flex-col space-y-3">
+                        <div class="flex-1 flex flex-col items-center justify-center text-center py-8 text-slate-400">
+                            <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-3">
+                                <i class="bi bi-inbox text-2xl text-slate-300"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-500">No recent activity</p>
+                            <p class="text-xs mt-1">Updates and actions will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm p-6 border border-slate-100">
+                    <h2 class="font-semibold text-slate-800 mb-6 flex items-center gap-2"><i class="bi bi-lightning-charge-fill text-yellow-500 bg-yellow-50 p-1.5 rounded-lg"></i> Quick Actions</h2>
+                    <div class="grid grid-cols-2 gap-3" id="quick-actions"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PEOPLE -->
+        <div id="view-people" class="view-section hidden">
+            <div class="flex justify-between items-center mb-5">
+                <h1 class="text-xl font-bold">People Management</h1>
+                <button id="btn-invite" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition flex items-center gap-2">
+                    <i class="bi bi-person-plus"></i> Invite Member
+                </button>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-4 border-b">
+                    <input type="text" placeholder="Search members..." class="w-full md:w-64 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-500 font-medium text-left">
+                            <tr>
+                                <th class="p-4 rounded-tl-lg">Member</th>
+                                <th class="p-4">Platform Access</th>
+                                <th class="p-4">Department</th>
+                                <th class="p-4">Job Role</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4 rounded-tr-lg text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="people-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-between items-center mb-5">
+                <h2 class="text-lg font-bold text-slate-800">Pending Invitations</h2>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                            <tr>
+                                <th class="p-4 text-left font-medium">Email</th>
+                                <th class="p-4 text-left font-medium">Role</th>
+                                <th class="p-4 text-left font-medium">Invited By</th>
+                                <th class="p-4 text-left font-medium">Expires</th>
+                                <th class="p-4 text-right font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invitations-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- DEPARTMENTS -->
+        <div id="view-departments" class="view-section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-slate-800">Departments</h1>
+                <button onclick="openDeptModal()" class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-orange-600 transition shadow-sm">
+                    <i class="bi bi-plus-lg mr-1"></i> New Department
+                </button>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                            <tr>
+                                <th class="p-4 text-left font-medium">Name</th>
+                                <th class="p-4 text-left font-medium">Description</th>
+                                <th class="p-4 text-left font-medium">Members</th>
+                                <th class="p-4 text-right font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="departments-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROLES -->
+        <div id="view-roles" class="view-section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-slate-800">Job Roles</h1>
+                <button onclick="openRoleModal()" class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-orange-600 transition shadow-sm">
+                    <i class="bi bi-plus-lg mr-1"></i> New Role
+                </button>
+            </div>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                            <tr>
+                                <th class="p-4 text-left font-medium">Role Name</th>
+                                <th class="p-4 text-left font-medium">Department</th>
+                                <th class="p-4 text-left font-medium">Status</th>
+                                <th class="p-4 text-right font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roles-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-courses" class="view-section hidden">
+            <div class="flex justify-between items-center mb-5">
+                <h1 class="text-xl font-bold">Courses</h1>
+                <button id="btn-create-course" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition flex items-center gap-2 hidden">
+                    <i class="bi bi-plus-circle"></i> Create Course
+                </button>
+            </div>
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="text-slate-400 text-sm col-span-full">Loading courses...</p>
+            </div>
+        </div>
+
+        <!-- ASSESSMENTS -->
+        <div id="view-assessments" class="view-section hidden">
+            <div class="flex justify-between items-center mb-5">
+                <h1 class="text-xl font-bold">Assessments</h1>
+            </div>
+            <div id="assessments-list" class="space-y-3">
+                <p class="text-slate-400 text-sm">Loading assessments...</p>
+            </div>
+        </div>
+
+        <!-- COMPETENCIES -->
+        <div id="view-competencies" class="view-section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-slate-800">Competency Framework</h1>
+                <button onclick="openCompetencyModal()" class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-orange-600 transition shadow-sm">
+                    <i class="bi bi-plus-lg mr-1"></i> Add Competency
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+                            <tr>
+                                <th class="p-4 text-left font-medium">Code</th>
+                                <th class="p-4 text-left font-medium">Competency Name</th>
+                                <th class="p-4 text-left font-medium">Category</th>
+                                <th class="p-4 text-left font-medium">Status</th>
+                                <th class="p-4 text-right font-medium">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="competencies-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SKILL GAPS -->
+        <div id="view-skillgaps" class="view-section hidden">
+            <h1 class="text-xl font-bold mb-2">Skill Gap Analysis</h1>
+            <p class="text-slate-500 text-sm mb-5">AI-identified gaps based on evidence and role requirements.</p>
+            <div id="skillgaps-list" class="space-y-3">
+                <p class="text-slate-400 text-sm">Loading skill gaps...</p>
+            </div>
+        </div>
+
+        <!-- TRAINING NEEDS -->
+        <div id="view-training" class="view-section hidden">
+            <div class="flex justify-between items-center mb-5">
+                <h1 class="text-xl font-bold">AI Training Needs Analyzer</h1>
+                <div class="flex gap-2">
+                    <button id="btn-export-csv" onclick="exportTrainingNeeds('csv')" class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-200 transition flex items-center gap-1">
+                        <i class="bi bi-filetype-csv"></i> CSV
+                    </button>
+                    <button id="btn-export-pdf" onclick="exportTrainingNeeds('pdf')" class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-slate-200 transition flex items-center gap-1">
+                        <i class="bi bi-filetype-pdf"></i> PDF
+                    </button>
+                    <button id="btn-analyze-training" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition flex items-center gap-2">
+                        <i class="bi bi-magic"></i> Generate AI Analysis
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-5 flex gap-4 items-end">
+                <div class="flex-1">
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Department View</label>
+                    <select id="filter-dept-tn" class="w-full px-3 py-2 border rounded-lg text-sm bg-white"><option value="">All Departments</option></select>
+                </div>
+                <div class="flex-1">
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Role View</label>
+                    <select id="filter-role-tn" class="w-full px-3 py-2 border rounded-lg text-sm bg-white"><option value="">All Roles</option></select>
+                </div>
+                <button onclick="loadTrainingNeeds()" class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700">Apply Filter</button>
+            </div>
+
+            <div id="training-list" class="space-y-3">
+                <p class="text-slate-400 text-sm">Loading training needs...</p>
+            </div>
+        </div>
+
+        <!-- KNOWLEDGE LIBRARY -->
+        <div id="view-knowledge" class="view-section hidden">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-5 gap-4">
+                <h1 class="text-xl font-bold">Knowledge Library</h1>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <div class="flex bg-white border rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-primary/30">
+                        <input type="text" id="knowledge-ai-input" placeholder="Ask AI about documents..." class="px-3 py-2 text-sm w-full sm:w-64 focus:outline-none border-none">
+                        <button id="knowledge-ai-btn" class="bg-primary text-white px-3 py-2 text-sm hover:bg-orange-600 transition">
+                            <i class="bi bi-robot"></i> Ask AI
+                        </button>
+                    </div>
+                    <button id="btn-add-resource" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition hidden items-center gap-2">
+                        <i class="bi bi-plus-circle"></i> Add Resource
+                    </button>
+                </div>
+            </div>
+            
+            <div id="knowledge-ai-results" class="mb-5 hidden bg-slate-50 border border-slate-100 p-5 rounded-xl shadow-sm text-sm">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="bi bi-robot text-white text-sm"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-slate-800 mb-1">AI Assistant Answer</h4>
+                        <div id="knowledge-ai-text" class="text-slate-600 space-y-2"></div>
+                    </div>
+                    <button onclick="document.getElementById('knowledge-ai-results').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="knowledge-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <p class="text-slate-400 text-sm col-span-full">Loading knowledge resources...</p>
+            </div>
+        </div>
+
+        <!-- CERTIFICATES -->
+        <div id="view-certificates" class="view-section hidden">
+            <h1 class="text-xl font-bold mb-5">Certificates</h1>
+            <div id="certificates-list" class="space-y-3">
+                <p class="text-slate-400 text-sm">Loading certificates...</p>
+            </div>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div id="view-analytics" class="view-section hidden">
+            <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-6 gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Capacity Analytics & Reporting</h1>
+                    <p class="text-slate-500 text-sm mt-1">Data-driven insights into your organization's workforce and capabilities.</p>
+                </div>
+                <div class="flex gap-2 relative group">
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition flex items-center gap-2 shadow-sm">
+                        <i class="bi bi-download"></i> Export Reports
+                    </button>
+                    <!-- Export Dropdown -->
+                    <div class="absolute right-0 top-full mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                        <button onclick="exportReport('capacity', 'csv')" class="w-full text-left px-4 py-2 text-sm hover:bg-slate-50 border-b border-slate-100"><i class="bi bi-filetype-csv mr-2 text-slate-400"></i> Capacity CSV</button>
+                        <button onclick="exportReport('capacity', 'pdf')" class="w-full text-left px-4 py-2 text-sm hover:bg-slate-50 border-b border-slate-100"><i class="bi bi-filetype-pdf mr-2 text-red-400"></i> Capacity PDF</button>
+                        <button onclick="exportReport('gaps', 'csv')" class="w-full text-left px-4 py-2 text-sm hover:bg-slate-50 border-b border-slate-100"><i class="bi bi-filetype-csv mr-2 text-slate-400"></i> Gaps CSV</button>
+                        <button onclick="exportReport('training', 'csv')" class="w-full text-left px-4 py-2 text-sm hover:bg-slate-50"><i class="bi bi-filetype-csv mr-2 text-slate-400"></i> Training CSV</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats Grid -->
+            <div id="analytics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <p class="text-slate-400 text-sm col-span-full">Loading analytics...</p>
+            </div>
+
+            <!-- Department Analytics -->
+            <h2 class="text-lg font-bold text-slate-800 mb-4">Department Analytics</h2>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-slate-50 text-slate-500 font-medium border-b border-slate-100">
+                            <tr>
+                                <th class="px-5 py-4">Department</th>
+                                <th class="px-5 py-4">Members</th>
+                                <th class="px-5 py-4">Training Completed</th>
+                                <th class="px-5 py-4">Major Gaps</th>
+                                <th class="px-5 py-4">Evidence Coverage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analytics-departments-tbody" class="divide-y divide-slate-100">
+                            <tr><td colspan="5" class="px-5 py-4 text-center text-slate-400">Loading department data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <div id="analytics-pagination" class="flex justify-between items-center p-4 border-t border-slate-100 text-sm text-slate-500 hidden">
+                    <span>Showing <span id="analytics-page-info">1</span></span>
+                    <div class="flex gap-2">
+                        <button id="btn-analytics-prev" class="px-3 py-1 border rounded hover:bg-slate-50 disabled:opacity-50">Prev</button>
+                        <button id="btn-analytics-next" class="px-3 py-1 border rounded hover:bg-slate-50 disabled:opacity-50">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIGITAL TWIN -->
+        <div id="view-digital-twin" class="view-section hidden">
+            <div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-6 gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800 tracking-tight">Organizational Digital Twin</h1>
+                    <p class="text-slate-500 text-sm mt-1">Real-time representation of your organization's capability state.</p>
+                </div>
+                <button id="btn-refresh-twin" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-orange-600 transition flex items-center gap-2 shadow-sm w-full sm:w-auto justify-center">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh Twin
+                </button>
+            </div>
+            <div id="twin-confidence-bar" class="bg-white rounded-xl shadow-sm border border-slate-100 p-5 mb-6 hidden">
+                <div class="flex items-center justify-between mb-4 border-b border-slate-50 pb-3">
+                    <span class="font-semibold text-sm text-slate-700">Digital Twin Data Confidence</span>
+                    <span id="twin-confidence-label" class="text-sm font-bold px-3 py-1 rounded-full bg-slate-50"></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center text-xs text-slate-500">
+                    <div class="bg-slate-50 p-3 rounded-lg"><div id="twin-evidence" class="text-xl font-bold text-primary mb-1">—</div>Evidence Coverage</div>
+                    <div class="bg-slate-50 p-3 rounded-lg"><div id="twin-competency" class="text-xl font-bold text-blue-600 mb-1">—</div>Competency Coverage</div>
+                    <div class="bg-slate-50 p-3 rounded-lg"><div id="twin-updated" class="text-xl font-bold text-slate-700 mb-1">—</div>Last Updated</div>
+                </div>
+            </div>
+            <div id="twin-state-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="col-span-full flex flex-col items-center justify-center py-12 text-slate-400 bg-white rounded-xl border border-slate-100 shadow-sm">
+                    <i class="bi bi-cpu text-4xl mb-3 text-slate-300"></i>
+                    <p class="text-sm font-medium text-slate-500">Click "Refresh Twin" to generate a snapshot.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ENTERPRISE AI -->
+        <div id="view-enterprise-ai" class="view-section hidden">
+            <h1 class="text-xl font-bold mb-2">Enterprise AI Intelligence</h1>
+            <p class="text-slate-500 text-sm mb-5">Ask questions about your organization. Answers are grounded in verified Digital Twin data — no hallucinations.</p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden" style="height: calc(100vh - 16rem);">
+                <div id="ai-chat-messages" class="p-5 space-y-4 overflow-y-auto" style="height: calc(100% - 5rem);">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                            <i class="bi bi-robot text-white text-sm"></i>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 text-sm max-w-xl">
+                            Hello! I'm the DTV Enterprise AI. I can answer questions about your organization's competency gaps, training needs, skill coverage, and more. All answers come from your verified organizational data.
+                            <br><br>
+                            Try asking: <em>"What are our biggest competency gaps?"</em> or <em>"Which training needs are unresolved?"</em>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 border-t flex gap-2">
+                    <input id="ai-input" type="text" placeholder="Ask about your organization..." class="flex-1 px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    <button id="ai-send" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div id="view-settings" class="view-section hidden">
+            <h1 class="text-xl font-bold mb-5">Organization Settings</h1>
+            <div class="bg-white rounded-xl shadow-sm border p-6 max-w-2xl">
+                <form id="org-settings-form">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Organization Name</label>
+                        <input type="text" id="org-name-input" disabled class="w-full px-3 py-2 border rounded-lg bg-slate-50 text-sm">
+                    </div>
+                    <div class="mb-5">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Description</label>
+                        <textarea id="org-desc-input" rows="4" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"></textarea>
+                    </div>
+                    <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Member Profile Modal -->
+<div id="member-profile-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center p-6 border-b border-slate-100 sticky top-0 bg-white z-10">
+            <div class="flex items-center gap-4">
+                <img id="mp-avatar" src="" class="w-12 h-12 rounded-full object-cover bg-slate-100">
+                <div>
+                    <h3 id="mp-name" class="font-semibold text-lg text-slate-800">Loading...</h3>
+                    <p id="mp-email" class="text-sm text-slate-500">...</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('member-profile-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="p-6 space-y-6">
+            <div class="grid grid-cols-3 gap-4">
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Department</p>
+                    <p id="mp-department" class="text-sm font-semibold text-slate-800 mt-1">—</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Job Role</p>
+                    <p id="mp-role" class="text-sm font-semibold text-slate-800 mt-1">—</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <p class="text-xs text-slate-500 font-medium uppercase">Platform Access</p>
+                    <p id="mp-access" class="text-sm font-semibold text-slate-800 mt-1">—</p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 class="text-sm font-semibold text-slate-800 mb-3 flex items-center justify-between">
+                    Competency Matrix
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-normal text-slate-500">Required vs Actual</span>
+                        <button onclick="document.getElementById('evidence-modal').classList.remove('hidden')" class="text-xs font-medium bg-primary/10 text-primary px-3 py-1 rounded-md hover:bg-primary/20 transition hidden" id="btn-add-evidence">
+                            <i class="bi bi-plus"></i> Add Evidence
+                        </button>
+                    </div>
+                </h4>
+                <div class="overflow-x-auto border rounded-xl">
+                    <table class="w-full text-sm">
+                        <thead class="bg-slate-50 text-slate-500 uppercase text-xs border-b">
+                            <tr>
+                                <th class="p-3 text-left font-medium">Competency</th>
+                                <th class="p-3 text-center font-medium">Required (Role)</th>
+                                <th class="p-3 text-center font-medium">Actual Level</th>
+                                <th class="p-3 text-center font-medium">Gap</th>
+                                <th class="p-3 text-right font-medium">Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mp-competencies" class="divide-y divide-slate-100">
+                            <tr><td colspan="5" class="p-4 text-center text-slate-400 text-sm">Loading matrix...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-semibold text-slate-800 mb-3">Skill Gaps</h4>
+                <div id="mp-gaps" class="space-y-2"></div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-semibold text-slate-800 mb-3 flex items-center justify-between">
+                    AI Gap Analysis
+                    <button id="btn-generate-ai" class="text-xs font-medium bg-primary/10 text-primary px-3 py-1 rounded-md hover:bg-primary/20 transition flex items-center gap-1">
+                        <i class="bi bi-robot"></i> Generate AI Report
+                    </button>
+                </h4>
+                <div id="mp-ai-report" class="bg-slate-50 p-4 rounded-xl text-sm text-slate-600 whitespace-pre-wrap font-mono border border-slate-100 hidden"></div>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-semibold text-slate-800 mb-3 mt-4">Assigned Training</h4>
+                <div id="mp-training" class="space-y-2"></div>
+            </div>
+            
+            <div class="mt-6 border-t border-slate-100 pt-6">
+                <h4 class="text-sm font-semibold text-slate-800 mb-4">Assign / Move Member</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <select id="mp-assign-dept" class="w-full p-2 border border-slate-200 rounded-lg text-sm"><option value="">Assign Department...</option></select>
+                    <select id="mp-assign-role" class="w-full p-2 border border-slate-200 rounded-lg text-sm"><option value="">Assign Job Role...</option></select>
+                </div>
+                <button onclick="saveMemberAssignments()" class="mt-4 bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700">Save Assignments</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Evidence Modal -->
+<div id="evidence-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50">
+            <h2 class="text-lg font-bold text-slate-800">Add Evidence</h2>
+            <button onclick="document.getElementById('evidence-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <form id="evidence-form" class="p-5 flex-1 overflow-y-auto space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Competency ID</label>
+                <input type="text" id="ev-comp-id" class="w-full px-3 py-2 border rounded-lg text-sm" placeholder="Optional">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Skill ID</label>
+                <input type="text" id="ev-skill-id" class="w-full px-3 py-2 border rounded-lg text-sm" placeholder="Optional (Requires either Competency or Skill)">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Evidence Type</label>
+                <select id="ev-type" class="w-full px-3 py-2 border rounded-lg text-sm">
+                    <option value="UPLOADED_EVIDENCE">Uploaded Evidence</option>
+                    <option value="PROJECT">Project</option>
+                    <option value="CERTIFICATE">Certificate</option>
+                    <option value="ASSESSMENT">External Assessment</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Evidence Details / Value</label>
+                <input type="text" id="ev-value" class="w-full px-3 py-2 border rounded-lg text-sm" required placeholder="e.g. AWS Certified Solutions Architect">
+            </div>
+            <div class="flex justify-end pt-4">
+                <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">Save Evidence</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Competency Modal -->
+<div id="competency-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100">
+            <h2 class="text-lg font-bold text-slate-800">New Competency</h2>
+            <button onclick="document.getElementById('competency-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <form id="competency-form" class="p-5">
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Code</label>
+                <input type="text" id="comp-code" required placeholder="e.g., COMP-ML-01" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 uppercase">
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                <input type="text" id="comp-name" required placeholder="Machine Learning" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+            </div>
+            <div class="mb-5">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+                <input type="text" id="comp-category" placeholder="Technical" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Role Competency Requirements Modal -->
+<div id="role-comp-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50">
+            <div>
+                <h2 class="text-lg font-bold text-slate-800">Role Requirements</h2>
+                <p id="rc-role-name" class="text-sm text-slate-500">...</p>
+            </div>
+            <button onclick="document.getElementById('role-comp-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="p-5 flex-1 overflow-y-auto">
+            <form id="rc-add-form" class="bg-slate-50 p-4 rounded-xl border border-slate-100 mb-6 flex gap-3 items-end">
+                <div class="flex-1">
+                    <label class="block text-xs font-medium text-slate-500 mb-1 uppercase">Competency</label>
+                    <select id="rc-competency" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required></select>
+                </div>
+                <div class="w-32">
+                    <label class="block text-xs font-medium text-slate-500 mb-1 uppercase">Level (1-5)</label>
+                    <select id="rc-level" class="w-full px-3 py-2 border rounded-lg text-sm" required>
+                        <option value="1">1 - Awareness</option>
+                        <option value="2">2 - Foundation</option>
+                        <option value="3">3 - Working</option>
+                        <option value="4">4 - Advanced</option>
+                        <option value="5">5 - Expert</option>
+                    </select>
+                </div>
+                <div class="w-24">
+                    <label class="block text-xs font-medium text-slate-500 mb-1 uppercase">Required?</label>
+                    <select id="rc-mandatory" class="w-full px-3 py-2 border rounded-lg text-sm" required>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <button type="submit" class="bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700">Add</button>
+            </form>
+
+            <h3 class="text-sm font-bold text-slate-700 mb-3">Current Requirements</h3>
+            <div class="overflow-x-auto border rounded-xl">
+                <table class="w-full text-sm">
+                    <thead class="bg-slate-50 text-slate-500 uppercase text-xs border-b">
+                        <tr>
+                            <th class="p-3 text-left font-medium">Competency</th>
+                            <th class="p-3 text-center font-medium">Required Level</th>
+                            <th class="p-3 text-center font-medium">Mandatory</th>
+                            <th class="p-3 text-right font-medium">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rc-table-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Create Course Modal -->
+<div id="course-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50">
+            <h2 class="text-lg font-bold text-slate-800">Create New Course</h2>
+            <button onclick="document.getElementById('course-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <form id="course-form" class="p-5 flex-1 overflow-y-auto space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+                <input type="text" id="course-title" required class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Short Description</label>
+                <textarea id="course-desc" required rows="2" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+                    <input type="text" id="course-category" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Difficulty Level</label>
+                    <select id="course-level" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                        <option value="BEGINNER">Beginner</option>
+                        <option value="INTERMEDIATE">Intermediate</option>
+                        <option value="ADVANCED">Advanced</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Duration (mins)</label>
+                    <input type="number" id="course-duration" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                </div>
+            </div>
+            <div class="flex justify-end pt-4 border-t border-slate-100">
+                <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">Create Course</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Course Details Modal -->
+<div id="course-details-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50">
+            <div>
+                <h2 id="cd-title" class="text-lg font-bold text-slate-800">Course Details</h2>
+                <p id="cd-meta" class="text-xs text-slate-500">...</p>
+            </div>
+            <button onclick="document.getElementById('course-details-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Main Content: Modules -->
+            <div class="flex-1 border-r border-slate-100 p-5 overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-slate-800 text-sm">Modules & Content</h3>
+                    <button id="cd-add-module-btn" class="text-xs font-medium bg-primary/10 text-primary px-3 py-1 rounded-md hover:bg-primary/20 transition hidden">
+                        <i class="bi bi-plus"></i> Add Module
+                    </button>
+                </div>
+                <div id="cd-modules-list" class="space-y-3">
+                    <p class="text-xs text-slate-400">Loading modules...</p>
+                </div>
+                
+                <!-- Add Module Form (Hidden) -->
+                <form id="cd-module-form" class="mt-4 bg-slate-50 p-4 rounded-xl border border-slate-100 hidden">
+                    <h4 class="text-sm font-semibold mb-3">New Module</h4>
+                    <input type="text" id="mod-title" required placeholder="Module Title" class="w-full px-3 py-2 border rounded-lg text-sm mb-3">
+                    <div class="flex gap-2">
+                        <select id="mod-type" class="w-1/2 px-3 py-2 border rounded-lg text-sm">
+                            <option value="VIDEO">Video</option>
+                            <option value="DOCUMENT">Document / PDF</option>
+                            <option value="QUIZ">Quiz</option>
+                            <option value="TEXT">Text Lesson</option>
+                            <option value="EXTERNAL">External Resource</option>
+                        </select>
+                        <button type="submit" class="w-1/2 bg-slate-800 text-white rounded-lg text-sm">Save Module</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Sidebar: Assignments & Info -->
+            <div class="w-72 bg-slate-50 p-5 overflow-y-auto">
+                <h3 class="font-bold text-slate-800 text-sm mb-4">Assignments</h3>
+                <form id="cd-assign-form" class="mb-4">
+                    <label class="block text-xs font-medium text-slate-500 mb-1">Assign User</label>
+                    <div class="flex gap-2">
+                        <select id="cd-assign-user" class="flex-1 border border-slate-200 rounded-lg text-sm p-2" required></select>
+                        <button type="submit" class="bg-primary text-white px-3 rounded-lg"><i class="bi bi-check"></i></button>
+                    </div>
+                </form>
+                <div id="cd-assignments-list" class="space-y-2 mt-2 border-t pt-4">
+                    <p class="text-xs text-slate-400">Loading assignments...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Invite Modal -->
+<div id="invite-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl p-6 w-full max-w-md shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-bold">Invite New Member</h2>
+            <button id="btn-cancel-invite" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <form id="invite-form">
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                <input type="email" id="invite-email" required placeholder="member@company.com" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+            </div>
+            <div class="mb-5">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Role</label>
+                <select id="invite-role" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    <option value="TRAINEE">Trainee</option>
+                    <option value="TRAINER">Trainer</option>
+                    <option value="ORGANIZATION_ADMIN">Organization Admin</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-3">
+                <button type="button" id="btn-cancel-invite2" class="px-4 py-2 text-slate-600 hover:text-slate-800 text-sm">Cancel</button>
+                <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">Send Invitation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Activity Modal (View All) -->
+<div id="activity-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl p-6 w-full max-w-2xl shadow-xl flex flex-col max-h-[85vh]">
+        <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <i class="bi bi-activity text-primary bg-orange-50 p-1.5 rounded-lg"></i>
+                Audit & Activity Log
+            </h2>
+            <button id="btn-close-activity-modal" class="text-slate-400 hover:text-slate-700">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div id="activity-modal-list" class="flex-1 overflow-y-auto py-4 space-y-3">
+            <div class="text-center py-8 text-slate-400">Loading activity...</div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+            <span id="activity-pagination-info">Showing 0 events</span>
+            <div class="flex gap-2">
+                <button id="btn-activity-prev" class="px-3 py-1.5 border rounded-lg hover:bg-slate-50 disabled:opacity-50" disabled>Previous</button>
+                <button id="btn-activity-next" class="px-3 py-1.5 border rounded-lg hover:bg-slate-50 disabled:opacity-50" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Knowledge Modal -->
+<div id="knowledge-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="flex justify-between items-center p-5 border-b border-slate-100 bg-slate-50">
+            <h2 class="text-lg font-bold text-slate-800">Add Knowledge Resource</h2>
+            <button onclick="document.getElementById('knowledge-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <form id="knowledge-form" class="p-5 flex-1 overflow-y-auto space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Title</label>
+                <input type="text" id="know-title" required class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Description</label>
+                <textarea id="know-desc" rows="2" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Content Type</label>
+                    <select id="know-type" required class="w-full px-3 py-2 border rounded-lg text-sm">
+                        <option value="SOP">SOP</option>
+                        <option value="POLICY">Policy</option>
+                        <option value="GUIDE">Guide</option>
+                        <option value="TRAINING_DOCUMENT">Training Document</option>
+                        <option value="PROJECT_DOCUMENTATION">Project Documentation</option>
+                        <option value="BEST_PRACTICE">Best Practice</option>
+                        <option value="FAQ">FAQ</option>
+                        <option value="CASE_STUDY">Case Study</option>
+                        <option value="ANNOUNCEMENT">Announcement</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Category</label>
+                    <input type="text" id="know-category" class="w-full px-3 py-2 border rounded-lg text-sm">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">File Upload (PDF, DOC, TXT only)</label>
+                <input type="file" id="know-file" accept=".pdf,.doc,.docx,.txt" class="w-full px-3 py-2 border rounded-lg text-sm">
+            </div>
+            <div class="flex justify-end pt-4 border-t border-slate-100">
+                <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 transition">Upload Resource</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-4 py-3 rounded-lg shadow-lg text-sm text-white font-medium max-w-xs"></div>
+
+<script src="/organization/app.js"></script>
+</body>
+</html>

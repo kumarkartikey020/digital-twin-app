@@ -6643,29 +6643,9 @@ nav.nav-modern {
     background: rgba(255,255,255,0.1);
 }
 
-@media(max-width: 1250px) {
-    .nav-right-container, .nav-actions-modern, .nav-divider { display: none !important; }
-    .nav-modern .logo-sub { display: none !important; }
-}
+/* Legacy 1250px media queries superseded by dtv-design-system.css */
 @media(max-width: 600px) {
     .hide-mobile { display: none !important; }
-}
-
-/* GUARANTEED MOBILE NAV FIXES */
-@media(max-width: 1250px) {
-    nav.nav-modern {
-        background: rgba(12, 12, 16, 0.95) !important;
-        display: flex !important;
-        padding: 0.8rem 5% !important;
-        z-index: 9999 !important;
-    }
-    .nav-modern .hbg {
-        display: flex !important;
-        z-index: 10000 !important;
-    }
-    .nav-modern .hbg span {
-        background: #ffffff !important;
-    }
 }
 
 /* 3D Animated Carousel & Flip Cards */

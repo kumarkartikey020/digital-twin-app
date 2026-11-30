@@ -1,17 +1,19 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Global Leaderboard | Digital Twin Verse</title>
     <meta name="description" content="View the top-performing students on Digital Twin Verse.">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0b0f19;
-            --wh: #ffffff;
-            --mu: #94a3b8;
-            --ac: #00f0ff;
-            --surf: #111827;
-            --bdr: rgba(255, 255, 255, 0.1);
+            --bg: #f8fafc;
+            --wh: #0f172a;
+            --mu: #475569;
+            --ac: #0284c7;
+            --surf: #ffffff;
+            --bdr: rgba(0, 0, 0, 0.08);
         }
         [data-theme="light"] { --bg: #f8fafc; --surf: #ffffff; --wh: #0f172a; --mu: #475569; --bdr: rgba(0, 0, 0, 0.08); --ac: #0284c7; }
         [data-theme="navy"] { --bg: #0b1120; --surf: #1e293b; --wh: #f1f5f9; --mu: #94a3b8; --bdr: rgba(255, 255, 255, 0.06); --ac: #38bdf8; }
@@ -20,12 +22,20 @@
         [data-theme="crimson"] { --bg: #450a0a; --surf: #7f1d1d; --wh: #fef2f2; --mu: #fca5a5; --bdr: rgba(255, 255, 255, 0.1); --ac: #f87171; }
         [data-theme="magenta"] { --bg: #4a044e; --surf: #701a75; --wh: #fdf4ff; --mu: #f0abfc; --bdr: rgba(255, 255, 255, 0.1); --ac: #e879f9; }
 
+        html {
+            scroll-behavior: auto;
+            overflow-x: hidden;
+            overscroll-behavior-y: auto;
+            touch-action: pan-y;
+        }
+
         body {
             background-color: var(--bg);
             color: var(--wh);
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 0 0 160px 0;
+            overflow-x: hidden;
         }
         .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
         nav { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--bdr); }
@@ -93,14 +103,16 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(17, 24, 39, 0.9);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-top: 1px solid var(--ac);
             padding: 1.25rem 0;
             z-index: 100;
             display: none;
+            pointer-events: none;
         }
-        .my-rank-content { display: flex; justify-content: space-between; align-items: center; }
+        .my-rank-content { display: flex; justify-content: space-between; align-items: center; pointer-events: auto; }
         .my-rank-info h3 { margin: 0 0 0.25rem 0; font-size: 1.2rem; }
         .my-rank-info p { margin: 0; color: var(--mu); font-size: 0.9rem; }
         
@@ -159,12 +171,16 @@
         }
 
     </style>
-<link rel="canonical" href="https://digitaltwinvrs.com/leaderboard.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Global Leaderboard | Digital Twin Verse","url":"https://digitaltwinvrs.com/leaderboard.html"}</script></head>
+    
+
+
+    <link rel="stylesheet" href="/css/premium-theme.css?v=light3">
+</head>
 <body>
 
     <nav class="wrap">
         <a href="/" class="logo" style="text-decoration:none;">
-            <img src="/img/dtv-logo.jpg" alt="DTV">
+            <img loading="lazy" decoding="async" src="/img/dtv-logo.jpg" alt="DTV">
             <div style="display:flex; flex-direction:column; justify-content:center;">
                 <h1 style="margin:0; padding:0; font-size:inherit; font-weight:inherit; display:flex; align-items:center;">Digital<em style="color:var(--ac); font-style:normal; margin-left:0.25rem;">Twin Verse</em></h1>
                 <div style="font-size:0.7rem; color:var(--mu); font-weight:400; margin-top:-2px;">by DTV Family</div>
@@ -184,7 +200,7 @@
         <div class="privacy-toggle" id="privacyToggleWrapper" style="display: none;">
             <span>Show my profile publicly</span>
             <label class="switch">
-                <input type="checkbox" id="privacyCheckbox" checked="" onchange="togglePrivacy(this.checked)">
+                <input type="checkbox" id="privacyCheckbox" checked onchange="togglePrivacy(this.checked)">
                 <span class="slider"></span>
             </label>
         </div>
@@ -383,6 +399,7 @@
         fetchMe();
         loadLeaderboard('weekly');
     </script>
-
-
-</body></html>
+    <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer="" src="/dist/ux-engine.f675feed.js?v=5025575e6af9d709"></script>
+</body>
+</html>

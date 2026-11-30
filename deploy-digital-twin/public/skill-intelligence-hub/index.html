@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#FAFAFA">
+
+    <title>Student Skill Intelligence Hub | Digital Twin Verse</title>
+    <meta name="description" content="Explore a massive database of 30+ future-proof skills. Generate your personalized learning path and discover career synergies for the AI era.">
+    
+    <link rel="canonical" href="https://digitaltwinvrs.com/skill-intelligence-hub">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #0b0f19; color: #f8fafc; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        .glass-card {
+            background: rgba(20, 25, 40, 0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .interactive-btn { transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .interactive-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2); }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .gradient-text { background: linear-gradient(135deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .nav-glass { background: rgba(11, 15, 25, 0.8); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        .skill-card { cursor: pointer; transition: all 0.3s ease; }
+        .skill-card:hover { transform: translateY(-5px); border-color: rgba(16, 185, 129, 0.5); box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 20px rgba(16, 185, 129, 0.1); }
+        .skill-card.selected { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
+        
+        .synergy-pulse { animation: synergyPulse 2s infinite; }
+        @keyframes synergyPulse {
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+
+        .filter-btn { transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); }
+        .filter-btn.active { background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #34d399; }
+        .filter-btn:hover:not(.active) { background: rgba(255,255,255,0.1); }
+        
+        /* Custom Scrollbar for Modal */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+    </style>
+    
+<link rel="stylesheet" href="/css/premium-theme.css">
+</head>
+<body class="antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-glass px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="flex items-center gap-3 text-white no-underline">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center font-bold text-sm shadow-[0_0_15px_rgba(16,185,129,0.5)]">DT</div>
+                <span class="font-display font-bold text-xl tracking-tight">Digital Twin<span class="text-emerald-400">Verse</span></span>
+            </a>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-slate-300">
+                <a href="/blog" class="hover:text-white transition">Blog & Resources</a>
+                <a href="/ai-reality-lab" class="hover:text-white transition">AI Reality Lab</a>
+                <a href="/ai-career-roadmap" class="hover:text-white transition">AI Roadmap</a>
+            </div>
+            <a href="/login.html" class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition border border-white/5">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 pt-32 pb-24 px-6 relative">
+        <div class="absolute top-0 right-0 w-full max-w-4xl h-[600px] bg-gradient-to-bl from-emerald-900/30 to-blue-900/30 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto">
+            
+            <header class="text-center mb-16 max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm font-semibold text-emerald-400 mb-6 uppercase tracking-wider shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
+                    Flagship Explorer Engine
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight tracking-tight">
+                    Skill Intelligence <span class="gradient-text">Hub</span>
+                </h1>
+                <p class="text-xl text-slate-300 mb-10 font-body leading-relaxed">
+                    Stop learning random tools. Explore our massive database of 30 future-proof skills. Select the ones you want to build, uncover hidden synergies, and generate a precise multi-phase learning path.
+                </p>
+                
+                <!-- Search & Filter -->
+                <div class="glass-card p-4 rounded-2xl flex flex-col md:flex-row gap-4 justify-between items-center max-w-3xl mx-auto">
+                    <div class="relative w-full md:w-96">
+                        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" id="searchInput" placeholder="Search skills (e.g. Prompt Engineering, UI/UX...)" class="w-full bg-black/40 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <div class="flex flex-wrap gap-2 justify-center" id="filterContainer">
+                        <button class="filter-btn active px-4 py-2 rounded-lg text-sm font-medium" data-filter="all">All</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300" data-filter="ai">AI / GenAI</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300" data-filter="engineering">Engineering</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300" data-filter="design">Design</button>
+                        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-medium text-slate-300" data-filter="human">Human Core</button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Skills Grid (Left/Center) -->
+                <div class="lg:col-span-2">
+                    <div id="skillsGrid" class="grid sm:grid-cols-2 gap-5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Sticky Cart / Map Generator (Right) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-28 glass-card rounded-3xl p-6 border-emerald-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                        <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">🗺️</div>
+                            <h2 class="text-2xl font-bold font-display text-white">Your Skill Map</h2>
+                        </div>
+                        
+                        <div id="selectedSkillsList" class="space-y-3 mb-6 min-h-[150px]">
+                            <div class="text-slate-500 text-center italic py-10 flex flex-col items-center">
+                                <svg class="w-10 h-10 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                Click on skills to add them to your map (Max 5).
+                            </div>
+                        </div>
+
+                        <!-- Synergy Alert Box (Hidden initially) -->
+                        <div id="synergyBox" class="hidden mb-6 bg-pink-900/20 border border-pink-500/40 rounded-xl p-4 synergy-pulse">
+                            <h4 class="text-pink-400 font-bold text-sm uppercase tracking-widest mb-1 flex items-center gap-2"><span>🔥</span> Synergy Unlocked</h4>
+                            <p id="synergyText" class="text-slate-200 text-sm leading-relaxed"></p>
+                        </div>
+
+                        <button id="generateMapBtn" onclick="generateMap()" disabled class="interactive-btn w-full py-4 rounded-xl bg-slate-800 text-slate-500 font-bold text-lg cursor-not-allowed transition duration-300">
+                            Select at least 2 skills
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Modal for Detailed Skill View -->
+    <div id="skillModal" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl relative translate-y-8 transition-transform duration-300 transform border border-white/10" id="skillModalContent">
+            <button onclick="closeModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition z-10">✕</button>
+            <div id="modalBody" class="p-8 md:p-12">
+                <!-- JS Inject -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Generated Path -->
+    <div id="pathModal" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-card w-full max-w-5xl max-h-[95vh] overflow-y-auto rounded-3xl relative translate-y-8 transition-transform duration-300 transform border border-emerald-500/40 shadow-[0_0_100px_rgba(16,185,129,0.2)]" id="pathModalContent">
+            <button onclick="closePathModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition z-10">✕</button>
+            <div id="pathModalBody" class="p-8 md:p-12">
+                <!-- JS Inject -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 30 Deep Skills Database
+        const skillsDB = [
+            // AI / GenAI (10)
+            { id: "s1", title: "Prompt Engineering Architecture", cat: "ai", icon: "💬", desc: "Design complex, multi-shot system prompts with constrained outputs.", 
+              details: { what: "Beyond 'write me an essay', this is the engineering of inputs to control non-deterministic AI models. Includes few-shot prompting, chain-of-thought, and system instructions.", why: "LLMs are the new CPU; English is the new binary. Controlling the output reliably is the highest-leverage technical skill today.", beginner: "Writing clear instructions for ChatGPT.", advanced: "Building a Python wrapper that injects context into a prompt dynamically before querying the OpenAI API."} },
+            { id: "s2", title: "RAG Systems Implementation", cat: "ai", icon: "📚", desc: "Connect LLMs to private vector databases to stop hallucinations.", 
+              details: { what: "Retrieval-Augmented Generation. Converting your PDFs, databases, or documentation into vector embeddings and feeding them to an AI so it answers based ONLY on your data.", why: "No enterprise trusts base ChatGPT with company secrets. RAG is the architecture of corporate AI.", beginner: "Using a tool like ChatPDF.", advanced: "Building a LangChain pipeline using Pinecone vector DB and a local embedding model."} },
+            { id: "s3", title: "LLM Fine-Tuning", cat: "ai", icon: "🔧", desc: "Train open-source models on specific datasets to alter their behavior.", 
+              details: { what: "Taking a model like Llama 3 and updating its weights using a custom dataset of 10,000 examples (using techniques like LoRA).", why: "Companies need AI that speaks in their specific brand voice or writes code in their proprietary framework.", beginner: "Creating a JSONL dataset of examples.", advanced: "Running parameter-efficient fine-tuning (PEFT) on an AWS GPU instance."} },
+            { id: "s4", title: "AI Agent Orchestration", cat: "ai", icon: "🤖", desc: "Deploy multiple autonomous AI agents that work together to solve complex tasks.", 
+              details: { what: "Using frameworks like AutoGen or CrewAI to have an 'AI Researcher' talk to an 'AI Writer' and an 'AI QA Tester' to build a product autonomously.", why: "The future is not chatting with one AI; it's managing a digital workforce of specialized AIs.", beginner: "Using a basic agent on a website.", advanced: "Scripting a multi-agent workflow in Python that scrapes news, writes a report, and emails it."} },
+            { id: "s5", title: "Computer Vision Basics", cat: "ai", icon: "👁️", desc: "Train systems to derive meaning from digital images and videos.", 
+              details: { what: "Understanding how neural networks (CNNs) process pixels. Includes image classification, object detection, and facial recognition.", why: "Powering self-driving cars, medical image analysis, and automated quality control.", beginner: "Using Google Cloud Vision API.", advanced: "Training a custom YOLOv8 model to detect specific objects in a video feed."} },
+            { id: "s6", title: "Natural Language Processing (Core)", cat: "ai", icon: "🗣️", desc: "The foundational math and linguistics behind how machines read.", 
+              details: { what: "Understanding tokenization, embeddings, transformers, and attention mechanisms. Not just using APIs, but knowing how the black box works.", why: "APIs change; the math doesn't. Deep NLP knowledge separates the engineers from the prompt-kiddies.", beginner: "Understanding what a 'token' is.", advanced: "Building a miniature transformer architecture from scratch in PyTorch."} },
+            { id: "s7", title: "AI Ethics & Alignment", cat: "ai", icon: "⚖️", desc: "Ensure AI systems are fair, unbiased, and safe for human deployment.", 
+              details: { what: "Auditing models for bias, implementing guardrails against malicious prompts (jailbreaks), and ensuring data privacy.", why: "Regulators (like the EU AI Act) will fine companies billions for deploying biased or unsafe AI. This is a massive compliance career.", beginner: "Red-teaming ChatGPT by trying to make it say bad things.", advanced: "Implementing algorithmic bias testing pipelines for a corporate HR AI."} },
+            { id: "s8", title: "Generative Audio & Video", cat: "ai", icon: "🎥", desc: "Synthesizing realistic media using diffusion models.", 
+              details: { what: "Controlling models like Sora, Midjourney, or ElevenLabs to create production-quality media assets.", why: "The cost of content creation is dropping to zero. The skill is in the taste and direction.", beginner: "Generating a logo in Midjourney.", advanced: "Creating a fully lip-synced, AI-generated training video pipeline."} },
+            { id: "s9", title: "Predictive Analytics", cat: "ai", icon: "📈", desc: "Using machine learning to forecast future trends from historical data.", 
+              details: { what: "Traditional ML (XGBoost, Random Forests) applied to structured data (Excel/SQL) to predict churn, sales, or risk.", why: "While GenAI is flashy, predictive ML is what actually makes banks and retailers billions of dollars.", beginner: "Running a linear regression in Excel.", advanced: "Building a customer churn prediction model in Python."} },
+            { id: "s10", title: "Synthetic Data Generation", cat: "ai", icon: "🧬", desc: "Using AI to create fake data to train other AIs.", 
+              details: { what: "Generating realistic but mathematically fake datasets when real data is restricted by privacy laws (e.g., healthcare data).", why: "The world is running out of high-quality human data to train models on.", beginner: "Asking ChatGPT to generate 10 fake names and addresses.", advanced: "Using GANs to generate 10,000 synthetic patient records that preserve statistical properties."} },
+            
+            // Engineering & Data (10)
+            { id: "s11", title: "Cloud Native Architecture", cat: "engineering", icon: "☁️", desc: "Design systems built specifically for AWS, Azure, or GCP.", 
+              details: { what: "Moving beyond monolithic servers to microservices, serverless functions, and distributed databases.", why: "Modern apps scale to millions of users instantly. You must know how to build for the cloud.", beginner: "Deploying a static site to Vercel.", advanced: "Architecting an event-driven AWS Lambda backend."} },
+            { id: "s12", title: "Containerization (Docker/K8s)", cat: "engineering", icon: "📦", desc: "Package software so it runs identically everywhere.", 
+              details: { what: "Using Docker to create isolated environments and Kubernetes to manage thousands of them.", why: "'It works on my machine' is dead. Containers are the shipping boxes of the internet.", beginner: "Running a pre-built Docker image.", advanced: "Writing complex Kubernetes deployment manifests."} },
+            { id: "s13", title: "Full-Stack Web Development", cat: "engineering", icon: "💻", desc: "Build both the UI and the server logic of modern web apps.", 
+              details: { what: "Mastering a modern stack (e.g., React/Next.js on the front, Node/Express on the back, PostgreSQL database).", why: "Even with AI writing code, you need someone who understands how the pieces connect.", beginner: "Building a simple HTML/JS page.", advanced: "Building a secure, authenticated, real-time SaaS dashboard."} },
+            { id: "s14", title: "Data Engineering Pipeline", cat: "engineering", icon: "🚰", desc: "Move, clean, and store massive amounts of data.", 
+              details: { what: "Extract, Transform, Load (ETL). Getting data from APIs, cleaning it, and putting it in a Data Warehouse (like Snowflake).", why: "AI is useless without clean data. Data Engineers are paid more than Data Scientists.", beginner: "Writing a Python script to scrape a website.", advanced: "Building an automated Airflow DAG to process 10TB of daily logs."} },
+            { id: "s15", title: "Applied Cryptography & Web3", cat: "engineering", icon: "🔐", desc: "Secure data and build decentralized applications.", 
+              details: { what: "Understanding hashing, public key infrastructure, and smart contract development (Solidity).", why: "Digital ownership and zero-trust security are becoming critical infrastructure.", beginner: "Understanding what SHA-256 is.", advanced: "Writing and auditing a smart contract on Ethereum."} },
+            { id: "s16", title: "Advanced SQL Optimization", cat: "engineering", icon: "🗄️", desc: "Extract meaning from databases with extreme speed.", 
+              details: { what: "Writing complex joins, window functions, and understanding indexing and query execution plans.", why: "SQL has survived 40 years. It will survive the AI revolution. Slow queries cost companies millions.", beginner: "SELECT * FROM users.", advanced: "Optimizing a query across a billion-row table using composite indexes."} },
+            { id: "s17", title: "CI/CD DevOps", cat: "engineering", icon: "🚀", desc: "Automate the testing and deployment of code.", 
+              details: { what: "Using GitHub Actions or Jenkins to automatically test code when pushed, and deploy it if it passes.", why: "Speed of shipping is a company's main competitive advantage.", beginner: "Manually deploying via FTP.", advanced: "Writing a GitHub Action that runs unit tests, builds a Docker image, and pushes to AWS ECS."} },
+            { id: "s18", title: "Quantum Computing Concepts", cat: "engineering", icon: "⚛️", desc: "The mathematics of qubits and quantum gates.", 
+              details: { what: "Understanding superposition and entanglement, and how quantum algorithms (like Shor's) work.", why: "Quantum will break modern encryption and revolutionize material science in the 2030s.", beginner: "Understanding a Qubit.", advanced: "Writing a simple quantum circuit using IBM Qiskit."} },
+            { id: "s19", title: "API Design & GraphQL", cat: "engineering", icon: "🔌", desc: "Build the bridges that allow software to talk to software.", 
+              details: { what: "Designing clean RESTful endpoints or efficient GraphQL schemas.", why: "The modern web is just APIs talking to APIs.", beginner: "Fetching data from a public API.", advanced: "Designing a robust GraphQL server with rate limiting and complex resolvers."} },
+            { id: "s20", title: "Zero-Trust Cybersecurity", cat: "engineering", icon: "🛡️", desc: "Defend systems assuming the network is already compromised.", 
+              details: { what: "Implementing strict identity verification, micro-segmentation, and endpoint security.", why: "With AI-powered phishing and automated hacking, perimeter defense is dead.", beginner: "Using 2FA.", advanced: "Implementing OAuth2 and role-based access control (RBAC) in a microservice mesh."} },
+            
+            // Design & Human Core (10)
+            { id: "s21", title: "Systems Thinking", cat: "human", icon: "🌐", desc: "Analyze how parts of a system interrelate within the whole.", 
+              details: { what: "Looking past immediate symptoms to find root causes in complex environments (business, ecology, software).", why: "AI thinks linearly based on patterns. Humans must design the overall system architecture.", beginner: "Fixing a bug.", advanced: "Redesigning the entire QA process so the bug never happens again."} },
+            { id: "s22", title: "High-Stakes Storytelling", cat: "human", icon: "🎭", desc: "Persuade and inspire humans using narrative structure.", 
+              details: { what: "Crafting pitches, presentations, or writing that connects emotionally and drives action.", why: "AI can write a boring corporate memo. It cannot inspire a team to work over the weekend.", beginner: "Writing a clear email.", advanced: "Delivering a 5-minute pitch that secures $1M in funding."} },
+            { id: "s23", title: "Cognitive Empathy", cat: "human", icon: "🤝", desc: "Deeply understand another person's perspective and emotional state.", 
+              details: { what: "Active listening, reading subtext, and anticipating needs in negotiations or leadership.", why: "The ultimate un-automatable skill. Business is fundamentally about human trust.", beginner: "Being polite in a meeting.", advanced: "De-escalating a furious client by validating their core unspoken fear."} },
+            { id: "s24", title: "Complex Negotiation", cat: "human", icon: "🤝", desc: "Finding non-obvious win-win scenarios in high-pressure situations.", 
+              details: { what: "Moving past price haggling to uncover underlying interests and expanding the pie.", why: "AI cannot negotiate a strategic partnership because it lacks legal authority and emotional intuition.", beginner: "Asking for a discount.", advanced: "Structuring a multi-year B2B contract with performance clauses."} },
+            { id: "s25", title: "UI/UX Psychology", cat: "design", icon: "🧠", desc: "Design interfaces based on how the human brain processes visual information.", 
+              details: { what: "Applying Gestalt principles, Fitt's Law, and cognitive load theory to digital design.", why: "Beautiful design is useless if the user is confused.", beginner: "Making a button blue.", advanced: "Redesigning a checkout flow to reduce cognitive friction and increase conversion by 15%."} },
+            { id: "s26", title: "Crisis Management & Adaptability", cat: "human", icon: "🔥", desc: "Make high-quality decisions with incomplete information under extreme stress.", 
+              details: { what: "Maintaining emotional control and structuring a response plan when systems fail.", why: "AI collapses when the situation falls outside its training distribution. Humans must take the wheel.", beginner: "Not panicking when a laptop crashes.", advanced: "Leading the incident response room during a massive cyberattack."} },
+            { id: "s27", title: "Spatial Computing Design", cat: "design", icon: "🥽", desc: "Design interfaces for AR/VR environments.", 
+              details: { what: "Moving from 2D screens to designing interactions in 3D space (e.g., Apple Vision Pro).", why: "The next computing platform is spatial. The UX rules are completely different.", beginner: "Using a VR headset.", advanced: "Designing a gesture-based 3D UI in Unity."} },
+            { id: "s28", title: "Behavioral Economics", cat: "human", icon: "💡", desc: "Understand why humans make irrational economic decisions.", 
+              details: { what: "Studying biases, nudges, and loss aversion to design better products and policies.", why: "Models assume humans are rational. They aren't. Understanding this is a superpower.", beginner: "Understanding 'FOMO'.", advanced: "Designing a gamified onboarding system that leverages loss aversion."} },
+            { id: "s29", title: "Cross-Cultural Communication", cat: "human", icon: "🌍", desc: "Navigate the unwritten rules of different global business cultures.", 
+              details: { what: "Understanding low-context vs high-context communication, and hierarchy dynamics across regions.", why: "Remote work means global teams. Misunderstandings kill projects.", beginner: "Using a translator app.", advanced: "Successfully managing a joint project between teams in Tokyo, Berlin, and New York."} },
+            { id: "s30", title: "First Principles Reasoning", cat: "human", icon: "📐", desc: "Boil a problem down to its fundamental truths and reason up from there.", 
+              details: { what: "Ignoring conventional wisdom and analogies to solve a problem based only on physics or logic.", why: "AI relies entirely on analogies (training data). Innovation requires First Principles.", beginner: "Asking 'Why' repeatedly.", advanced: "Redesigning a battery architecture because you realized the current constraints were assumed, not physical laws."} }
+        ];
+
+        // Known Synergies
+        const synergies = [
+            { req: ["s1", "s21"], text: "Prompt Architecture + Systems Thinking: You are a **Systems AI Architect**. You don't just write prompts; you design multi-layered AI workflows that automate entire corporate departments." },
+            { req: ["s11", "s20"], text: "Cloud Native + Zero-Trust: You are a **DevSecOps Master**. You build unhackable, globally scalable infrastructure. You will command premium salaries at financial institutions." },
+            { req: ["s13", "s25"], text: "Full-Stack + UX Psychology: You are a **Product Engineer**. You don't just write code; you build products humans love to use. You are the ideal startup co-founder." },
+            { req: ["s4", "s24"], text: "Agent Orchestration + Negotiation: You are an **AI Automation Consultant**. You can negotiate massive B2B contracts because you understand exactly how to replace their manual processes with AI agents." },
+            { req: ["s2", "s14"], text: "RAG + Data Engineering: You are an **Enterprise AI Engineer**. AI is useless without data. You are the rare person who can clean the data AND feed it effectively to the LLM." },
+            { req: ["s23", "s26"], text: "Cognitive Empathy + Crisis Management: You are an **Elite Leader**. When technology fails and panic ensues, you are the calm center that guides the team to safety." },
+            { req: ["s9", "s28"], text: "Predictive Analytics + Behavioral Economics: You are a **Growth Scientist**. You predict human behavior with math, and manipulate it with psychological design." }
+        ];
+
+        let selectedSkills = [];
+        const grid = document.getElementById('skillsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const listEl = document.getElementById('selectedSkillsList');
+        const genBtn = document.getElementById('generateMapBtn');
+        const synergyBox = document.getElementById('synergyBox');
+        const synergyText = document.getElementById('synergyText');
+        const searchInput = document.getElementById('searchInput');
+
+        // Initialize Grid
+        function renderGrid(filter = 'all', searchQuery = '') {
+            grid.innerHTML = '';
+            
+            const q = searchQuery.toLowerCase().trim();
+
+            skillsDB.forEach(skill => {
+                // Category Filter
+                if (filter !== 'all' && skill.cat !== filter) return;
+                // Search Query Filter
+                if (q && !skill.title.toLowerCase().includes(q) && !skill.desc.toLowerCase().includes(q)) return;
+                
+                const isSelected = selectedSkills.find(s => s.id === skill.id);
+                
+                const card = document.createElement('div');
+                card.className = `glass-card p-5 rounded-2xl flex flex-col skill-card ${isSelected ? 'selected' : ''}`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <div class="text-3xl">${skill.icon}</div>
+                        <button class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-sm transition ${isSelected ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-black/20 text-slate-400 hover:bg-white/10'}" onclick="event.stopPropagation(); toggleSkill('${skill.id}')">
+                            ${isSelected ? '✓' : '+'}
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2 leading-tight">${skill.title}</h3>
+                    <p class="text-sm text-slate-400 mb-4 line-clamp-2">${skill.desc}</p>
+                    <div class="mt-auto">
+                        <button class="text-xs font-bold text-emerald-400 uppercase tracking-widest hover:text-emerald-300 transition" onclick="event.stopPropagation(); openModal('${skill.id}')">Deep Dive &rarr;</button>
+                    </div>
+                `;
+                // Clicking card also toggles it
+                card.onclick = () => toggleSkill(skill.id);
+                grid.appendChild(card);
+            });
+        }
+
+        // Search Logic
+        searchInput.addEventListener('input', (e) => {
+            const currentFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            renderGrid(currentFilter, e.target.value);
+        });
+
+        // Filter Logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active', 'text-emerald-400'));
+                e.target.classList.add('active', 'text-emerald-400');
+                renderGrid(e.target.dataset.filter, searchInput.value);
+            });
+        });
+
+        // Toggle Skill
+        function toggleSkill(id) {
+            const idx = selectedSkills.findIndex(s => s.id === id);
+            if (idx > -1) {
+                selectedSkills.splice(idx, 1);
+            } else {
+                if (selectedSkills.length >= 5) {
+                    alert("Maximum 5 skills allowed for a focused path.");
+                    return;
+                }
+                const skill = skillsDB.find(s => s.id === id);
+                selectedSkills.push(skill);
+            }
+            updateCart();
+            renderGrid(document.querySelector('.filter-btn.active').dataset.filter);
+            checkSynergies();
+        }
+
+        function updateCart() {
+            if (selectedSkills.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-slate-500 text-center italic py-10 flex flex-col items-center fade-in">
+                        <svg class="w-10 h-10 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Click on skills to add them to your map (Max 5).
+                    </div>
+                `;
+                genBtn.disabled = true;
+                genBtn.className = "interactive-btn w-full py-4 rounded-xl bg-slate-800 text-slate-500 font-bold text-lg cursor-not-allowed transition duration-300";
+                genBtn.textContent = "Select at least 2 skills";
+            } else {
+                listEl.innerHTML = selectedSkills.map(s => `
+                    <div class="bg-black/30 border border-white/5 p-3 rounded-xl flex items-center justify-between fade-in">
+                        <div class="flex items-center gap-3">
+                            <span>${s.icon}</span>
+                            <span class="text-sm font-semibold text-white">${s.title}</span>
+                        </div>
+                        <button onclick="toggleSkill('${s.id}')" class="text-slate-500 hover:text-red-400 transition text-sm">✕</button>
+                    </div>
+                `).join('');
+                
+                if (selectedSkills.length >= 2) {
+                    genBtn.disabled = false;
+                    genBtn.className = "interactive-btn w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 text-white font-bold text-lg shadow-[0_4px_20px_rgba(16,185,129,0.4)] border border-emerald-400/50 transition duration-300";
+                    genBtn.textContent = "Generate Strategic Roadmap ⚡";
+                } else {
+                    genBtn.disabled = true;
+                    genBtn.className = "interactive-btn w-full py-4 rounded-xl bg-slate-800 text-slate-500 font-bold text-lg cursor-not-allowed transition duration-300";
+                    genBtn.textContent = "Select 1 more skill";
+                }
+            }
+        }
+
+        function checkSynergies() {
+            synergyBox.classList.add('hidden');
+            const selectedIds = selectedSkills.map(s => s.id);
+            
+            for (let syn of synergies) {
+                if (syn.req.every(id => selectedIds.includes(id))) {
+                    synergyText.innerHTML = syn.text;
+                    synergyBox.classList.remove('hidden');
+                    break; // Just show first match for simplicity
+                }
+            }
+        }
+
+        // Modals
+        const modal = document.getElementById('skillModal');
+        const modalContent = document.getElementById('skillModalContent');
+        const modalBody = document.getElementById('modalBody');
+
+        function openModal(id) {
+            const skill = skillsDB.find(s => s.id === id);
+            
+            modalBody.innerHTML = `
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-4xl border border-white/10">${skill.icon}</div>
+                    <div>
+                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-widest">${skill.cat}</span>
+                        <h2 class="text-3xl font-display font-bold text-white">${skill.title}</h2>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 text-slate-300 font-body">
+                    <div class="bg-black/30 p-6 rounded-2xl border border-white/5">
+                        <h4 class="text-white font-bold mb-2">What is it?</h4>
+                        <p class="leading-relaxed">${skill.details.what}</p>
+                    </div>
+                    <div class="bg-emerald-900/10 p-6 rounded-2xl border border-emerald-500/20">
+                        <h4 class="text-emerald-400 font-bold mb-2">Why is it future-proof?</h4>
+                        <p class="leading-relaxed">${skill.details.why}</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-black/30 p-5 rounded-2xl border border-white/5">
+                            <h4 class="text-slate-400 text-sm font-bold uppercase tracking-wider mb-2">Beginner Milestone</h4>
+                            <p class="text-sm leading-relaxed">${skill.details.beginner}</p>
+                        </div>
+                        <div class="bg-black/30 p-5 rounded-2xl border border-white/5">
+                            <h4 class="text-purple-400 text-sm font-bold uppercase tracking-wider mb-2">Advanced Milestone</h4>
+                            <p class="text-sm leading-relaxed">${skill.details.advanced}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                    <button onclick="closeModal(); toggleSkill('${skill.id}')" class="px-8 py-3 rounded-xl bg-emerald-500/20 text-emerald-400 font-bold hover:bg-emerald-500 hover:text-white border border-emerald-500/50 transition">
+                        ${selectedSkills.find(s => s.id === skill.id) ? 'Remove from Map' : 'Add to Skill Map'}
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('translate-y-8');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('translate-y-8');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Path Generator Modal
+        const pathModal = document.getElementById('pathModal');
+        const pathModalContent = document.getElementById('pathModalContent');
+        const pathModalBody = document.getElementById('pathModalBody');
+
+        function generateMap() {
+            // Sort skills conceptually (Human -> Design -> Engineering -> AI) for phase rendering
+            const sorted = [...selectedSkills].sort((a, b) => {
+                const order = { "human": 1, "design": 2, "engineering": 3, "ai": 4 };
+                return order[a.cat] - order[b.cat];
+            });
+
+            // Readiness Score Math (fake but feels real based on diversity)
+            const cats = new Set(selectedSkills.map(s => s.cat)).size;
+            let score = 50 + (selectedSkills.length * 5) + (cats * 8);
+            
+            let html = `
+                <div class="text-center mb-10">
+                    <span class="text-emerald-400 font-bold uppercase tracking-widest text-sm mb-2 block">Generation Complete</span>
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Your Strategic Roadmap</h2>
+                    <div class="inline-flex items-center gap-4 bg-white/5 border border-white/10 px-6 py-3 rounded-2xl">
+                        <span class="text-slate-400">Future Readiness Score:</span>
+                        <span class="text-3xl font-bold ${score > 80 ? 'text-emerald-400' : 'text-yellow-400'}">${score}/100</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-12 relative">
+                    <!-- Connecting Line -->
+                    <div class="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-1 bg-white/10 -z-10 translate-y-[-50%]"></div>
+            `;
+
+            // Render 3 Phases
+            const phases = [
+                { name: "Phase 1: Foundation", items: sorted.slice(0, 2) },
+                { name: "Phase 2: Technical Acceleration", items: sorted.slice(2, 4) },
+                { name: "Phase 3: Capstone Integration", items: sorted.slice(4, 5) }
+            ];
+
+            phases.forEach((phase, idx) => {
+                if(phase.items.length === 0) return;
+                
+                html += `
+                    <div class="glass-card p-6 rounded-3xl bg-[#0a0e17] relative">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 flex items-center justify-center text-white font-bold mx-auto mb-4 border-4 border-[#0b0f19] absolute -top-5 left-1/2 -translate-x-1/2 shadow-lg">${idx + 1}</div>
+                        <h3 class="text-center text-emerald-400 font-bold uppercase tracking-wider text-xs mb-6 mt-4">${phase.name}</h3>
+                        <div class="space-y-3">
+                `;
+
+                phase.items.forEach(item => {
+                    html += `
+                        <div class="bg-black/40 border border-white/5 p-4 rounded-xl">
+                            <div class="text-2xl mb-2">${item.icon}</div>
+                            <div class="font-bold text-white text-sm mb-1">${item.title}</div>
+                            <div class="text-xs text-slate-400 line-clamp-2">${item.desc}</div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            });
+
+            html += `
+                </div>
+                
+                <div class="glass-card p-8 rounded-3xl border-t-4 border-blue-500 text-center">
+                    <h3 class="text-2xl font-bold text-white mb-2">The Ultimate Capstone Project</h3>
+                    <p class="text-slate-300 max-w-2xl mx-auto mb-6">To prove these skills, you must build a project that integrates them all simultaneously. An AI cannot fake this.</p>
+                    <div class="bg-black/50 p-6 rounded-2xl border border-white/10 inline-block text-left">
+                        <p class="text-emerald-300 font-mono text-sm leading-relaxed max-w-xl">
+                            > Execute a multi-week deployment leveraging <strong>${sorted[0].title}</strong> to establish base functionality, while actively applying <strong>${sorted[sorted.length-1].title}</strong> to solve complex edge cases. Document the entire architectural decision process on video.
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            pathModalBody.innerHTML = html;
+
+            pathModal.classList.remove('hidden');
+            pathModal.classList.add('flex');
+            setTimeout(() => {
+                pathModal.classList.remove('opacity-0');
+                pathModalContent.classList.remove('translate-y-8');
+            }, 10);
+        }
+
+        function closePathModal() {
+            pathModal.classList.add('opacity-0');
+            pathModalContent.classList.add('translate-y-8');
+            setTimeout(() => {
+                pathModal.classList.add('hidden');
+                pathModal.classList.remove('flex');
+            }, 300);
+        }
+
+        renderGrid();
+    </script>
+</body>
+</html>
