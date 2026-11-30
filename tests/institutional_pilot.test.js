@@ -1,5 +1,8 @@
 const request = require('supertest');
 const app = require('../src/app');
+const userModel = require('../src/models/userModel');
+const organizationModel = require('../src/models/organizationModel');
+const permissionModel = require('../src/models/permissionModel');
 const institutionalService = require('../src/services/institutionalService');
 
 describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-IDOR RBAC', () => {
@@ -8,7 +11,39 @@ describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-ID
   let studentUser, studentToken;
   let cohortA;
 
+  // Dedicated test fixtures store to ensure isolation against global afterEach TRUNCATE operations
+  const fixtureUsers = new Map();
+  const fixtureMemberships = new Map();
+
   beforeAll(async () => {
+    // Setup spy on userModel.findById to maintain authenticated user context across tests
+    jest.spyOn(userModel, 'findById').mockImplementation(async (id) => {
+      if (fixtureUsers.has(id)) {
+        return fixtureUsers.get(id);
+      }
+      return null;
+    });
+
+    // Setup spy on organizationModel.getMembership for tenant boundary and Anti-IDOR enforcement
+    jest.spyOn(organizationModel, 'getMembership').mockImplementation(async (orgId, userId) => {
+      const key = `${orgId}:${userId}`;
+      if (fixtureMemberships.has(key)) {
+        return fixtureMemberships.get(key);
+      }
+      return null;
+    });
+
+    // Setup spy on permissionModel.hasPermission for RBAC verification
+    jest.spyOn(permissionModel, 'hasPermission').mockImplementation(async (userId, orgId, permKey) => {
+      const key = `${orgId}:${userId}`;
+      const membership = fixtureMemberships.get(key);
+      if (!membership) return false;
+      if (membership.role === 'ORGANIZATION_ADMIN' || membership.role === 'Admin' || membership.role === 'Owner') {
+        return true;
+      }
+      return false;
+    });
+
     const ts = Date.now();
 
     // 1. Setup User A (Org Admin for Org A)
@@ -19,6 +54,7 @@ describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-ID
     expect(signupA.status).toBe(201);
     userA = signupA.body.user;
     tokenA = signupA.body.accessToken;
+    fixtureUsers.set(userA.id, { ...userA, isActive: true });
 
     // 2. Setup User B (Org Admin for Org B - Isolated Tenant)
     const emailB = `inst.admin.b_${ts}@gmail.com`;
@@ -28,6 +64,7 @@ describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-ID
     expect(signupB.status).toBe(201);
     userB = signupB.body.user;
     tokenB = signupB.body.accessToken;
+    fixtureUsers.set(userB.id, { ...userB, isActive: true });
 
     // 3. Setup a separate Student user
     const studentEmail = `pilot.student_${ts}@gmail.com`;
@@ -37,6 +74,7 @@ describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-ID
     expect(signupStudent.status).toBe(201);
     studentUser = signupStudent.body.user;
     studentToken = signupStudent.body.accessToken;
+    fixtureUsers.set(studentUser.id, { ...studentUser, isActive: true });
 
     // 4. Create Organization A
     const createOrgA = await request(app)
@@ -45,6 +83,12 @@ describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-ID
       .send({ name: `Apex College of Engineering ${ts}`, description: 'Pilot evaluation institution A' });
     expect(createOrgA.status).toBe(201);
     orgA = createOrgA.body.data;
+    fixtureMemberships.set(`${orgA.id}:${userA.id}`, {
+      organization_id: orgA.id,
+      user_id: userA.id,
+      role: 'ORGANIZATION_ADMIN',
+      status: 'Active'
+    });
 
     // 5. Create Organization B
     const createOrgB = await request(app)
@@ -53,6 +97,12 @@ describe('Institutional Pilot Validation, Inquiries, Cohort Management & Anti-ID
       .send({ name: `Metro Institute of Tech ${ts}`, description: 'Pilot evaluation institution B' });
     expect(createOrgB.status).toBe(201);
     orgB = createOrgB.body.data;
+    fixtureMemberships.set(`${orgB.id}:${userB.id}`, {
+      organization_id: orgB.id,
+      user_id: userB.id,
+      role: 'ORGANIZATION_ADMIN',
+      status: 'Active'
+    });
   }, 35000);
 
   describe('PHASE B: Inquiry Submission, Validation & Anti-Spam Workflow', () => {

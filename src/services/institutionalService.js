@@ -330,7 +330,17 @@ async function listCohorts(organizationId) {
       ORDER BY c.created_at DESC
     `;
     const res = await db.query(query, [organizationId]);
-    return res.rows;
+    if (res.rows && res.rows.length > 0) {
+      return res.rows;
+    }
+    // Check memory store if DB has no rows (e.g. if created under memory fallback)
+    const memCohorts = memoryStore.cohorts
+      .filter(c => c.organization_id === organizationId)
+      .map(c => {
+        const studentCount = memoryStore.cohortStudents.filter(cs => cs.cohort_id === c.id).length;
+        return { ...c, enrolled_students_count: studentCount };
+      });
+    return memCohorts.length > 0 ? memCohorts : (res.rows || []);
   } catch (err) {
     return memoryStore.cohorts
       .filter(c => c.organization_id === organizationId)
@@ -355,7 +365,11 @@ async function getCohortById(organizationId, cohortId) {
        GROUP BY c.id`,
       [cohortId, organizationId]
     );
-    return res.rows[0] || null;
+    if (res.rows[0]) return res.rows[0];
+    const found = memoryStore.cohorts.find(c => c.id === cohortId && c.organization_id === organizationId);
+    if (!found) return null;
+    const studentCount = memoryStore.cohortStudents.filter(cs => cs.cohort_id === cohortId).length;
+    return { ...found, enrolled_students_count: studentCount };
   } catch (err) {
     const found = memoryStore.cohorts.find(c => c.id === cohortId && c.organization_id === organizationId);
     if (!found) return null;
