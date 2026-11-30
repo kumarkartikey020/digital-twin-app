@@ -40,65 +40,12 @@ const PLAN_RATES = {
 
 async function createOrder(req, res, next) {
   try {
-    const { plan } = req.body;
-    if (!PLAN_RATES[plan]) {
-      throw new ApiError(400, 'Invalid plan selected.');
-    }
-
-    const amount = PLAN_RATES[plan];
-    const key_id = getKeyId();
-    const key_secret = getKeySecret();
-
-    const rzp = new Razorpay({ key_id, key_secret });
-
-    const userIdForReceipt = req.user && req.user.id ? String(req.user.id).replace(/-/g, '').substring(0, 8) : 'anon';
-    const options = {
-      amount,
-      currency: "INR",
-      receipt: `r_${userIdForReceipt}_${Date.now().toString().slice(-8)}`
-    };
-
-    let orderId = "";
-    let orderAmount = amount;
-    let orderCurrency = "INR";
-
-    try {
-      const order = await rzp.orders.create(options);
-      orderId = order.id;
-      orderAmount = order.amount;
-      orderCurrency = order.currency;
-    } catch (rzpErr) {
-      console.error('Razorpay orders.create fallback error:', rzpErr);
-      // Fallback to client-side checkout mode by returning empty order_id
-      orderId = ""; 
-    }
-
-    const userIdDb = req.user && req.user.id ? req.user.id : null;
-    const dbOrderId = orderId || `client_order_${userIdDb || 'anon'}_${Date.now()}`;
-
-    // Save to DB (only if we have a valid UUID/user_id, otherwise we skip inserting since anonymous orders don't belong to anyone yet)
-    if (userIdDb) {
-      try {
-        await db.query(
-          'INSERT INTO orders (user_id, razorpay_order_id, plan_duration, amount) VALUES ($1, $2, $3, $4)',
-          [userIdDb, dbOrderId, plan, amount]
-        );
-      } catch (e) {
-        console.error('Failed to log order:', e);
-        throw new ApiError(500, 'Unable to initialize secure payment session. Please try again.');
-      }
-    }
-
-    res.json({
-      success: true,
-      order_id: orderId,
-      db_order_id: dbOrderId,
-      amount: orderAmount,
-      currency: orderCurrency,
-      key_id: key_id
+    return res.status(200).json({
+      success: false,
+      message: 'Digital Twin Verse is now 100% free for all learners. Paid subscriptions are no longer required.',
+      freeAccess: true
     });
   } catch (err) {
-    console.error('createOrder fatal error:', err);
     next(err);
   }
 }

@@ -18,39 +18,9 @@
     };
 
     window.showSubscriptionExpiredModal = function(message, expiredAt) {
-        var modal = document.getElementById('premium-expired-modal');
-        if (!modal) {
-            modal = document.createElement('div');
-            modal.id = 'premium-expired-modal';
-            modal.className = 'custom-modal-overlay active';
-            modal.style.position = 'fixed';
-            modal.style.top = '0';
-            modal.style.left = '0';
-            modal.style.width = '100vw';
-            modal.style.height = '100vh';
-            modal.style.backgroundColor = 'rgba(0, 0, 0, 0.85)';
-            modal.style.display = 'flex';
-            modal.style.alignItems = 'center';
-            modal.style.justifyContent = 'center';
-            modal.style.zIndex = '999999';
-            modal.style.backdropFilter = 'blur(4px)';
-            modal.innerHTML = `
-                <div class="custom-modal premium-expired-modal" style="background: #1e1e24; display: block; border: 1px solid rgba(232, 140, 42, 0.3); box-shadow: 0 0 20px rgba(225, 42, 42, 0.2); padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; font-family: inherit;">
-                    <div class="modal-header" style="text-align: center; margin-bottom: 20px;">
-                        <h3 style="color: #e12a2a; margin: 0; font-size: 22px;"><i class="fa fa-lock"></i> Premium Access Expired</h3>
-                    </div>
-                    <div class="modal-body" style="text-align: center; padding: 20px;">
-                        <i class="fa fa-lock fa-4x" style="color: rgba(255, 255, 255, 0.1); margin-bottom: 20px;"></i>
-                        <p style="font-size: 16px; margin-bottom: 15px;">${message || 'Your premium access has expired.'}</p>
-                        ${expiredAt ? '<p style="font-size: 14px; color: #aaa; margin-bottom: 20px;">Expired on: ' + new Date(expiredAt).toLocaleDateString() + '</p>' : ''}
-                        <button onclick="document.getElementById('premium-expired-modal').remove(); if(typeof openPricingPage === 'function') { openPricingPage(); }" class="primary-btn" style="width: 100%; padding: 12px; font-size: 16px; background: linear-gradient(135deg, #a78bfa, #e88c2a); border: none; color: #000; font-weight: bold; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">Renew Subscription Now</button>
-                        <div style="margin-top: 15px;">
-                            <button onclick="if(typeof doLogout === 'function') { document.getElementById('premium-expired-modal').remove(); doLogout(); }" style="background: transparent; border: none; color: #a78bfa; cursor: pointer; text-decoration: underline; font-size: 14px;">Log out</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
+        // Digital Twin Verse is 100% Free Forever for all learners.
+        if (typeof showToast === 'function') {
+            showToast('🎉', 'Digital Twin Verse is 100% free forever! All features are unlocked.');
         }
     };
 })();
@@ -4092,26 +4062,10 @@ function renderCareers(filter) {
         function requirePremiumFrontend(callback) {
             requireAuth(function() {
                 try {
-                    if (APP_DATA && APP_DATA.userData) {
-                        var now = new Date();
-                        var trialExp = APP_DATA.userData.trialExpiresAt ? new Date(APP_DATA.userData.trialExpiresAt) : null;
-                        var subExp = APP_DATA.userData.subscriptionExpiresAt ? new Date(APP_DATA.userData.subscriptionExpiresAt) : null;
-                        
-                        var hasTrial = trialExp && trialExp > now;
-                        var hasSub = subExp && subExp > now;
-                        
-                        if (!hasTrial && !hasSub) {
-                            var expiredAt = Math.max(trialExp || 0, subExp || 0);
-                            if (typeof showSubscriptionExpiredModal === 'function') {
-                                showSubscriptionExpiredModal('Your Plan Is Expired Please Upgrade Your Plan To Get The Access', expiredAt);
-                            }
-                            return; // Halt here, do not execute callback
-                        }
-                    }
-                    
+                    // Digital Twin Verse is 100% Free Forever for all authenticated users.
                     if (typeof callback === 'function') callback();
                 } catch(e) {
-                    console.error(e);
+                    console.error('requirePremiumFrontend error:', e);
                     if (typeof callback === 'function') callback();
                 }
             });
@@ -4385,7 +4339,6 @@ function renderCareers(filter) {
         }
 
         function checkPremiumAccess(featureName) {
-            // Check if user has active premium or trial
             if (!isLoggedIn()) {
                 showToast('🔒', 'Please sign in to access ' + (featureName || 'this feature') + '.');
                 openLoginPage();
@@ -4395,18 +4348,8 @@ function renderCareers(filter) {
                 triggerParentScare();
                 return false;
             }
-            var now = new Date();
-            var subExp = APP_DATA.userData.subscriptionExpiresAt ? new Date(APP_DATA.userData.subscriptionExpiresAt) : null;
-            if (subExp && subExp > now) {
-                return true;
-            }
-            var trialExp = APP_DATA.userData.trialExpiresAt ? new Date(APP_DATA.userData.trialExpiresAt) : null;
-            if (trialExp && trialExp > now) {
-                return true;
-            }
-            showToast('💎', 'Your trial has expired. Please upgrade to Premium to unlock ' + (featureName || 'full access') + '.');
-            openPricingPage();
-            return false;
+            // 100% Free Forever: All features unlocked for logged-in users
+            return true;
         }
 
         window.openAnalyzer = function() {
@@ -4419,14 +4362,8 @@ function renderCareers(filter) {
                 triggerParentScare();
                 return;
             }
-            var now = new Date();
-            var subExp = APP_DATA.userData.subscriptionExpiresAt ? new Date(APP_DATA.userData.subscriptionExpiresAt) : null;
-            if (subExp && subExp > now) {
-                window.location.href = 'https://www.digitaltwinvrs.com/achievement-analyzer.html';
-                return;
-            }
-            showToast('💎', 'Achievement Analyzer is an exclusive Premium feature. Please buy at least a 1-month Premium Plan to use it.');
-            openPricingPage();
+            // 100% Free Forever: Unlocked for all students
+            window.location.href = '/achievement-analyzer.html';
         };
 
         function openPricingPage() {
@@ -4461,74 +4398,12 @@ function renderCareers(filter) {
 
         function initiatePayment(planId) {
             closePricingPage();
-            
-            if (!isLoggedIn()) {
-                window.trackAnalyticsEvent('Premium Gate Triggered', { planId: planId });
-                sessionStorage.setItem('pending_payment_plan', planId);
-                window.pendingAuthAction = function() { initiatePayment(planId); };
-                openLoginGate();
-                return;
+            if (typeof showToast === 'function') {
+                showToast('🎉', 'Digital Twin Verse is 100% free forever! All features are unlocked.');
             }
-
-            showToast('🔄', 'Opening Razorpay Secure Gateway...');
-            
-            var rzpModal = document.getElementById('rzp-payment-modal');
-            if (rzpModal) {
-                rzpModal.style.display = 'flex';
-            }
-
-            var c1m = document.getElementById('rzp-container-1m');
-            var c6m = document.getElementById('rzp-container-6m');
-            var c12m = document.getElementById('rzp-container-12m');
-            var pTitle = document.getElementById('rzp-plan-title');
-            var pDesc = document.getElementById('rzp-plan-desc');
-
-            if (c1m) c1m.style.display = 'none';
-            if (c6m) c6m.style.display = 'none';
-            if (c12m) c12m.style.display = 'none';
-
-            var targetFormId = 'rzp-custom-form-1m';
-            var targetBtnId = 'pl_T6LP8q96flBl9y';
-
-            if (planId === '6m') {
-                if (c6m) c6m.style.display = 'block';
-                if (pTitle) pTitle.textContent = 'Most Popular Plan (6 Months)';
-                if (pDesc) pDesc.textContent = 'Click the secure Razorpay button below to subscribe to the 6 Months Plan via UPI, QR Scanner, or Card.';
-                targetFormId = 'rzp-custom-form-6m';
-                targetBtnId = 'pl_T6LZeof4ekVcKT';
-            } else if (planId === '12m') {
-                if (c12m) c12m.style.display = 'block';
-                if (pTitle) pTitle.textContent = 'Best Value Plan (12 Months)';
-                if (pDesc) pDesc.textContent = 'Click the secure Razorpay button below to subscribe to the 12 Months Plan via UPI, QR Scanner, or Card.';
-                targetFormId = 'rzp-custom-form-12m';
-                targetBtnId = 'pl_T6LeKMf0WTDmV3';
-            } else {
-                if (c1m) c1m.style.display = 'block';
-                if (pTitle) pTitle.textContent = 'Starter Plan (1 Month)';
-                if (pDesc) pDesc.textContent = 'Click the secure Razorpay button below to subscribe to the 1 Month Plan via UPI, QR Scanner, or Card.';
-                targetFormId = 'rzp-custom-form-1m';
-                targetBtnId = 'pl_T6LP8q96flBl9y';
-            }
-
-            // Render a native Subscribe button that triggers the Razorpay popup directly
-            var formElem = document.getElementById(targetFormId);
-            if (formElem) {
-                formElem.innerHTML = ''; // clear previous elements
-                
-                var nativeBtn = document.createElement('button');
-                nativeBtn.type = 'button';
-                nativeBtn.innerHTML = '⚡ Subscribe Now <span style="font-size:0.8rem;opacity:0.8;display:block;">Secured by Razorpay</span>';
-                nativeBtn.style.cssText = 'width: 100%; background: linear-gradient(135deg, #2a7de1, #1e40af); color: #fff; border: none; padding: 1.2rem; border-radius: 12px; font-size: 1.2rem; font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(42, 125, 225, 0.4); transition: transform 0.2s;';
-                nativeBtn.onmouseover = function() { this.style.transform = 'scale(1.02)'; };
-                nativeBtn.onmouseout = function() { this.style.transform = 'scale(1)'; };
-                
-                nativeBtn.onclick = function(e) {
-                    e.preventDefault();
-                    initiateNativeCheckout(planId, nativeBtn, targetBtnId);
-                };
-                
-                formElem.appendChild(nativeBtn);
-            }
+            setTimeout(function() {
+                window.location.href = '/student-dashboard.html';
+            }, 600);
         }
 
         function initiateNativeCheckout(planId, btnElem, fallbackLinkId) {

@@ -46,11 +46,7 @@ function renderDashboard(data) {
   const pct = (part, whole) => whole > 0 ? ((part / whole) * 100).toFixed(1) + '%' : '0.0%';
 
   const userRows = users.slice(0, 50).map(u => {
-    const isPrem = u.subscriptionExpiresAt && new Date(u.subscriptionExpiresAt) > new Date();
-    const isTrial = !isPrem && u.trialExpiresAt && new Date(u.trialExpiresAt) > new Date();
-    let badge = '<span style="color:#e74c3c;font-weight:bold;">Free / Locked</span>';
-    if (isPrem) badge = '<span style="color:#2ecc71;font-weight:bold;">Premium VIP</span>';
-    else if (isTrial) badge = '<span style="color:#f39c12;font-weight:bold;">5-Day Trial</span>';
+    let badge = '<span style="color:#10b981;font-weight:bold;">100% Free Forever</span>';
 
     return `
     <tr>
@@ -169,14 +165,14 @@ function renderDashboard(data) {
     <!-- Top KPI Cards -->
     <div class="stats-grid">
       <div class="stat-card">
-        <h3>Verified Revenue</h3>
-        <div class="value" style="color: #f59e0b;">₹${totalRevenue.toLocaleString()}</div>
-        <div class="subtext">${orders.filter(o => o.status === 'paid').length} Paid Orders (Razorpay)</div>
+        <h3>Total Registered</h3>
+        <div class="value" style="color: #f59e0b;">${totalUsers}</div>
+        <div class="subtext">100% Free Forever Platform</div>
       </div>
       <div class="stat-card">
-        <h3>Active Premium VIP</h3>
-        <div class="value" style="color: #10b981;">${activePremium}</div>
-        <div class="subtext">Active Paid Subscribers</div>
+        <h3>Verified Accounts</h3>
+        <div class="value" style="color: #10b981;">${users.filter(u => u.emailVerified || u.email_verified).length}</div>
+        <div class="subtext">Active Verified Learners</div>
       </div>
       <div class="stat-card">
         <h3>Returning Users (7D)</h3>
@@ -223,9 +219,9 @@ function renderDashboard(data) {
           <div class="funnel-step-cr">Verified Milestones</div>
         </div>
         <div class="funnel-step">
-          <div class="funnel-step-name">6. Paid Pro</div>
-          <div class="funnel-step-val" style="color: #f59e0b;">${paidCount}</div>
-          <div class="funnel-step-cr">${pct(paidCount, totalUsers)} of users</div>
+          <div class="funnel-step-name">6. Mastery Achieved</div>
+          <div class="funnel-step-val" style="color: #10b981;">${tasksCount > 0 ? tasksCount : 0}</div>
+          <div class="funnel-step-cr">100% Free Forever</div>
         </div>
       </div>
     </div>

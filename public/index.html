@@ -580,9 +580,8 @@
                 <button type="button" onclick="openAnalyzer()" class="dtv-btn dtv-btn-secondary"><i
                         class="ph-fill dtv-icon ph-brain"></i> Analyzer</button>
 
-                <!-- Go Premium -->
-                <button type="button" onclick="openPricingPage(); return false;" class="dtv-btn dtv-btn-primary"><i
-                        class="ph-fill dtv-icon ph-diamond"></i> Growth Pass</button>
+                <!-- Free Forever Access -->
+                <button type="button" onclick="window.location.href='/student-dashboard.html'; return false;" class="dtv-btn dtv-btn-primary"><i class="ph-fill dtv-icon ph-sparkle"></i> 100% Free Forever</button>
 
                 <!-- Account -->
                 <div class="account-menu" id="nav-account-wrap">
@@ -611,7 +610,7 @@
     <div class="mob" id="mob">
         <a href="/genesis" style="color: var(--dtv-orange-500); font-weight: 700; font-size: 1.15rem;" onclick="togMenu()">Diagnostic (Genesis™)</a>
         <button type="button" id="mob-signin" onclick="openLoginGate(); togMenu()" class="btn-reset">Sign In</button>
-        <button type="button" id="mob-signup" onclick="openLoginGate('signup'); togMenu()" class="btn-reset">Sign Up (5-Day Trial)</button>
+        <button type="button" id="mob-signup" onclick="openLoginGate('signup'); togMenu()" class="btn-reset">Sign Up (Free Forever)</button>
         <!-- Developer DB button removed from mobile markup -->
         <button type="button" id="mob-logout" onclick="if (doLogout()) togMenu()" class="btn-reset">Log Out</button>
         <div id="mob-account-link-code"
@@ -640,9 +639,7 @@
         <a href="/blog" onclick="togMenu()">📰 Blog &amp; Resources</a>
         <a href="/organization" style="color: #4ade80; font-weight: 600;" onclick="togMenu()">🏢 Organization Workspace</a>
         <a href="#how" onclick="togMenu()" data-workspace="public">ℹ️ How It Works</a>
-        <button type="button" onclick="openPricingPage(); togMenu(); return false;" class="btn-reset"
-            style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: #e88c2a; width: 100%; text-align: left; font-size: 1.1rem; font-weight: 700;"><i
-                class="ph-fill dtv-icon ph-diamond"></i> Growth Pass (₹199)</button>
+        <button type="button" onclick="window.location.href='/student-dashboard.html'; togMenu(); return false;" class="btn-reset" style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: #10b981; width: 100%; text-align: left; font-size: 1.1rem; font-weight: 700;"><i class="ph-fill dtv-icon ph-sparkle"></i> 100% Free Forever</button>
         <button type="button" onclick="openAnalyzer(); togMenu();" class="btn-reset"
             style="cursor:pointer; display:block; padding: 1rem 1.5rem; text-decoration: none; color: var(--wh, #fff); width: 100%; text-align: left; font-size: 1.1rem; font-weight: 600;"><i
                 class="ph-fill dtv-icon ph-brain"></i>
@@ -1613,165 +1610,109 @@
         </div>
     </div>
 
-    <!-- PREMIUM PRICING MODAL -->
+        <!-- 100% FREE FOREVER SHOWCASE MODAL -->
     <div id="pricing-modal" class="wa-redirect-ov"
         style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow-y: auto; padding: 3rem 1rem; justify-content: center; align-items: flex-start; z-index: 9999999; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(5, 7, 12, 0.85);">
         <div class="wa-redirect-box"
-            style="margin: auto; max-width: 1050px; width: 100%; background: linear-gradient(135deg, rgba(22, 24, 32, 0.98), rgba(11, 12, 17, 0.99)); border: 1px solid rgba(255, 255, 255, 0.15); border-top: 2px solid #e88c2a; ; padding: 3.5rem 2.5rem; text-align: center; border-radius: 28px; position: relative;">
+            style="margin: auto; max-width: 1050px; width: 100%; background: linear-gradient(135deg, rgba(22, 24, 32, 0.98), rgba(11, 12, 17, 0.99)); border: 1px solid rgba(255, 255, 255, 0.15); border-top: 2px solid #10b981; padding: 3.5rem 2.5rem; text-align: center; border-radius: 28px; position: relative;">
             <button onclick="closePricingPage()"
-                style="position: absolute; top: 20px; right: 20px; background: rgba(15, 23, 42, 0.1); border: none; color: var(--wh); width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;"
-                onmouseover="this.style.background='rgba(15, 23, 42, 0.1)'"
-                onmouseout="this.style.background='rgba(15, 23, 42, 0.1)'">×</button>
-            <div style="font-size: 3rem; margin-bottom: 1rem; animation: pulseMark 2s infinite alternate;"><i
-                    class="ph-fill dtv-icon ph-diamond"></i></div>
+                style="position: absolute; top: 20px; right: 20px; background: rgba(15, 23, 42, 0.1); border: none; color: var(--wh); width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;">×</button>
+            <div style="font-size: 3rem; margin-bottom: 1rem; color: #10b981;"><i
+                    class="ph-fill dtv-icon ph-sparkle"></i></div>
+            <div style="display: inline-block; padding: 6px 16px; border-radius: 20px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">
+                100% Free Forever • Zero Paywalls
+            </div>
             <h2
                 style="font-size: 2.5rem; font-weight: 800; color: var(--wh); margin-bottom: 0.5rem; font-family: 'Plus Jakarta Sans', sans-serif;">
-                Unlock DigitalTwin Verse <span
-                    style="background: linear-gradient(90deg, #f5a94e, #e88c2a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Premium</span>
+                Your Potential <span
+                    style="background: linear-gradient(90deg, #34d399, #10b981); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Has No Paywall.</span>
             </h2>
-            <p style="color: var(--mu); font-size: 1.1rem; max-width: 650px; margin: 0 auto 3rem auto;">Experience full
-                AI Advisory capabilities, unlimited Career Exploration, advanced Parent Portal insights, and exclusive
-                real-time guidance sessions.</p>
+            <p style="color: var(--mu); font-size: 1.15rem; max-width: 720px; margin: 0 auto 2.5rem auto; line-height: 1.6;">
+                Discover your strengths, build real skills, track your growth, and explore opportunities — completely free for every registered and verified learner.
+            </p>
 
             <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; text-align: left;">
-                <!-- Plan 1: 1 Month -->
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; text-align: left; margin-bottom: 3rem;">
+                <!-- Feature 1: Student Intelligence & Diagnostics -->
                 <div class="pricing-card"
-                    style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(255, 255, 255, 0.01)); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 24px; padding: 2.5rem 2rem; position: relative; transition: all 0.4s ease; display: flex; flex-direction: column; justify-content: space-between;">
+                    style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(255, 255, 255, 0.01)); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 24px; padding: 2.2rem 1.8rem; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-                            <div
-                                style="color: var(--mu); font-weight: 700; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 1px;">
-                                1 Month Plan</div>
-                            <div
-                                style="background: rgba(148, 163, 184, 0.15); color: var(--mu); font-weight: 700; font-size: 0.75rem; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 1px;">
-                                Starter</div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="color: #34d399; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">
+                                Diagnostic Foundation</div>
+                            <div style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 12px; text-transform: uppercase;">
+                                Unlocked</div>
                         </div>
-                        <div style="font-size: 3rem; font-weight: 800; color: var(--wh); margin-bottom: 1.5rem;">₹29
-                            <span style="font-size: 1rem; font-weight: 500; color: var(--mu);">/ mo</span></div>
-                        <ul
-                            style="list-style: none; padding: 0; margin: 0 0 2.5rem 0; color: var(--wh2); font-size: 0.95rem; line-height: 1.8;">
-                            <li style="margin-bottom: 0.75rem;">✓ <strong>Full Access</strong> to AI Advisor</li>
-                            <li style="margin-bottom: 0.75rem;">✓ Unlimited Career Simulations</li>
-                            <li style="margin-bottom: 0.75rem;">✓ Standard Progress Analytics</li>
-                            <li style="margin-bottom: 0.75rem;">✓ <strong>Active Parent Portal Link</strong></li>
-                            <li style="margin-bottom: 0.75rem;">✓ Daily Career Guidance Tips</li>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--wh); margin-bottom: 1rem;">Student Intelligence</div>
+                        <ul style="list-style: none; padding: 0; margin: 0 0 2rem 0; color: var(--wh2); font-size: 0.95rem; line-height: 1.8;">
+                            <li style="margin-bottom: 0.6rem;">✓ <strong>Complete Genesis™ Diagnostic</strong></li>
+                            <li style="margin-bottom: 0.6rem;">✓ Multi-Segment Intelligence Engine</li>
+                            <li style="margin-bottom: 0.6rem;">✓ Real-time Skill Gap Discovery</li>
+                            <li style="margin-bottom: 0.6rem;">✓ Cognitive Capability Profiling</li>
+                            <li style="margin-bottom: 0.6rem;">✓ <strong>Forever Free Access</strong></li>
                         </ul>
                     </div>
                     <button class="tool-btn"
-                        style="background: rgba(15, 23, 42, 0.1); border: 1px solid rgba(15, 23, 42, 0.1); color: var(--wh); font-weight: 700; width: 100%; padding: 1rem; border-radius: 14px; cursor: pointer; transition: all 0.3s ease; font-size: 1rem;"
-                        onmouseover="this.style.background='rgba(15, 23, 42, 0.1)'"
-                        onmouseout="this.style.background='rgba(15, 23, 42, 0.1)'"
-                        onclick="initiatePayment('1m')">Subscribe Now</button>
+                        style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #34d399; font-weight: 700; width: 100%; padding: 0.9rem; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-size: 0.95rem;"
+                        onclick="closePricingPage(); window.location.href='/genesis';">Take Diagnostic</button>
                 </div>
 
-                <!-- Plan 2: 6 Months -->
+                <!-- Feature 2: Roadmaps & Milestones -->
                 <div class="pricing-card"
-                    style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(255, 255, 255, 0.01)); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 24px; padding: 2.5rem 2rem; position: relative; transition: all 0.4s ease; display: flex; flex-direction: column; justify-content: space-between;">
+                    style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(255, 255, 255, 0.01)); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 24px; padding: 2.2rem 1.8rem; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-                            <div
-                                style="color: #a78bfa; font-weight: 700; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 1px;">
-                                6 Months Plan</div>
-                            <div
-                                style="background: #a78bfa; color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 1px; ;">
-                                ⭐ Most Popular</div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="color: #60a5fa; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">
+                                Dynamic Progression</div>
+                            <div style="background: rgba(59, 130, 246, 0.2); color: #60a5fa; font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 12px; text-transform: uppercase;">
+                                Unlocked</div>
                         </div>
-                        <div style="font-size: 3rem; font-weight: 800; color: var(--wh); margin-bottom: 1.5rem;">₹119
-                            <span style="font-size: 1rem; font-weight: 500; color: var(--mu);">/ 6 mos</span></div>
-                        <ul
-                            style="list-style: none; padding: 0; margin: 0 0 2.5rem 0; color: var(--wh2); font-size: 0.95rem; line-height: 1.8;">
-                            <li style="margin-bottom: 0.75rem;">✓ <strong>Everything in 1 Month</strong></li>
-                            <li style="margin-bottom: 0.75rem;">✓ <strong>Active Parent Portal Link</strong></li>
-                            <li style="margin-bottom: 0.75rem;">✓ Advanced Skill Mapping</li>
-                            <li style="margin-bottom: 0.75rem;">✓ Comprehensive Reports</li>
-                            <li style="margin-bottom: 0.75rem;">✓ Priority Mentor QA Access</li>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--wh); margin-bottom: 1rem;">Learning Roadmaps</div>
+                        <ul style="list-style: none; padding: 0; margin: 0 0 2rem 0; color: var(--wh2); font-size: 0.95rem; line-height: 1.8;">
+                            <li style="margin-bottom: 0.6rem;">✓ <strong>Personalized Career Trajectories</strong></li>
+                            <li style="margin-bottom: 0.6rem;">✓ Step-by-Step Task Execution</li>
+                            <li style="margin-bottom: 0.6rem;">✓ Real-time Milestone Tracking</li>
+                            <li style="margin-bottom: 0.6rem;">✓ Project Portfolio Recommendations</li>
+                            <li style="margin-bottom: 0.6rem;">✓ <strong>No Trial Expiration</strong></li>
                         </ul>
                     </div>
                     <button class="tool-btn"
-                        style="background: rgba(167, 139, 250, 0.2); border: 1px solid #a78bfa; color: #a78bfa; font-weight: 700; width: 100%; padding: 1rem; border-radius: 14px; cursor: pointer; transition: all 0.3s ease; font-size: 1rem;"
-                        onmouseover="this.style.background='rgba(167, 139, 250, 0.3)'"
-                        onmouseout="this.style.background='rgba(167, 139, 250, 0.2)'"
-                        onclick="initiatePayment('6m')">Subscribe Now</button>
+                        style="background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #60a5fa; font-weight: 700; width: 100%; padding: 0.9rem; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-size: 0.95rem;"
+                        onclick="closePricingPage(); window.location.href='/student-dashboard.html';">Open Dashboard</button>
                 </div>
 
-                <!-- Plan 3: 12 Months -->
+                <!-- Feature 3: Ecosystem & Guardian Transparency -->
                 <div class="pricing-card"
-                    style="background: linear-gradient(135deg, rgba(232, 140, 42, 0.15), rgba(232, 140, 42, 0.03)); border: 2px solid #e88c2a; border-radius: 24px; padding: 2.5rem 2rem; position: relative; transition: all 0.4s ease; ; display: flex; flex-direction: column; justify-content: space-between;">
+                    style="background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(255, 255, 255, 0.01)); border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 24px; padding: 2.2rem 1.8rem; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <div
-                            style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
-                            <div
-                                style="color: #f5a94e; font-weight: 700; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 1px;">
-                                12 Months Plan</div>
-                            <div
-                                style="background: linear-gradient(90deg, #f5a94e, #e88c2a); color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 12px; border-radius: 12px; text-transform: uppercase; letter-spacing: 1px; ;">
-                                <i class="ph-fill dtv-icon ph-rocket"></i> Best Value</div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="color: #a78bfa; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;">
+                                Ecosystem &amp; Trust</div>
+                            <div style="background: rgba(167, 139, 250, 0.2); color: #a78bfa; font-weight: 700; font-size: 0.75rem; padding: 4px 10px; border-radius: 12px; text-transform: uppercase;">
+                                Unlocked</div>
                         </div>
-                        <div style="font-size: 3rem; font-weight: 800; color: var(--wh); margin-bottom: 1.5rem;">₹249
-                            <span style="font-size: 1rem; font-weight: 500; color: var(--mu);">/ yr</span></div>
-                        <ul
-                            style="list-style: none; padding: 0; margin: 0 0 2.5rem 0; color: var(--wh2); font-size: 0.95rem; line-height: 1.8;">
-                            <li style="margin-bottom: 0.75rem;">✓ <strong>All Premium Features</strong></li>
-                            <li style="margin-bottom: 0.75rem;">✓ <strong>Active Parent Portal Link</strong></li>
-                            <li style="margin-bottom: 0.75rem;">✓ Dedicated AI Career Advisor</li>
-                            <li style="margin-bottom: 0.75rem;">✓ Real-time Guidance Sessions</li>
-                            <li style="margin-bottom: 0.75rem;">✓ VIP 24/7 Priority Support</li>
+                        <div style="font-size: 1.6rem; font-weight: 800; color: var(--wh); margin-bottom: 1rem;">Opportunities &amp; Portal</div>
+                        <ul style="list-style: none; padding: 0; margin: 0 0 2rem 0; color: var(--wh2); font-size: 0.95rem; line-height: 1.8;">
+                            <li style="margin-bottom: 0.6rem;">✓ <strong>Capacity Connect Opportunities</strong></li>
+                            <li style="margin-bottom: 0.6rem;">✓ Full Parent &amp; Guardian Portal</li>
+                            <li style="margin-bottom: 0.6rem;">✓ Verified Project Showcase</li>
+                            <li style="margin-bottom: 0.6rem;">✓ Institutional TPO Pilot Access</li>
+                            <li style="margin-bottom: 0.6rem;">✓ <strong>Zero Subscription Fees</strong></li>
                         </ul>
                     </div>
                     <button class="tool-btn"
-                        style="background: linear-gradient(90deg, #f5a94e, #e88c2a); border: none; color: #000; font-weight: 800; width: 100%; padding: 1rem; border-radius: 14px; cursor: pointer; ; transition: all 0.3s ease; font-size: 1rem;"
-                        onmouseover="this.style.transform='translateY(-2px)'"
-                        onmouseout="this.style.transform='translateY(0)'" onclick="initiatePayment('12m')">Subscribe
-                        Now</button>
+                        style="background: rgba(167, 139, 250, 0.2); border: 1px solid #a78bfa; color: #a78bfa; font-weight: 700; width: 100%; padding: 0.9rem; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-size: 0.95rem;"
+                        onclick="closePricingPage(); window.location.href='/capacity-connect.html';">Explore Opportunities</button>
                 </div>
             </div>
 
-            <!-- WHY CHOOSE SECTION -->
-            <div class="premium-why-choose">
-                <h3
-                    style="font-size: 2rem; font-weight: 800; color: var(--wh); margin-bottom: 2rem; text-align: center;">
-                    Why Choose Digital Twin Verse?</h3>
-                <div class="premium-why-choose-grid">
-                    <div class="why-choose-card">
-                        <div class="why-choose-icon"><i class="ph-fill dtv-icon ph-target"></i></div>
-                        <h4 class="why-choose-title">AI-Powered Career Simulation</h4>
-                        <p class="why-choose-desc">Experience different career paths through intelligent AI guidance
-                            before making important career decisions.</p>
-                    </div>
-                    <div class="why-choose-card">
-                        <div class="why-choose-icon"><i class="ph-fill dtv-icon ph-books"></i></div>
-                        <h4 class="why-choose-title">Personalized Learning Experience</h4>
-                        <p class="why-choose-desc">Receive customized recommendations, learning resources, and growth
-                            plans based on your interests and goals.</p>
-                    </div>
-                    <div class="why-choose-card">
-                        <div class="why-choose-icon"><i class="ph-fill dtv-icon ph-trophy"></i></div>
-                        <h4 class="why-choose-title">Verified Certificates</h4>
-                        <p class="why-choose-desc">Earn authentic certificates for your achievements that strengthen
-                            your academic and professional profile.</p>
-                    </div>
-                    <div class="why-choose-card">
-                        <div class="why-choose-icon"><i class="ph-fill dtv-icon ph-robot"></i></div>
-                        <h4 class="why-choose-title">24/7 AI Learning Support</h4>
-                        <p class="why-choose-desc">Get instant assistance, guidance, and learning support whenever you
-                            need it.</p>
-                    </div>
-                    <div class="why-choose-card">
-                        <div class="why-choose-icon"><i class="ph-fill dtv-icon ph-chart-bar"></i></div>
-                        <h4 class="why-choose-title">Career Analysis &amp; Skill Development</h4>
-                        <p class="why-choose-desc">Track your progress, identify skill gaps, and receive actionable
-                            recommendations to become future-ready.</p>
-                    </div>
-                    <div class="why-choose-card">
-                        <div class="why-choose-icon">⚡</div>
-                        <h4 class="why-choose-title">Affordable Premium Plans</h4>
-                        <p class="why-choose-desc">Access advanced AI-powered features at student-friendly pricing with
-                            maximum value.</p>
-                    </div>
-                </div>
+            <!-- PRIMARY ACTION -->
+            <div style="margin-bottom: 3rem;">
+                <button class="dtv-btn dtv-btn-primary"
+                    style="padding: 1.1rem 2.8rem; font-size: 1.1rem; font-weight: 800; border-radius: 14px; cursor: pointer; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);"
+                    onclick="closePricingPage(); window.location.href='/student-dashboard.html';">
+                    Enter Free Workspace →
+                </button>
             </div>
 
             <!-- FAQ SECTION -->
@@ -1781,131 +1722,68 @@
                     Frequently Asked Questions</h3>
                 <div class="premium-accordion-item">
                     <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        1. What do I get after purchasing a plan?
+                        1. Is Digital Twin Verse really 100% free forever?
                         <span class="premium-accordion-icon">▼</span>
                     </button>
                     <div class="premium-accordion-content">
-                        You get instant access to full AI Advisory capabilities, unlimited Career Exploration, advanced
-                        Parent Portal insights, real-time guidance sessions, and verified certificates based on your
-                        selected plan.
+                        Yes! Digital Twin Verse is completely free for every registered learner. There are no mandatory subscriptions, no monthly or annual payments, and no paid feature unlocks. Every student receives full access forever.
                     </div>
                 </div>
                 <div class="premium-accordion-item">
                     <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        2. Which payment methods are accepted?
+                        2. Do I need to enter a credit card or payment information?
                         <span class="premium-accordion-icon">▼</span>
                     </button>
                     <div class="premium-accordion-content">
-                        We accept all major Credit/Debit Cards, UPI, NetBanking, and Popular Wallets securely processed
-                        through Razorpay.
+                        No payment information or credit card is ever required. Simply sign up with your name and a permitted email address to instantly enter your free learning workspace.
                     </div>
                 </div>
                 <div class="premium-accordion-item">
                     <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        3. Is my payment secure?
+                        3. Which student learning stages are supported?
                         <span class="premium-accordion-icon">▼</span>
                     </button>
                     <div class="premium-accordion-content">
-                        Yes! Your payment is processed securely via Razorpay, employing bank-grade encryption. We do not
-                        store your credit card or payment information on our servers.
+                        The platform provides tailored intelligence for Junior Students (Classes 5–8), School Students (Classes 9–10), Career Explorers (Classes 11–12), College &amp; Professional Learners, Parents &amp; Guardians, and Educational Institutions.
                     </div>
                 </div>
                 <div class="premium-accordion-item">
                     <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        4. When will my subscription be activated?
+                        4. What features are included in the free account?
                         <span class="premium-accordion-icon">▼</span>
                     </button>
                     <div class="premium-accordion-content">
-                        Activation is instant! As soon as your payment is successfully processed, all premium features
-                        are automatically unlocked on your account without any delay.
+                        All platform features are included: Genesis™ Diagnostic Assessments, AI-powered Skill Gap Analysis, Dynamic Learning Roadmaps, Milestone Tracking, Project Verification, Capacity Connect Opportunities, and the Guardian Portal.
                     </div>
                 </div>
                 <div class="premium-accordion-item">
                     <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        5. What should I do if my payment fails?
+                        5. How is student data and privacy protected?
                         <span class="premium-accordion-icon">▼</span>
                     </button>
                     <div class="premium-accordion-content">
-                        If a payment fails, the deducted amount is usually refunded automatically by your bank within
-                        5-7 business days. You can try completing the transaction again or contact our support team.
-                    </div>
-                </div>
-                <div class="premium-accordion-item">
-                    <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        6. Can I cancel my subscription anytime?
-                        <span class="premium-accordion-icon">▼</span>
-                    </button>
-                    <div class="premium-accordion-content">
-                        Yes, you can cancel your subscription at any time from your account settings. Cancellation stops
-                        future auto-renewals, and you will retain access to premium features until the end of your
-                        current billing cycle.
-                    </div>
-                </div>
-                <div class="premium-accordion-item">
-                    <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        7. Do you provide refunds?
-                        <span class="premium-accordion-icon">▼</span>
-                    </button>
-                    <div class="premium-accordion-content">
-                        We offer refunds under specific circumstances, such as duplicate charges, technical failures
-                        preventing access, or non-delivery of services, in accordance with applicable consumer
-                        protection laws. Standard subscription payments are otherwise non-refundable. Please utilize our
-                        free features to evaluate the platform before upgrading.
-                    </div>
-                </div>
-                <div class="premium-accordion-item">
-                    <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        8. Will I receive an invoice?
-                        <span class="premium-accordion-icon">▼</span>
-                    </button>
-                    <div class="premium-accordion-content">
-                        Yes, a detailed invoice will be automatically emailed to your registered email address
-                        immediately following a successful transaction.
-                    </div>
-                </div>
-                <div class="premium-accordion-item">
-                    <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        9. Can I upgrade my plan later?
-                        <span class="premium-accordion-icon">▼</span>
-                    </button>
-                    <div class="premium-accordion-content">
-                        Absolutely. You can easily upgrade from a 1-month to a 6-month or 12-month plan at any point.
-                        Your billing and access will be updated automatically.
-                    </div>
-                </div>
-                <div class="premium-accordion-item">
-                    <button class="premium-accordion-btn" onclick="toggleFaq(this)">
-                        10. Who can I contact if I need help?
-                        <span class="premium-accordion-icon">▼</span>
-                    </button>
-                    <div class="premium-accordion-content">
-                        You can reach out to our dedicated 24/7 priority support team by emailing
-                        support@digitaltwinverse.com or using the in-app chat.
+                        We adhere to a strict privacy-first architecture with end-to-end encryption, server-side role-based access control (RBAC), and verified guardian linking for students under 13. We never sell student data or show third-party advertisements.
                     </div>
                 </div>
             </div>
 
             <!-- TRUST SECTION -->
-            <div class="premium-trust-section">
+            <div class="premium-trust-section" style="margin-top: 2.5rem;">
                 <div class="trust-badge">
-                    <span class="trust-icon"><i class="ph-fill dtv-icon ph-lock-key"></i></span>
-                    <span class="trust-text">100% Secure Payments</span>
+                    <span class="trust-icon"><i class="ph-fill dtv-icon ph-sparkle"></i></span>
+                    <span class="trust-text">100% Free Forever</span>
                 </div>
                 <div class="trust-badge">
-                    <span class="trust-icon">⚡</span>
-                    <span class="trust-text">Instant Subscription Activation</span>
+                    <span class="trust-icon"><i class="ph-fill dtv-icon ph-lock-key"></i></span>
+                    <span class="trust-text">Zero Paywalls • No Hidden Fees</span>
                 </div>
                 <div class="trust-badge">
                     <span class="trust-icon"><i class="ph-fill dtv-icon ph-shield-check"></i></span>
-                    <span class="trust-text">Powered by Razorpay</span>
+                    <span class="trust-text">Privacy-First Data Protection</span>
                 </div>
-                <a href="tel:+917520119837" class="trust-badge" style="text-decoration: none; cursor: pointer;">
-                    <span class="trust-icon"><i class="ph-fill dtv-icon ph-phone"></i></span>
-                    <span class="trust-text">Dedicated Customer Support (+91 75201 19837)</span>
-                </a>
                 <div class="trust-badge">
-                    <span class="trust-icon"><i class="ph-fill dtv-icon ph-file-text"></i></span>
-                    <span class="trust-text">Transparent Pricing - No Hidden Charges</span>
+                    <span class="trust-icon"><i class="ph-fill dtv-icon ph-graduation-cap"></i></span>
+                    <span class="trust-text">All 8 User Cohorts Supported</span>
                 </div>
             </div>
 
@@ -1925,8 +1803,8 @@
                 }
             </script>
 
-            <p style="color: var(--mu); font-size: 0.9rem; margin-top: 3.5rem; font-weight: 500;"><i
-                    class="ph-fill dtv-icon ph-lock-key"></i> Instant Activation • Secured by Razorpay • Cancel Anytime
+            <p style="color: var(--mu); font-size: 0.9rem; margin-top: 3rem; font-weight: 500;"><i
+                    class="ph-fill dtv-icon ph-sparkle"></i> Digital Twin Verse • Student Intelligence Without Financial Barriers
             </p>
         </div>
     </div>

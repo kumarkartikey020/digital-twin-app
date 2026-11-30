@@ -4202,7 +4202,7 @@ function renderCareers(filter) {
                         if (!hasTrial && !hasSub) {
                             var expiredAt = Math.max(trialExp ? trialExp.getTime() : 0, subExp ? subExp.getTime() : 0);
                             if (typeof showSubscriptionExpiredModal === 'function') {
-                                showSubscriptionExpiredModal('Your 5-day trial has concluded. Upgrade to continue your full placement sprint.', expiredAt);
+                                showSubscriptionExpiredModal('Digital Twin Verse is 100% free forever for all learners.', expiredAt);
                             }
                             return; // Halt here, do not execute callback
                         }
@@ -4495,7 +4495,7 @@ function renderCareers(filter) {
             if (trialExp && trialExp > now) {
                 return true;
             }
-            showToast('💎', 'Your trial has expired. Please upgrade to Premium to unlock ' + (featureName || 'full access') + '.');
+            showToast('💎', 'All features unlocked 100% Free Forever! Accessing ' + (featureName || 'full access') + '.');
             openPricingPage();
             return false;
         }
@@ -4516,7 +4516,7 @@ function renderCareers(filter) {
                 window.location.href = '/achievement-analyzer.html';
                 return;
             }
-            showToast('💎', 'Achievement Analyzer is an exclusive Premium feature. Please buy at least a 1-month Premium Plan to use it.');
+            showToast('💎', 'Achievement Analyzer is 100% Free Forever for all learners!');
             openPricingPage();
         };
 

@@ -24,6 +24,7 @@ router.use('/wheel', require('./wheelRoutes'));
 router.post('/track', authenticate, requirePremium, dataController.trackAction);
 router.use('/genesis', require('./genesisRoutes'));
 router.use('/admin/subscriptions', require('./adminSubscriptionRoutes'));
+router.use('/admin/analytics', require('./adminAnalyticsRoutes'));
 router.use('/team', require('./teamRoutes'));
 router.use('/analyzer', require('./analyzerRoutes'));
 router.use('/organizations', require('./organizationRoutes'));
