@@ -500,13 +500,13 @@
     <header class="dtv-site-header">
         <nav id="nav" class="nav-modern dtv-navbar" role="navigation" aria-label="Main Navigation">
             <!-- ZONE 1: BRAND IDENTITY -->
-            <div class="dtv-nav-brand logo-modern" onclick="goHome()" role="banner">
+            <a href="/" class="dtv-nav-brand logo-modern" role="banner" aria-label="Digital Twin Verse Homepage">
                 <img src="/img/dtv-logo.jpg" alt="Digital Twin Verse Logo" fetchpriority="high" width="38" height="38">
                 <div class="dtv-brand-text logo-text-modern">
                     <span class="dtv-brand-title">Digital<em>Twin Verse</em></span>
                     <span class="dtv-brand-tagline logo-sub">by DTV Family</span>
                 </div>
-            </div>
+            </a>
 
             <!-- ZONE 2: CENTER NAVIGATION & DROPDOWNS -->
             <div class="dtv-nav-center nav-links-modern" id="nav-center-links">
@@ -532,7 +532,7 @@
                         </ul>
                     </li>
 
-                    <li class="dtv-dropdown nav-dropdown" role="none">
+                    <li class="dtv-dropdown nav-dropdown dtv-nav-item-tertiary" role="none">
                         <button type="button" class="dtv-dropdown-trigger nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
                             <span>Student Journeys</span>
                             <svg class="dtv-dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -558,6 +558,7 @@
                             </svg>
                         </button>
                         <ul class="dtv-dropdown-menu dropdown-menu" role="menu" aria-label="More Resources">
+                            <li role="none" class="dtv-dropdown-item-tertiary dtv-dropdown-item-condensed"><a href="/student-dashboard.html" role="menuitem" style="color: #38bdf8; font-weight: 600;">🚀 Student Journeys</a></li>
                             <li role="none" class="dtv-dropdown-item-condensed"><a href="/parent" role="menuitem" style="color: #a78bfa; font-weight: 600;">👨‍👩‍👧 Parent Portal</a></li>
                             <li role="none" class="dtv-dropdown-item-condensed"><a href="/institutions" role="menuitem" style="color: #60a5fa; font-weight: 700;">🏛️ For Colleges</a></li>
                             <li role="none"><a href="/genesis" role="menuitem" style="color: #f5a94e; font-weight: 600;">🧬 Diagnostic (Genesis™)</a></li>
@@ -1834,20 +1835,28 @@
         </div>
     </div>
 
-    <!-- Hide internal URL previews at bottom left -->
+    <!-- Hide internal URL previews at bottom left while preserving keyboard accessibility -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('a[href^="#"]').forEach(a => {
                 const targetId = a.getAttribute('href').substring(1);
                 a.removeAttribute('href');
+                a.setAttribute('tabindex', '0');
+                a.setAttribute('role', 'link');
                 a.style.cursor = 'pointer';
                 if (targetId) {
-                    a.addEventListener('click', (e) => {
+                    const scrollHandler = (e) => {
                         e.preventDefault();
                         const target = document.getElementById(targetId);
                         if (target) {
                             target.scrollIntoView({ behavior: 'smooth' });
                             history.pushState(null, null, `#${targetId}`);
+                        }
+                    };
+                    a.addEventListener('click', scrollHandler);
+                    a.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            scrollHandler(e);
                         }
                     });
                 }

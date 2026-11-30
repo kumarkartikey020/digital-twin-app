@@ -3804,6 +3804,8 @@ function renderCareers(filter) {
                 if (mob && mob.classList.contains('open')) {
                     togMenu(false);
                 }
+                var panel = document.getElementById('nav-account-panel');
+                if (panel) panel.classList.remove('open');
                 if (typeof hideAccountMenu === 'function') hideAccountMenu();
                 document.querySelectorAll('.dtv-dropdown.open').forEach(function(d) {
                     d.classList.remove('open');
@@ -4301,6 +4303,9 @@ function renderCareers(filter) {
             var panel = document.getElementById('nav-account-panel');
             if (panel) panel.classList.remove('open');
         }
+        window.toggleAccountMenu = toggleAccountMenu;
+        window.hideAccountMenu = hideAccountMenu;
+        window.togMenu = togMenu;
 
         document.addEventListener('click', function(event) {
             var wrap = document.getElementById('nav-account-wrap');

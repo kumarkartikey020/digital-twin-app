@@ -988,7 +988,8 @@ nav.dtv-navbar,
   color: var(--dtv-text-primary, #ffffff);
 }
 
-.dtv-dropdown-item-condensed {
+.dtv-dropdown-item-condensed,
+.dtv-dropdown-item-tertiary {
   display: none;
 }
 
@@ -1258,6 +1259,16 @@ nav.dtv-navbar,
   .dtv-nav-cta-free {
     padding: 0 0.75rem;
     font-size: 0.8rem;
+  }
+}
+
+/* Compact Center Condensation (<= 1180px) */
+@media (max-width: 1180px) {
+  .dtv-nav-item-tertiary {
+    display: none !important;
+  }
+  .dtv-dropdown-item-tertiary {
+    display: block !important;
   }
 }
 
