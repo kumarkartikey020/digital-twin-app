@@ -6,8 +6,9 @@ const ApiError = require('../utils/apiError');
  */
 async function submitInquiry(req, res, next) {
   try {
-    const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip;
-    const userAgent = req.headers['user-agent'] || null;
+    const rawIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip;
+    const clientIp = rawIp ? String(rawIp).split(',')[0].trim().slice(0, 45) : null;
+    const userAgent = req.headers['user-agent'] ? String(req.headers['user-agent']).slice(0, 500) : null;
 
     const result = await institutionalService.submitInquiry(req.body, clientIp, userAgent);
     return res.status(201).json(result);

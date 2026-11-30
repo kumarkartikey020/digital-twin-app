@@ -184,6 +184,8 @@ async function submitInquiry(inquiryData, clientIp = null, userAgent = null) {
   const targetRole = inquiryData.target_role.trim().slice(0, 100);
   const pilotTimeline = inquiryData.pilot_timeline.trim().slice(0, 100);
   const notes = inquiryData.notes ? inquiryData.notes.trim().slice(0, 1000) : null;
+  const safeIp = clientIp ? String(clientIp).split(',')[0].trim().slice(0, 45) : null;
+  const safeUserAgent = userAgent ? String(userAgent).slice(0, 500) : null;
 
   // 24-hour duplicate submission check
   try {
@@ -239,7 +241,7 @@ async function submitInquiry(inquiryData, clientIp = null, userAgent = null) {
       RETURNING *`,
       [
         referenceId, normalizedName, normalizedEmail, normalizedInstitution, normalizedRole,
-        phone, cohortSize, targetRole, pilotTimeline, notes, clientIp, userAgent
+        phone, cohortSize, targetRole, pilotTimeline, notes, safeIp, safeUserAgent
       ]
     );
 
