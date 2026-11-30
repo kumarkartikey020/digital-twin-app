@@ -501,19 +501,16 @@
         <nav id="nav" class="nav-modern dtv-navbar" role="navigation" aria-label="Main Navigation">
             <!-- ZONE 1: BRAND IDENTITY -->
             <div class="dtv-nav-brand logo-modern" onclick="goHome()" role="banner">
-                <img src="/img/dtv-logo.jpg" alt="DTV" fetchpriority="high" width="38" height="38">
-                <div class="logo-text-modern">
-                    <h1>Digital<em>Twin Verse</em> <span
-                            style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">-
-                            AI-Powered Career Guidance &amp; Personalized Learning for Your Future</span></h1>
-                    <div class="logo-sub">by DTV Family</div>
+                <img src="/img/dtv-logo.jpg" alt="Digital Twin Verse Logo" fetchpriority="high" width="38" height="38">
+                <div class="dtv-brand-text logo-text-modern">
+                    <span class="dtv-brand-title">Digital<em>Twin Verse</em></span>
+                    <span class="dtv-brand-tagline logo-sub">by DTV Family</span>
                 </div>
             </div>
 
             <!-- ZONE 2: CENTER NAVIGATION & DROPDOWNS -->
             <div class="dtv-nav-center nav-links-modern" id="nav-center-links">
                 <ul class="dtv-nav-list" role="menubar">
-                    <li role="none"><a href="/genesis" class="dtv-nav-link dtv-nav-link-highlight" role="menuitem">Diagnostic (Genesis™)</a></li>
                     <li role="none"><a href="#intelligence-engine" class="dtv-nav-link" role="menuitem">Intelligence Engine</a></li>
 
                     <li class="dtv-dropdown nav-dropdown" role="none">
@@ -524,6 +521,7 @@
                             </svg>
                         </button>
                         <ul class="dtv-dropdown-menu dropdown-menu" role="menu" aria-label="Student Platform">
+                            <li role="none"><a href="/genesis" role="menuitem" style="color: #38bdf8; font-weight: 700;">🧬 Diagnostic Assessment (Genesis™)</a></li>
                             <li role="none"><a href="/student-dashboard.html" role="menuitem">Student Dashboard</a></li>
                             <li role="none"><a href="/student-dashboard.html#onboarding" role="menuitem">Student Intelligence Profile</a></li>
                             <li role="none"><a href="/student-dashboard.html#skills-section" role="menuitem">Skill Gap Analysis</a></li>
@@ -552,7 +550,7 @@
                     <li role="none" class="dtv-nav-item-secondary"><a href="/parent" class="dtv-nav-link dtv-nav-link-parent" role="menuitem">Parent Portal</a></li>
                     <li role="none" class="dtv-nav-item-secondary"><a href="/institutions" class="dtv-nav-link dtv-nav-link-colleges" role="menuitem">For Colleges</a></li>
 
-                    <li class="dtv-dropdown nav-dropdown" role="none">
+                    <li class="dtv-dropdown nav-dropdown dtv-more-dropdown" role="none">
                         <button type="button" class="dtv-dropdown-trigger nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false" role="menuitem">
                             <span>More</span>
                             <svg class="dtv-dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -562,6 +560,7 @@
                         <ul class="dtv-dropdown-menu dropdown-menu" role="menu" aria-label="More Resources">
                             <li role="none" class="dtv-dropdown-item-condensed"><a href="/parent" role="menuitem" style="color: #a78bfa; font-weight: 600;">👨‍👩‍👧 Parent Portal</a></li>
                             <li role="none" class="dtv-dropdown-item-condensed"><a href="/institutions" role="menuitem" style="color: #60a5fa; font-weight: 700;">🏛️ For Colleges</a></li>
+                            <li role="none"><a href="/genesis" role="menuitem" style="color: #f5a94e; font-weight: 600;">🧬 Diagnostic (Genesis™)</a></li>
                             <li role="none"><a href="#how" data-workspace="public" role="menuitem">How It Works</a></li>
                             <li role="none"><a href="#dashboard" onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);}" role="menuitem">Career Explorer</a></li>
                             <li role="none"><a href="/leaderboard.html" role="menuitem">Weekly Leaderboard</a></li>
@@ -596,7 +595,7 @@
                 <div class="account-menu dtv-account-menu" id="nav-account-wrap">
                     <button type="button" class="account-btn dtv-account-btn" id="nav-account-btn" onclick="toggleAccountMenu(event)" aria-haspopup="true" aria-expanded="false" aria-label="User Account Menu">
                         <span class="account-avatar" id="nav-account-avatar">DT</span>
-                        <span id="nav-account-label" class="dtv-account-label hide-mobile">Account</span>
+                        <span id="nav-account-label" class="dtv-account-label hide-mobile">Sign In</span>
                     </button>
                     <div class="account-panel dtv-account-panel" id="nav-account-panel" role="menu">
                         <div class="acc-item" id="nav-account-link-code"
