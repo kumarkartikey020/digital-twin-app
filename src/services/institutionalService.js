@@ -13,6 +13,39 @@ const memoryStore = {
 let tablesEnsured = false;
 
 /**
+ * Determines whether in-memory store fallback is permitted for database operations.
+ *
+ * ENVIRONMENT POLICY:
+ * - production: Strictly prohibited (returns false). Database operations MUST fail fast
+ *   and propagate genuine errors to prevent split-brain reads, unpersisted data,
+ *   and silent operational failures.
+ * - test: Permitted (returns true). Preserves test harness isolation and allows
+ *   resilience when tests run against mock or partially-initialized schemas.
+ * - development: Strictly prohibited by default (returns false) to ensure local
+ *   developers immediately detect SQL syntax errors, missing columns, or connection
+ *   discrepancies. Explicitly permitted only when ALLOW_DEV_MEMORY_FALLBACK="true"
+ *   is configured in the environment for offline UI prototyping.
+ */
+function isFallbackAllowed() {
+  const env = (process.env.NODE_ENV || 'development').trim().toLowerCase();
+  if (env === 'production') {
+    return false;
+  }
+  if (env === 'test') {
+    return true;
+  }
+  // Development or other environment:
+  return process.env.ALLOW_DEV_MEMORY_FALLBACK === 'true';
+}
+
+/**
+ * Helper for testing: configure tablesEnsured flag
+ */
+function _setTablesEnsured(val) {
+  tablesEnsured = Boolean(val);
+}
+
+/**
  * Auto-bootstrap required institutional pilot tables if they do not exist
  */
 async function ensureInstitutionalTablesExist() {
@@ -20,8 +53,6 @@ async function ensureInstitutionalTablesExist() {
   try {
     if (db && db.query) {
       await db.query(`
-        CREATE EXTENSION IF NOT EXISTS "pgcrypto";
-
         CREATE TABLE IF NOT EXISTS institutional_inquiries (
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
             reference_id VARCHAR(32) UNIQUE NOT NULL,
@@ -69,6 +100,13 @@ async function ensureInstitutionalTablesExist() {
       tablesEnsured = true;
     }
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to auto-ensure institutional tables in database (fail-fast active):', {
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
     logger.warn('Could not auto-ensure institutional tables, falling back to memory store where needed:', { error: err.message });
   }
 }
@@ -166,7 +204,14 @@ async function submitInquiry(inquiryData, clientIp = null, userAgent = null) {
       };
     }
   } catch (err) {
-    // Check memory store for duplicate
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to query inquiries duplicate check in database (fail-fast active):', {
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
+    // Check memory store for duplicate in test/resilience mode
     const memDup = memoryStore.inquiries.find(
       i => i.contact_email === normalizedEmail && (Date.now() - new Date(i.created_at).getTime()) < 86400000
     );
@@ -200,8 +245,7 @@ async function submitInquiry(inquiryData, clientIp = null, userAgent = null) {
 
     logger.info('Institutional pilot inquiry registered', {
       referenceId,
-      institution: normalizedInstitution,
-      email: normalizedEmail
+      institution: normalizedInstitution
     });
 
     return {
@@ -212,6 +256,14 @@ async function submitInquiry(inquiryData, clientIp = null, userAgent = null) {
       estimated_response_time: '1-2 business days'
     };
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Database insert failed for inquiry in database (fail-fast active):', {
+        referenceId,
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
     logger.warn('Database insert failed for inquiry, recording to memory store fallback:', { error: err.message });
     const record = {
       id: crypto.randomUUID(),
@@ -259,6 +311,13 @@ async function listInquiries(limit = 20, offset = 0) {
       total: parseInt(countRes.rows[0].count, 10)
     };
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to list inquiries from database (fail-fast active):', {
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
     return {
       inquiries: memoryStore.inquiries.slice(offset, offset + limit),
       total: memoryStore.inquiries.length
@@ -296,7 +355,16 @@ async function createCohort(organizationId, cohortData, actorUserId) {
 
     return insertRes.rows[0];
   } catch (err) {
-    logger.warn('Failed to insert cohort into DB, using memory fallback:', { error: err.message });
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to insert cohort into database (fail-fast active):', {
+        organizationId,
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
+
+    logger.warn('Failed to insert cohort into DB, using memory fallback (test/dev resilience):', { error: err.message });
     const cohort = {
       id: crypto.randomUUID(),
       organization_id: organizationId,
@@ -330,18 +398,36 @@ async function listCohorts(organizationId) {
       ORDER BY c.created_at DESC
     `;
     const res = await db.query(query, [organizationId]);
-    if (res.rows && res.rows.length > 0) {
-      return res.rows;
+    const dbRows = res.rows || [];
+
+    // In production/fail-fast mode, the database is the single source of truth.
+    // Legitimate empty results ([]), return immediately without touching memoryStore.
+    if (!isFallbackAllowed()) {
+      return dbRows;
     }
-    // Check memory store if DB has no rows (e.g. if created under memory fallback)
+
+    if (dbRows.length > 0) {
+      return dbRows;
+    }
+
+    // In test/resilience mode: check memory store if DB has no rows
     const memCohorts = memoryStore.cohorts
       .filter(c => c.organization_id === organizationId)
       .map(c => {
         const studentCount = memoryStore.cohortStudents.filter(cs => cs.cohort_id === c.id).length;
         return { ...c, enrolled_students_count: studentCount };
       });
-    return memCohorts.length > 0 ? memCohorts : (res.rows || []);
+    return memCohorts.length > 0 ? memCohorts : dbRows;
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to list cohorts from database (fail-fast active):', {
+        organizationId,
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
+
     return memoryStore.cohorts
       .filter(c => c.organization_id === organizationId)
       .map(c => {
@@ -366,11 +452,27 @@ async function getCohortById(organizationId, cohortId) {
       [cohortId, organizationId]
     );
     if (res.rows[0]) return res.rows[0];
+
+    // In production/fail-fast mode, legitimate non-existence in DB returns null (404)
+    if (!isFallbackAllowed()) {
+      return null;
+    }
+
     const found = memoryStore.cohorts.find(c => c.id === cohortId && c.organization_id === organizationId);
     if (!found) return null;
     const studentCount = memoryStore.cohortStudents.filter(cs => cs.cohort_id === cohortId).length;
     return { ...found, enrolled_students_count: studentCount };
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to query cohort by ID from database (fail-fast active):', {
+        organizationId,
+        cohortId,
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
+
     const found = memoryStore.cohorts.find(c => c.id === cohortId && c.organization_id === organizationId);
     if (!found) return null;
     const studentCount = memoryStore.cohortStudents.filter(cs => cs.cohort_id === cohortId).length;
@@ -399,6 +501,16 @@ async function enrollStudentToCohort(organizationId, cohortId, userId, rollNumbe
     );
     return res.rows[0];
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to enroll student into cohort in database (fail-fast active):', {
+        organizationId,
+        cohortId,
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
+
     const existing = memoryStore.cohortStudents.find(cs => cs.cohort_id === cohortId && cs.user_id === userId);
     if (existing) return existing;
     const record = {
@@ -508,6 +620,15 @@ async function getCohortReadinessReport(organizationId, cohortId) {
     verifiedTasksCompleted = taskRes.rows[0] ? taskRes.rows[0].count : 0;
 
   } catch (err) {
+    if (!isFallbackAllowed()) {
+      logger.error('Failed to aggregate DB cohort readiness report in database (fail-fast active):', {
+        organizationId,
+        cohortId,
+        error: err.message,
+        code: err.code
+      });
+      throw err;
+    }
     logger.warn('Failed to aggregate DB cohort readiness report, returning default baseline:', { error: err.message });
   }
 
@@ -550,5 +671,7 @@ module.exports = {
   enrollStudentToCohort,
   getCohortReadinessReport,
   memoryStore,
-  ensureInstitutionalTablesExist
+  ensureInstitutionalTablesExist,
+  isFallbackAllowed,
+  _setTablesEnsured
 };
