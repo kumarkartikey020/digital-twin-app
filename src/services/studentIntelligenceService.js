@@ -131,6 +131,10 @@ async function getHolisticStudentProfile(userId) {
 
   return {
     hasProfile: true,
+    hasSufficientEvidence: skills.length > 0 || activityStats.count > 0,
+    evidenceNotice: (skills.length === 0 && activityStats.count === 0) 
+      ? 'Not enough information yet. Complete an assessment or learning activity to build your profile.' 
+      : null,
     user: {
       id: profile.user_id,
       name: profile.name,
@@ -312,12 +316,19 @@ async function evaluateSkillGaps(userId, options = {}) {
 
     gaps.push({
       skill_name: targetSkill,
+      current_level: currentProf,
       current_proficiency: currentProf,
+      target_level: targetProf,
       target_proficiency: targetProf,
       provenance_type: prov,
       priority,
       status,
+      skill_gap: status === 'closed' ? 'None (Skill Demonstrated)' : (status === 'in_progress' ? 'Moderate Gap (Practice Required)' : 'High Gap (Unlearned)'),
       identified_reason: reason,
+      explanation: reason,
+      evidence: existing ? (existing.evidence_reference || { provenance: prov }) : { message: 'No evidence logged yet' },
+      recommended_action: recommendedActivity.title,
+      benchmark_source: 'Estimated Learning Recommendation',
       recommendedActivity
     });
   }

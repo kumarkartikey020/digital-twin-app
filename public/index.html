@@ -12,7 +12,7 @@
 
         gtag('config', 'G-G79C8YZYXF');
     </script>
-    <script src="/dist/analytics.d7758758.js?v=5025575e6af9d709"></script>
+    <script src="/dist/analytics.d7758758.js?v=e20463639a1d02dd"></script>
     <meta name="google-site-verification" content="JqI4ie5AN2FqEf6IiFaV1aagZj-uKcFR91x1r8khGCw">
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <meta name="msvalidate.01" content="BING_VERIFICATION_CODE_HERE">
@@ -116,12 +116,12 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="preload" href="/dist/main.04ec0bdd.css?v=5025575e6af9d709" as="style">
+    <link rel="preload" href="/dist/main.04ec0bdd.css?v=e20463639a1d02dd" as="style">
 
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/dist/main.04ec0bdd.css?v=5025575e6af9d709">
+    <link rel="stylesheet" href="/dist/main.04ec0bdd.css?v=e20463639a1d02dd">
     <link rel="stylesheet" href="/css/premium-theme.css?v=dark-fix2">
     <link rel="stylesheet" href="/css/dtv-design-system.css?v=saas-2.2">
     <link rel="stylesheet" href="/css/dtv-homepage-intelligence.css?v=p2-live">
@@ -567,7 +567,6 @@
                             <li role="none"><a href="/leaderboard.html" role="menuitem">Weekly Leaderboard</a></li>
                             <li role="none"><a href="/blog" role="menuitem">Blog &amp; Resources</a></li>
                             <li role="none"><a href="/organization" role="menuitem">Organization Workspace</a></li>
-                            <li role="none"><a href="#rev" data-workspace="public" role="menuitem">Reviews</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -699,232 +698,6 @@
     <div id="page-auth" class="page" style="display: none; padding: 0; margin: 0; background-color: #FAFAFA;">
         <iframe src="/login.html"
             style="width: 100%; height: 100vh; min-height: 100dvh; border: none; display: block;"></iframe>
-    </div>
-
-    <!-- RAZORPAY SECURE PAYMENT PORTAL MODAL -->
-    <div id="rzp-payment-modal" class="wa-redirect-ov"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow-y: auto; padding: 3rem 1rem; justify-content: center; align-items: flex-start; z-index: 9999999; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(5, 7, 12, 0.85);">
-        <div class="mod-wrap"
-            style="margin: auto; max-width: 450px; width: 100%; text-align: center; padding: 2.5rem; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(232, 140, 42, 0.4); ; border-radius: 24px; backdrop-filter: blur(20px);">
-            <div
-                style="width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, #f5a94e, #e88c2a); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.5rem; ;">
-                <i class="ph-fill dtv-icon ph-diamond"></i>
-            </div>
-            <h2 style="color: var(--wh); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem;"
-                id="rzp-plan-title">Secure Payment Gateway</h2>
-            <p style="color: var(--mu); font-size: 1rem; margin-bottom: 1rem;" id="rzp-plan-desc">Click the secure
-                Razorpay button below to complete your payment via UPI, QR Code Scanner, or Card.</p>
-
-            <div class="checkbox-group"
-                style="text-align: left; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 10px;">
-                <label
-                    style="font-size: 0.95rem; color:#3f3f46; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: rgba(15, 23, 42, 0.05); padding: 1rem; border-radius: 8px; border: 1px solid rgba(15, 23, 42, 0.1);">
-                    <input type="checkbox" id="chkTerms" class="consent-cb"
-                        style="margin-top: 4px; width: 16px; height: 16px;">
-                    <span>I agree to the <a href="/terms.html" target="_blank"
-                            style="color: #60a5fa; text-decoration: underline;">Terms of Service</a>, <a
-                            href="/privacy.html" target="_blank"
-                            style="color: #60a5fa; text-decoration: underline;">Privacy Policy</a>, and Cancellation &
-                        Refund Policy.</span>
-                </label>
-            </div>
-
-            <button id="unlockPayBtn" type="button" class="tool-btn" disabled=""
-                style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color:#09090b; width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; border: none; cursor: not-allowed; opacity: 0.5; margin-bottom: 1.5rem; transition: 0.3s;">Proceed
-                to Payment</button>
-
-            <!-- RAZORPAY BUTTONS (HIDDEN INITIALLY) -->
-            <div id="razorpay-buttons-wrapper"
-                style="display: none; background: rgba(15, 23, 42, 0.05); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(15, 23, 42, 0.1); justify-content: center; align-items: center; min-height: 80px; margin-bottom: 1.5rem;">
-                <!-- 1 MONTH PLAN BUTTON -->
-                <div id="rzp-container-1m" style="display: none; width: 100%;">
-                    <form id="rzp-custom-form-1m">
-                        <!-- Script injected dynamically by app.js -->
-                    </form>
-                </div>
-                <!-- 6 MONTHS PLAN BUTTON -->
-                <div id="rzp-container-6m" style="display: none; width: 100%;">
-                    <form id="rzp-custom-form-6m">
-                        <!-- Script injected dynamically by app.js -->
-                    </form>
-                </div>
-                <!-- 12 MONTHS PLAN BUTTON -->
-                <div id="rzp-container-12m" style="display: none; width: 100%;">
-                    <form id="rzp-custom-form-12m">
-                        <!-- Script injected dynamically by app.js -->
-                    </form>
-                </div>
-            </div>
-
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    const chkTerms = document.getElementById('chkTerms');
-                    const unlockPayBtn = document.getElementById('unlockPayBtn');
-                    const razorpayWrapper = document.getElementById('razorpay-buttons-wrapper');
-                    const checkboxGroup = document.querySelector('.checkbox-group');
-
-                    if (!chkTerms || !unlockPayBtn) return;
-
-                    const checkFormValidity = () => {
-                        if (chkTerms.checked) {
-                            unlockPayBtn.disabled = false;
-                            unlockPayBtn.style.cursor = 'pointer';
-                            unlockPayBtn.style.opacity = '1';
-                        } else {
-                            unlockPayBtn.disabled = true;
-                            unlockPayBtn.style.cursor = 'not-allowed';
-                            unlockPayBtn.style.opacity = '0.5';
-                        }
-                    };
-
-                    chkTerms.addEventListener('change', checkFormValidity);
-
-                    unlockPayBtn.addEventListener('click', async () => {
-                        const consentPayload = {
-                            userId: (window.APP_DATA && window.APP_DATA.userData && window.APP_DATA.userData.id) ? window.APP_DATA.userData.id : "unknown",
-                            termsVersion: "v2.0",
-                            timestamp: new Date().toISOString(),
-                            userAgent: navigator.userAgent,
-                            consents: {
-                                refundPolicyAccepted: true,
-                                disputePolicyAccepted: true,
-                                ageAndParentalConsent: true,
-                                fraudLoggingAccepted: true
-                            }
-                        };
-
-                        try {
-                            // Don't await strictly to prevent UX blocking, but fire the request
-                            const token = localStorage.getItem('token');
-                            const headers = { 'Content-Type': 'application/json' };
-                            if (token) headers['Authorization'] = 'Bearer ' + token;
-
-                            fetch('/api/v1/payments/consent', {
-                                method: 'POST',
-                                headers: headers,
-                                body: JSON.stringify(consentPayload)
-                            }).catch(e => console.error("Consent log failed:", e));
-                        } catch (e) {
-                            console.error("Consent payload error", e);
-                        }
-
-                        // Hide consent UI, show Razorpay buttons
-                        unlockPayBtn.style.display = 'none';
-                        checkboxGroup.style.display = 'none';
-
-                        razorpayWrapper.style.display = 'flex';
-                    });
-                });
-            </script>
-
-            <div
-                style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 1.2rem; border-radius: 16px; text-align: left; margin-bottom: 1.5rem;">
-                <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                    <span style="font-size: 1.3rem; margin-right: 0.5rem;">⚠️</span>
-                    <strong style="color: #fca5a5; font-size: 1rem;">Important UPI Payment Notice</strong>
-                </div>
-                <p style="color: var(--wh2); font-size: 0.9rem; line-height: 1.4; margin-bottom: 0.8rem;">
-                    If clicking <strong>PhonePe / GPay / Paytm</strong> inside Razorpay shows <em>"Confirming
-                        Payment..."</em> without automatically opening your UPI app, your browser/webview is blocking
-                    external app popups.
-                </p>
-                <p style="color: var(--wh2); font-size: 0.9rem; line-height: 1.4;">
-                    <strong><i class="ph-fill dtv-icon ph-hand-pointing"></i> Guaranteed Fix:</strong> When Razorpay
-                    opens, choose <strong>"Show All Options" → "QR Code" / "UPI ID"</strong> to scan/pay directly. If
-                    automatic activation fails after payment, click <strong>"✅ Having trouble? Upload Payment
-                        Proof"</strong> below!
-                </p>
-            </div>
-
-            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(15, 23, 42, 0.1);">
-                <p style="color: var(--wh2); font-size: 0.95rem; margin-bottom: 1rem;">Already completed your payment?
-                    Upload your receipt to instantly update your plan tracker &amp; access expiry.</p>
-                <button type="button" class="tool-btn"
-                    style="background: linear-gradient(135deg, #10b981, #059669); border: none; color: var(--wh); width: 100%; padding: 1rem; border-radius: 14px; font-weight: 700; cursor: pointer; ; margin-bottom: 1rem; font-size: 1rem;"
-                    onclick="openPaymentProofModal();">✅ Having trouble? Upload Payment Proof</button>
-            </div>
-
-            <button type="button" class="tool-btn"
-                style="background: rgba(15, 23, 42, 0.1); border: 1px solid rgba(15, 23, 42, 0.1); color: var(--wh); padding: 0.8rem 2rem; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;"
-                onclick="document.getElementById('rzp-payment-modal').style.display='none';">Cancel</button>
-        </div>
-    </div>
-
-    <!-- PAYMENT PROOF UPLOAD MODAL -->
-    <div id="payment-proof-modal" class="wa-redirect-ov"
-        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow-y: auto; padding: 3rem 1rem; justify-content: center; align-items: center; z-index: 9999999; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(5, 7, 12, 0.85);">
-        <div class="mod-wrap"
-            style="max-width: 500px; width: 100%; text-align: left; padding: 2.5rem; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(16, 185, 129, 0.4); ; border-radius: 24px; backdrop-filter: blur(20px);">
-            <div
-                style="width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, #10b981, #059669); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.5rem; ; text-align: center;">
-                <i class="ph-fill dtv-icon ph-shield-check"></i>️
-            </div>
-            <h2
-                style="color: var(--wh); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; text-align: center;">
-                Verify Payment Proof</h2>
-            <p style="color: var(--mu); font-size: 0.95rem; margin-bottom: 2rem; text-align: center;">Securely upload
-                your payment screenshot/PDF along with your details. Our backend will instantly verify and update your
-                plan expiry tracker.</p>
-
-            <form id="proof-upload-form" onsubmit="submitPaymentProof(event)">
-                <div style="margin-bottom: 1.5rem;">
-                    <label
-                        style="display: block; color: var(--wh2); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Full
-                        Name *</label>
-                    <input type="text" id="proof-name" required="" placeholder="Enter your full name"
-                        style="width: 100%; padding: 0.9rem 1.2rem; background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 12px; color: var(--wh); font-size: 1rem; outline: none;">
-                </div>
-
-                <div style="margin-bottom: 1.5rem;">
-                    <label
-                        style="display: block; color: var(--wh2); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Mobile
-                        Number *</label>
-                    <input type="tel" id="proof-mobile" required="" placeholder="Enter your mobile number"
-                        style="width: 100%; padding: 0.9rem 1.2rem; background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 12px; color: var(--wh); font-size: 1rem; outline: none;">
-                </div>
-
-                <div style="margin-bottom: 1.5rem;">
-                    <label
-                        style="display: block; color: var(--wh2); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Select
-                        Plan Duration *</label>
-                    <select id="proof-plan" required=""
-                        style="width: 100%; padding: 0.9rem 1.2rem; background: rgba(15, 23, 42, 1); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 12px; color: var(--wh); font-size: 1rem; outline: none;">
-                        <option value="1m">Starter Plan (1 Month)</option>
-                        <option value="6m">Most Popular Plan (6 Months)</option>
-                        <option value="12m">Best Value Plan (12 Months)</option>
-                    </select>
-                </div>
-
-                <div style="margin-bottom: 1.5rem;">
-                    <label
-                        style="display: block; color: var(--wh2); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Transaction
-                        ID / Reference No. *</label>
-                    <input type="text" id="proof-ref" required="" placeholder="UPI Ref / Transaction ID"
-                        style="width: 100%; padding: 0.9rem 1.2rem; background: rgba(15, 23, 42, 0.05); border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 12px; color: var(--wh); font-size: 1rem; outline: none;">
-                </div>
-
-                <div style="margin-bottom: 2rem;">
-                    <label
-                        style="display: block; color: var(--wh2); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Payment
-                        Proof (Screenshot or PDF) *</label>
-                    <input type="file" id="proof-file" required="" accept="image/*,.pdf"
-                        style="width: 100%; padding: 0.8rem; background: rgba(15, 23, 42, 0.05); border: 1px dashed rgba(16, 185, 129, 0.4); border-radius: 12px; color: var(--wh); font-size: 0.95rem; outline: none; cursor: pointer;">
-                </div>
-
-                <div id="proof-err"
-                    style="display: none; color: #ef4444; margin-bottom: 1.5rem; font-size: 0.9rem; text-align: center; background: rgba(239,68,68,0.1); padding: 0.8rem; border-radius: 12px;">
-                </div>
-
-                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                    <button type="button" class="tool-btn"
-                        style="background: rgba(15, 23, 42, 0.1); border: 1px solid rgba(15, 23, 42, 0.1); color: var(--wh); padding: 0.8rem 2rem; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;"
-                        onclick="document.getElementById('payment-proof-modal').style.display='none';">Cancel</button>
-                    <button type="submit" id="proof-submit-btn" class="tool-btn"
-                        style="background: linear-gradient(135deg, #10b981, #059669); border: none; color: var(--wh); padding: 0.8rem 2.5rem; border-radius: 12px; font-weight: 700; cursor: pointer; ; transition: all 0.3s ease;">Submit
-                        Verification →</button>
-                </div>
-            </form>
-        </div>
     </div>
 
     <!-- FLOATING AI BUTTON -->
@@ -1920,9 +1693,9 @@
 
 
 
-    <script defer="" src="/dist/careers.e4a25189.js?v=5025575e6af9d709"></script>
-    <script defer="" src="/dist/app.2eb6d3ec.js?v=5025575e6af9d709"></script>
-    <script defer="" src="/dist/ux-engine.f675feed.js?v=5025575e6af9d709"></script>
+    <script defer="" src="/dist/careers.e4a25189.js?v=e20463639a1d02dd"></script>
+    <script defer="" src="/dist/app.dd86b3a2.js?v=e20463639a1d02dd"></script>
+    <script defer="" src="/dist/ux-engine.f675feed.js?v=e20463639a1d02dd"></script>
 
 
     <!-- PROBLEM INSIGHT MODAL -->

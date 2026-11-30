@@ -2,6 +2,9 @@ const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/apiError');
 const studentIntelligenceModel = require('../models/studentIntelligenceModel');
 const studentIntelligenceService = require('../services/studentIntelligenceService');
+const learningRoadmapModel = require('../models/learningRoadmapModel');
+const roadmapAiEngine = require('../services/roadmapAiEngine');
+const logger = require('../config/logger');
 
 /**
  * GET /api/v1/student/profile
@@ -60,6 +63,31 @@ const saveOnboarding = asyncHandler(async function(req, res) {
   });
 
   const fullProfile = await studentIntelligenceModel.getProfileByUserId(userId);
+
+  // Synthesize and activate initial 6-month developmental roadmap if none exists
+  try {
+    const existingRoadmap = await learningRoadmapModel.getActiveRoadmap(userId);
+    if (!existingRoadmap) {
+      const segment = fullProfile.student_segment || 'school';
+      const existingSkills = fullProfile.skills || [];
+      const skillGaps = learningRoadmapModel.analyzeSkillGaps(segment, existingSkills, []);
+      const goalsPayload = {
+        primaryGoal: fullProfile.target_career_path,
+        targetCareerPath: fullProfile.target_career_path,
+        academicObjectives: [fullProfile.stream_or_focus]
+      };
+      const roadmapData = await roadmapAiEngine.generateAdaptiveRoadmap(
+        segment,
+        fullProfile,
+        goalsPayload,
+        skillGaps,
+        { useAi: false }
+      );
+      await learningRoadmapModel.saveRoadmap(userId, roadmapData, skillGaps);
+    }
+  } catch (rmErr) {
+    logger.warn('Non-blocking onboarding roadmap initialization notice:', rmErr.message);
+  }
 
   res.status(201).json({
     success: true,
@@ -132,7 +160,9 @@ const getRecommendations = asyncHandler(async function(req, res) {
 const getActivities = asyncHandler(async function(req, res) {
   const userId = req.user.id;
   const profile = await studentIntelligenceModel.getProfileByUserId(userId);
-  const segment = profile ? profile.student_segment : (req.query.segment || 'school');
+  const segment = (req.query.segment && ['junior', 'school', 'career', 'professional'].includes(req.query.segment)) 
+    ? req.query.segment 
+    : (profile ? profile.student_segment : 'school');
 
   const activities = await studentIntelligenceModel.getSegmentActivities(segment, userId);
   res.json({

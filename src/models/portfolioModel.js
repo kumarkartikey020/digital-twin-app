@@ -491,7 +491,7 @@ async function createProject(studentId, {
     await db.query(`UPDATE student_portfolios SET featured_project_id = $1 WHERE user_id = $2`, [project.id, studentId]);
   }
 
-  // Promote project technologies to PROJECT_VERIFIED skills in student intelligence profile
+  // Register project technologies in student intelligence profile (unverified / self-documented until partner review)
   try {
     const profileRes = await db.query('SELECT id FROM student_intelligence_profiles WHERE user_id = $1', [studentId]);
     if (profileRes.rows.length > 0) {
@@ -502,19 +502,21 @@ async function createProject(studentId, {
         if (!cleanTech) continue;
         await db.query(
           `INSERT INTO student_profile_skills (profile_id, skill_name, proficiency_level, category, verified, provenance_type, evidence_reference)
-           VALUES ($1, $2, 'intermediate', 'technical', true, 'PROJECT_VERIFIED', $3)
+           VALUES ($1, $2, 'intermediate', 'technical', false, 'SELF_DECLARED', $3)
            ON CONFLICT (profile_id, skill_name) 
            DO UPDATE SET 
-             provenance_type = CASE WHEN student_profile_skills.provenance_type = 'ASSESSMENT_VERIFIED' THEN 'ASSESSMENT_VERIFIED' ELSE 'PROJECT_VERIFIED' END,
-             verified = true,
-             evidence_reference = $3,
+             evidence_reference = CASE 
+               WHEN student_profile_skills.provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED', 'ACTIVITY_BASED') 
+               THEN student_profile_skills.evidence_reference 
+               ELSE $3 
+             END,
              updated_at = now()`,
-          [profileId, cleanTech, JSON.stringify({ project_id: project.id, title: project.title })]
+          [profileId, cleanTech, JSON.stringify({ project_id: project.id, title: project.title, status: 'Self-Documented (Pending Review)' })]
         );
       }
     }
   } catch (err) {
-    // Non-blocking skill promotion
+    // Non-blocking skill registration
   }
 
   // Trigger achievement evaluation
@@ -667,7 +669,7 @@ async function verifyProjectByOrg(projectId, organizationId) {
   }
   const project = result.rows[0];
 
-  // Promote verified project technologies to ASSESSMENT_VERIFIED
+  // Promote verified project technologies to PROJECT_VERIFIED
   try {
     const profileRes = await db.query('SELECT id FROM student_intelligence_profiles WHERE user_id = $1', [project.student_id]);
     if (profileRes.rows.length > 0) {
@@ -676,14 +678,22 @@ async function verifyProjectByOrg(projectId, organizationId) {
       for (const tech of techList) {
         const cleanTech = String(tech).trim();
         if (!cleanTech) continue;
+        const evRef = JSON.stringify({
+          project_id: project.id,
+          project_title: project.title,
+          org_verified_by: organizationId,
+          verified_at: new Date().toISOString()
+        });
         await db.query(
-          `UPDATE student_profile_skills 
-           SET provenance_type = 'ASSESSMENT_VERIFIED',
-               verified = true,
-               evidence_reference = jsonb_set(COALESCE(evidence_reference, '{}'::jsonb), '{org_verified_by}', $1::jsonb),
-               updated_at = now()
-           WHERE profile_id = $2 AND LOWER(skill_name) = LOWER($3)`,
-          [JSON.stringify(organizationId), profileId, cleanTech]
+          `INSERT INTO student_profile_skills (profile_id, skill_name, proficiency_level, category, provenance_type, verified, evidence_reference, updated_at)
+           VALUES ($1, $2, 'intermediate', 'project', 'PROJECT_VERIFIED', true, $3, now())
+           ON CONFLICT (profile_id, skill_name) 
+           DO UPDATE SET 
+             provenance_type = 'PROJECT_VERIFIED',
+             verified = true,
+             evidence_reference = EXCLUDED.evidence_reference,
+             updated_at = now()`,
+          [profileId, cleanTech, evRef]
         );
       }
     }

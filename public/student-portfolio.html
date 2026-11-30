@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/premium-theme.css">
-    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=5025575e6af9d709">
+    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=e20463639a1d02dd">
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.min.js"></script>
-    <script src="/dist/dtv-student-core.26c62a3e.js?v=5025575e6af9d709"></script>
+    <script src="/dist/dtv-student-core.3f399f06.js?v=e20463639a1d02dd"></script>
     <style>
         :root {
             --bg-dark: #f8fafc;
@@ -1291,7 +1291,11 @@
                             <div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:6px; padding:0.35rem 0.65rem; font-size:0.75rem; color:#6ee7b7; display:inline-flex; align-items:center; gap:0.35rem;">
                                 <i class="ph-bold ph-seal-check"></i> Endorsed by ${escapeHtml(p.verified_by_org_name)}
                             </div>
-                        ` : ''}
+                        ` : `
+                            <div style="background:rgba(148,163,184,0.1); border:1px solid rgba(148,163,184,0.2); border-radius:6px; padding:0.35rem 0.65rem; font-size:0.75rem; color:#94a3b8; display:inline-flex; align-items:center; gap:0.35rem;">
+                                <i class="ph ph-file-code"></i> Self-Documented (Pending Review)
+                            </div>
+                        `}
 
                         <div class="project-links">
                             ${p.github_repo_url ? `<a href="${escapeHtml(p.github_repo_url)}" target="_blank"><i class="ph ph-github-logo"></i> Code</a>` : ''}
@@ -1305,7 +1309,7 @@
         function renderSkills(skills, interests) {
             var sc = document.getElementById('skills-cloud');
             if (skills.length === 0) {
-                sc.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">No skills registered. Complete curriculum quests to verify your proficiencies.</p>';
+                sc.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;"><i class="ph ph-info"></i> Not enough information yet. Complete an assessment or learning activity to build your profile.</p>';
             } else {
                 sc.innerHTML = skills.map(function(s) {
                     var lvlColor = s.proficiency_level === 'advanced' ? '#15803d' : (s.proficiency_level === 'intermediate' ? '#ea580c' : '#475569');

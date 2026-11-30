@@ -4567,215 +4567,31 @@ function renderCareers(filter) {
         }
 
         function initiateNativeCheckout(planId, btnElem, fallbackLinkId) {
-            btnElem.disabled = true;
-            var originalText = btnElem.innerHTML;
-            btnElem.innerHTML = '<span class="loading-spinner" style="display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,0.3);border-radius:50%;border-top-color:#fff;animation:spin 1s ease-in-out infinite;"></span> Processing...';
-            
-            var headers = { 'Content-Type': 'application/json' };
-            if (APP_DATA && APP_DATA.userData && APP_DATA.userData.token) {
-                headers['Authorization'] = 'Bearer ' + APP_DATA.userData.token;
+            if (typeof showToast === 'function') {
+                showToast('🎉', 'Digital Twin Verse is 100% Free Forever! All features are unlocked.');
             }
-
-            fetch('/api/v1/payment/create', {
-                method: 'POST',
-                headers: headers,
-                body: JSON.stringify({ plan: planId })
-            })
-            .then(res => {
-                if (res.status === 401) {
-                    if (APP_DATA && APP_DATA.userData) {
-                        APP_DATA.userData.token = null;
-                    }
-                    localStorage.removeItem('dt_user');
-                    sessionStorage.removeItem('dt_appdata_v3');
-                    if(typeof setLoggedIn === 'function') setLoggedIn(false);
-                    if(typeof showToast === 'function') showToast('❌', 'Please sign in to continue.');
-                    setTimeout(() => window.location.href = '/login.html', 1500);
-                    throw new Error('Unauthorized');
-                }
-                if (!res.ok) {
-                    throw new Error('Server returned ' + res.status);
-                }
-                return res.json();
-            })
-            .then(data => {
-                btnElem.disabled = false;
-                btnElem.innerHTML = originalText;
-                
-                if (!data.success || !data.order_id) {
-                    if(typeof showToast === 'function') {
-                        showToast('⚠️', 'Payment system is currently initializing. Please try again in a moment.');
-                    } else {
-                        alert('Payment system is currently initializing. Please try again in a moment.');
-                    }
-                    return;
-                }
-
-                var options = {
-                    "key": data.key_id,
-                    "amount": data.amount,
-                    "currency": data.currency,
-                    "name": "Digital Twin Verse",
-                    "description": "Premium Subscription",
-                    "order_id": data.order_id,
-                    "handler": function (response) {
-                        verifyNativePayment(response.razorpay_payment_id, response.razorpay_order_id, response.razorpay_signature);
-                    },
-                    "prefill": {
-                        "name": APP_DATA.userData ? APP_DATA.userData.name : "",
-                        "email": APP_DATA.userData ? APP_DATA.userData.email : "",
-                        "contact": APP_DATA.userData ? APP_DATA.userData.phone : ""
-                    },
-                    "theme": { "color": "#2a7de1" }
-                };
-                var rzp1 = new Razorpay(options);
-                rzp1.on('payment.failed', function (response){
-                    if(typeof showToast === 'function') showToast('⚠️', 'Payment failed. ' + response.error.description);
-                });
-
-                if (window.DtvAnalytics) {
-                    window.DtvAnalytics.track(window.DtvAnalytics.EVENTS.CHECKOUT_INITIATED, {
-                        plan: plan,
-                        amount: data.amount,
-                        currency: data.currency
-                    });
-                }
-                rzp1.open();
-            })
-            .catch(err => {
-                if (err.message === 'Unauthorized') return; // Do not fallback, wait for login redirect
-                
-                btnElem.disabled = false;
-                btnElem.innerHTML = originalText;
-                if(typeof showToast === 'function') {
-                    showToast('⏳', 'Secure server is waking up. Please click Subscribe again in 10 seconds.');
-                } else {
-                    alert('Secure server is waking up. Please click Subscribe again in 10 seconds.');
-                }
-            });
+            setTimeout(function() {
+                window.location.href = '/student-dashboard.html';
+            }, 600);
         }
 
         function verifyNativePayment(payment_id, order_id, signature) {
-            showToast('🔄', 'Verifying payment securely...');
-            var headers = { 'Content-Type': 'application/json' };
-            if (APP_DATA && APP_DATA.userData && APP_DATA.userData.token) {
-                headers['Authorization'] = 'Bearer ' + APP_DATA.userData.token;
+            if (typeof showToast === 'function') {
+                showToast('🎉', 'Digital Twin Verse is 100% Free Forever! All features are unlocked.');
             }
-            
-            fetch('/api/v1/payment/verify', {
-                method: 'POST',
-                headers: headers,
-                body: JSON.stringify({
-                    razorpay_payment_id: payment_id,
-                    razorpay_order_id: order_id,
-                    razorpay_signature: signature
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if(data.success) {
-                    if (window.DtvAnalytics) {
-                        window.DtvAnalytics.track(window.DtvAnalytics.EVENTS.PAYMENT_CONVERTED, {
-                            order_id: order_id
-                        });
-                    }
-                    showToast('✅', 'Payment successful! Premium Unlocked.');
-                    if (APP_DATA && APP_DATA.userData) {
-                        APP_DATA.userData.subscriptionExpiresAt = data.subscriptionExpiresAt;
-                        try {
-                            localStorage.setItem('dt_user', JSON.stringify(APP_DATA.userData));
-                        } catch(e) {}
-                        if (typeof syncData === 'function') syncData();
-                        updateSubscriptionTracker();
-                    }
-                    var modal = document.getElementById('rzp-payment-modal');
-                    if (modal) modal.style.display = 'none';
-                } else {
-                    showToast('❌', data.message || 'Payment verification failed.');
-                }
-            })
-            .catch(err => {
-                showToast('❌', 'Network error during verification.');
-            });
         }
 
         function openPaymentProofModal() {
-            var rzpModal = document.getElementById('rzp-payment-modal');
-            if (rzpModal) rzpModal.style.display = 'none';
-
-            var proofModal = document.getElementById('payment-proof-modal');
-            if (proofModal) proofModal.style.display = 'flex';
-
-            // Auto-fill user name if available
-            var proofName = document.getElementById('proof-name');
-            if (proofName && APP_DATA && APP_DATA.userData && APP_DATA.userData.name) {
-                proofName.value = APP_DATA.userData.name;
+            if (typeof showToast === 'function') {
+                showToast('🎉', 'Digital Twin Verse is 100% Free Forever! No payment required.');
             }
         }
 
         function submitPaymentProof(event) {
-            event.preventDefault();
-            var errElem = document.getElementById('proof-err');
-            if (errElem) errElem.style.display = 'none';
-
-            var btn = document.getElementById('proof-submit-btn');
-            if (btn) { btn.disabled = true; btn.textContent = 'Verifying...'; }
-
-            var name = document.getElementById('proof-name') ? document.getElementById('proof-name').value : '';
-            var mobile = document.getElementById('proof-mobile') ? document.getElementById('proof-mobile').value : '';
-            var plan = document.getElementById('proof-plan') ? document.getElementById('proof-plan').value : '1m';
-            var ref = document.getElementById('proof-ref') ? document.getElementById('proof-ref').value : '';
-            var fileInput = document.getElementById('proof-file');
-            var file = (fileInput && fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
-
-            if (!file) {
-                if (errElem) { errElem.textContent = 'Please select a valid payment screenshot or PDF file.'; errElem.style.display = 'block'; }
-                if (btn) { btn.disabled = false; btn.textContent = 'Submit Verification →'; }
-                return;
+            if (event && event.preventDefault) event.preventDefault();
+            if (typeof showToast === 'function') {
+                showToast('🎉', 'Digital Twin Verse is 100% Free Forever! All features are unlocked.');
             }
-
-            var formData = new FormData();
-            formData.append('name', name);
-            formData.append('mobile_number', mobile);
-            formData.append('plan_duration', plan);
-            formData.append('reference_id', ref);
-            formData.append('proof_file', file);
-
-            var headers = {};
-            if (APP_DATA && APP_DATA.userData && APP_DATA.userData.token) {
-                headers['Authorization'] = 'Bearer ' + APP_DATA.userData.token;
-            }
-
-            fetch('/api/v1/payment/verify-proof', {
-                method: 'POST',
-                headers: headers,
-                body: formData
-            }).then(function(res) {
-                return res.json();
-            }).then(function(data) {
-                if (btn) { btn.disabled = false; btn.textContent = 'Submit Verification →'; }
-                if (data.success) {
-                    showToast('✅', data.message || 'Payment verified! Premium unlocked.');
-                    if (APP_DATA && APP_DATA.userData) {
-                        APP_DATA.userData.loggedIn = true;
-                        APP_DATA.userData.name = name || APP_DATA.userData.name || 'Student';
-                        APP_DATA.userData.phone = mobile || APP_DATA.userData.phone || '';
-                        APP_DATA.userData.subscriptionExpiresAt = data.subscriptionExpiresAt;
-                        try {
-                            localStorage.setItem('dt_user', JSON.stringify(APP_DATA.userData));
-                        } catch(e) {}
-                        if (typeof syncData === 'function') syncData();
-                    }
-                    updateSubscriptionTracker();
-                    var modal = document.getElementById('payment-proof-modal');
-                    if (modal) modal.style.display = 'none';
-                } else {
-                    if (errElem) { errElem.textContent = data.message || 'Error verifying payment proof.'; errElem.style.display = 'block'; }
-                }
-            }).catch(function(err) {
-                if (btn) { btn.disabled = false; btn.textContent = 'Submit Verification →'; }
-                if (errElem) { errElem.textContent = 'Network error during verification. Please try again.'; errElem.style.display = 'block'; }
-            });
         }
 
         function openSignupPage() {

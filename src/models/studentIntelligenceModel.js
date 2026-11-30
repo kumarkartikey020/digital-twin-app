@@ -63,6 +63,35 @@ const SEGMENT_META = {
   }
 };
 
+const ACTIVITY_SKILL_MAP = {
+  // Junior (Classes 5-8)
+  jun_scratch_story: { skill_name: 'Block Coding & Logic', category: 'software', level: 'intermediate' },
+  jun_solar_sim: { skill_name: 'Physics Simulation', category: 'science', level: 'beginner' },
+  jun_eco_detective: { skill_name: 'Environmental Analysis', category: 'science', level: 'beginner' },
+  jun_logic_puzzles: { skill_name: 'Deductive Logic & Patterns', category: 'math', level: 'intermediate' },
+  // School (Classes 9-10)
+  sch_stream_matrix: { skill_name: 'Aptitude & Stream Planning', category: 'strategy', level: 'intermediate' },
+  sch_python_basics: { skill_name: 'Python Programming', category: 'software', level: 'intermediate' },
+  sch_board_balance: { skill_name: 'Academic Time Management', category: 'strategy', level: 'intermediate' },
+  sch_data_science_intro: { skill_name: 'Data Analytics & Visualization', category: 'data', level: 'intermediate' },
+  // Career (Classes 11-12)
+  car_entrance_diagnostic: { skill_name: 'Entrance Exam Problem Solving', category: 'stem', level: 'intermediate' },
+  car_profile_portfolio: { skill_name: 'Admissions Portfolio Mapping', category: 'career', level: 'intermediate' },
+  car_deep_work_sprint: { skill_name: 'Focused Problem Solving & Stamina', category: 'stem', level: 'advanced' },
+  car_scholarship_radar: { skill_name: 'Scholarship Research & Navigation', category: 'career', level: 'beginner' },
+  // Professional (College / Early Career)
+  pro_fullstack_mvp: { skill_name: 'REST API & Database Engineering', category: 'software', level: 'advanced' },
+  pro_ats_resume_audit: { skill_name: 'ATS Resume Calibration', category: 'career', level: 'intermediate' },
+  pro_mock_system_design: { skill_name: 'Distributed System Architecture', category: 'software', level: 'advanced' },
+  pro_open_source_pr: { skill_name: 'Git Collaboration & Open-Source', category: 'software', level: 'intermediate' },
+
+  // Aliases for semantic client / route codes
+  junior_scratch_story: { skill_name: 'Block Coding & Logic', category: 'software', level: 'intermediate' },
+  school_stream_matrix: { skill_name: 'Aptitude & Stream Planning', category: 'strategy', level: 'intermediate' },
+  career_entrance_diagnostic: { skill_name: 'Entrance Exam Problem Solving', category: 'stem', level: 'intermediate' },
+  career_github_portfolio: { skill_name: 'Admissions Portfolio Mapping', category: 'career', level: 'intermediate' }
+};
+
 /**
  * Fetch a student's full intelligence profile including interests and skills
  */
@@ -161,9 +190,14 @@ async function upsertProfile(userId, data) {
       }
     }
 
-    // 3. Sync skills if provided
+    // 3. Sync skills if provided (preserving any verified skills from activities, assessments, or projects)
     if (Array.isArray(data.skills)) {
-      await client.query('DELETE FROM student_profile_skills WHERE profile_id = $1', [profile.id]);
+      // Only delete SELF_DECLARED skills that are being re-synced; NEVER delete verified skills!
+      await client.query(
+        `DELETE FROM student_profile_skills 
+         WHERE profile_id = $1 AND provenance_type = 'SELF_DECLARED'`,
+        [profile.id]
+      );
       for (const item of data.skills) {
         const name = typeof item === 'string' ? item : item.name;
         const level = (typeof item === 'object' && item.level) ? item.level : 'beginner';
@@ -176,9 +210,21 @@ async function upsertProfile(userId, data) {
              VALUES ($1, $2, $3, $4, $5, $6)
              ON CONFLICT (profile_id, skill_name) 
              DO UPDATE SET 
-               proficiency_level = EXCLUDED.proficiency_level,
-               provenance_type = EXCLUDED.provenance_type,
-               evidence_reference = EXCLUDED.evidence_reference,
+               proficiency_level = CASE 
+                 WHEN student_profile_skills.provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED', 'ACTIVITY_BASED') 
+                 THEN student_profile_skills.proficiency_level 
+                 ELSE EXCLUDED.proficiency_level 
+               END,
+               provenance_type = CASE 
+                 WHEN student_profile_skills.provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED', 'ACTIVITY_BASED') 
+                 THEN student_profile_skills.provenance_type 
+                 ELSE EXCLUDED.provenance_type 
+               END,
+               evidence_reference = CASE 
+                 WHEN student_profile_skills.provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED', 'ACTIVITY_BASED') 
+                 THEN student_profile_skills.evidence_reference 
+                 ELSE EXCLUDED.evidence_reference 
+               END,
                updated_at = now()`,
             [profile.id, name.trim(), level, cat, prov, evidence]
           );
@@ -423,6 +469,38 @@ async function completeActivity(userId, activityIdOrCode, details = {}) {
       [userId, activity.activity_code]
     );
 
+    // 6. Award verified ACTIVITY_BASED skill to student profile
+    const skillMeta = ACTIVITY_SKILL_MAP[activity.activity_code];
+    if (skillMeta) {
+      const pRes = await client.query('SELECT id FROM student_intelligence_profiles WHERE user_id = $1', [userId]);
+      if (pRes.rows.length > 0) {
+        const profileId = pRes.rows[0].id;
+        const evidenceRef = JSON.stringify({
+          activityId: activity.id,
+          activityCode: activity.activity_code,
+          activityTitle: activity.title,
+          completedAt: new Date().toISOString()
+        });
+
+        await client.query(
+          `INSERT INTO student_profile_skills (profile_id, skill_name, proficiency_level, category, provenance_type, verified, evidence_reference, updated_at)
+           VALUES ($1, $2, $3, $4, 'ACTIVITY_BASED', true, $5, now())
+           ON CONFLICT (profile_id, skill_name) 
+           DO UPDATE SET 
+             proficiency_level = EXCLUDED.proficiency_level,
+             provenance_type = CASE 
+               WHEN student_profile_skills.provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED') 
+               THEN student_profile_skills.provenance_type 
+               ELSE 'ACTIVITY_BASED' 
+             END,
+             verified = true,
+             evidence_reference = EXCLUDED.evidence_reference,
+             updated_at = now()`,
+          [profileId, skillMeta.skill_name, skillMeta.level, skillMeta.category, evidenceRef]
+        );
+      }
+    }
+
     return {
       alreadyCompleted: false,
       completion: compRes.rows[0],
@@ -524,6 +602,7 @@ async function getDashboardData(userId) {
 module.exports = {
   determineSegment,
   SEGMENT_META,
+  ACTIVITY_SKILL_MAP,
   getProfileByUserId,
   upsertProfile,
   getSegmentActivities,

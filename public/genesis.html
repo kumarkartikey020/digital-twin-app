@@ -13,7 +13,7 @@
         gtag('js', new Date());
         gtag('config', 'G-G79C8YZYXF');
     </script>
-    <script src="/dist/analytics.d7758758.js?v=5025575e6af9d709"></script>
+    <script src="/dist/analytics.d7758758.js?v=e20463639a1d02dd"></script>
 
     <!-- Technical SEO Meta Tags -->
     <title>Genesis™ | Create Your AI-Powered Digital Self — Digital Twin Verse</title>
@@ -2212,12 +2212,16 @@
             async function syncGenesisBackend() {
                 const sessionId = getGenesisSessionId();
                 try {
+                    const headers = {
+                        'Content-Type': 'application/json',
+                        'x-genesis-session-id': sessionId
+                    };
+                    const token = (window.DTV && DTV.Auth) ? DTV.Auth.getToken() : (localStorage.getItem('token') || localStorage.getItem('dt_token'));
+                    if (token) headers['Authorization'] = 'Bearer ' + token;
+
                     const res = await fetch('/api/genesis/init', {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'x-genesis-session-id': sessionId
-                        },
+                        headers: headers,
                         body: JSON.stringify({ session_id: sessionId })
                     });
                     if (res.ok) {
@@ -2956,13 +2960,17 @@
             async function saveCalibrationToBackend(scores, archetype, confidence, twinId) {
                 const sessionId = getGenesisSessionId();
                 try {
+                    const headers = {
+                        'Content-Type': 'application/json',
+                        'x-genesis-session-id': sessionId,
+                        'x-digital-twin-id': twinId
+                    };
+                    const token = (window.DTV && DTV.Auth) ? DTV.Auth.getToken() : (localStorage.getItem('token') || localStorage.getItem('dt_token'));
+                    if (token) headers['Authorization'] = 'Bearer ' + token;
+
                     await fetch('/api/genesis/calibrate', {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'x-genesis-session-id': sessionId,
-                            'x-digital-twin-id': twinId
-                        },
+                        headers: headers,
                         body: JSON.stringify({
                             session_id: sessionId,
                             twin_id: twinId,

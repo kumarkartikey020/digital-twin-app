@@ -712,18 +712,27 @@ async function completeTask(userId, taskId, notes = '') {
         [task.roadmap_id, sk]
       );
 
-      // Promote in student_profile_skills to ACTIVITY_BASED if currently SELF_DECLARED
+      // Upsert in student_profile_skills to ACTIVITY_BASED (preserving higher tiers if already present)
       try {
         const pRes = await client.query('SELECT id FROM student_intelligence_profiles WHERE user_id = $1', [userId]);
         if (pRes.rows.length > 0) {
+          const profileId = pRes.rows[0].id;
+          const evRef = JSON.stringify({ task_id: task.id, task_title: task.title, completed_at: new Date().toISOString() });
           await client.query(
-            `UPDATE student_profile_skills
-             SET provenance_type = CASE WHEN provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED') THEN provenance_type ELSE 'ACTIVITY_BASED' END,
-                 verified = true,
-                 evidence_reference = $1,
-                 updated_at = now()
-             WHERE profile_id = $2 AND LOWER(skill_name) = LOWER($3)`,
-            [JSON.stringify({ task_id: task.id, task_title: task.title }), pRes.rows[0].id, sk]
+            `INSERT INTO student_profile_skills (profile_id, skill_name, proficiency_level, category, provenance_type, verified, evidence_reference, updated_at)
+             VALUES ($1, $2, 'intermediate', 'roadmap', 'ACTIVITY_BASED', true, $3, now())
+             ON CONFLICT (profile_id, skill_name)
+             DO UPDATE SET 
+               proficiency_level = EXCLUDED.proficiency_level,
+               provenance_type = CASE 
+                 WHEN student_profile_skills.provenance_type IN ('PROJECT_VERIFIED', 'ASSESSMENT_VERIFIED') 
+                 THEN student_profile_skills.provenance_type 
+                 ELSE 'ACTIVITY_BASED' 
+               END,
+               verified = true,
+               evidence_reference = EXCLUDED.evidence_reference,
+               updated_at = now()`,
+            [profileId, sk, evRef]
           );
         }
       } catch (e) {}

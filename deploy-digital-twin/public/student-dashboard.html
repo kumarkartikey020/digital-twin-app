@@ -33,9 +33,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/dtv-design-system.css?v=saas-2.2">
-    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=5025575e6af9d709">
+    <link rel="stylesheet" href="/dist/dtv-student.9b0e0e3c.css?v=e20463639a1d02dd">
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/index.min.js"></script>
-    <script src="/dist/dtv-student-core.26c62a3e.js?v=5025575e6af9d709"></script>
+    <script src="/dist/dtv-student-core.3f399f06.js?v=e20463639a1d02dd"></script>
 </head>
 <body>
 
@@ -703,7 +703,7 @@
                     activeDashboardData = data.dashboard;
                     if (!activeDashboardData.hasProfile) {
                         openOnboardingModal();
-                        renderFallbackDemo();
+                        renderNewStudentZeroState(data.user);
                     } else {
                         renderDashboard(activeDashboardData);
                     }
@@ -718,6 +718,84 @@
                 fetchRoadmap();
                 fetchStudentOpportunities();
             }
+        }
+
+        function renderNewStudentZeroState(userData) {
+            var banner = document.getElementById('demo-mode-banner');
+            if (banner) banner.style.display = 'none';
+
+            var name = (userData && userData.name) ? userData.name : 'Learner';
+            document.getElementById('user-display-name').textContent = 'Welcome, ' + escapeHtml(name) + '!';
+            document.getElementById('user-segment-tagline').textContent = 'Personalized Developmental Ecosystem • Complete onboarding to activate your Digital Twin.';
+
+            document.getElementById('kpi-progress-val').textContent = '0%';
+            document.getElementById('kpi-progress-fill').style.width = '0%';
+            document.getElementById('kpi-progress-sub').textContent = '0 of 4 starter tasks completed';
+            document.getElementById('kpi-skills-val').textContent = '0';
+            document.getElementById('kpi-xp-val').textContent = '0 XP';
+            document.getElementById('kpi-goal-val').textContent = '5.0 hrs';
+
+            var nextStepMount = document.getElementById('dtv-next-step-mount');
+            if (nextStepMount) {
+                nextStepMount.innerHTML = `
+                    <div style="background: var(--dtv-bg-surface); border: 1px solid var(--dtv-border-default); border-radius: 16px; padding: 1.5rem; text-align: left;">
+                        <span class="dtv-badge" style="background: rgba(234, 88, 12, 0.1); color: var(--dtv-brand-primary); margin-bottom: 0.75rem; font-weight: 700; font-size: 0.75rem;">ONBOARDING REQUIRED</span>
+                        <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--dtv-text-primary); margin-bottom: 0.5rem;">Complete Your 2-Minute Student Profile</h2>
+                        <p style="font-size: 0.875rem; color: var(--dtv-text-secondary); margin-bottom: 1rem; line-height: 1.5;">
+                            Tell your twin about your current class, academic stream, and learning targets to unlock your personalized 6-month developmental roadmap and skill radar.
+                        </p>
+                        <button type="button" class="btn btn-primary" onclick="openOnboardingModal()">
+                            Start 2-Minute Onboarding →
+                        </button>
+                    </div>
+                `;
+            }
+
+            var skillsMount = document.getElementById('p2-skill-gaps-mount');
+            if (skillsMount) {
+                skillsMount.innerHTML = `
+                    <div style="padding: 1.5rem; background: var(--dtv-bg-surface); border: 1px solid var(--dtv-border-default); border-radius: 12px; text-align: center; color: var(--dtv-text-secondary); font-size: 0.875rem;">
+                        <i class="ph ph-info" style="font-size: 1.5rem; color: var(--dtv-brand-primary); margin-bottom: 0.5rem; display: block;"></i>
+                        Not enough information yet. Complete an assessment or learning activity to build your profile.
+                    </div>
+                `;
+            }
+
+            renderActivities([
+                {
+                    id: 'sch_stream_matrix',
+                    category: 'Aptitude Diagnostic',
+                    xp_reward: 75,
+                    title: 'Class 10 Stream Discovery & Aptitude Audit',
+                    description: 'Evaluate your cognitive strengths across Science PCM, Science PCB, Commerce, and Arts with empirical scoring.',
+                    why_explanation_template: 'Critical milestone to choose senior secondary streams based on proven aptitude.',
+                    estimated_minutes: 35,
+                    difficulty: 'Beginner',
+                    is_completed: false
+                },
+                {
+                    id: 'sch_python_basics',
+                    category: 'Core Competency',
+                    xp_reward: 80,
+                    title: 'Python Algorithmic Foundations',
+                    description: 'Write foundational scripts to compute mathematical series and automate practical data tasks.',
+                    why_explanation_template: 'Builds an early technical advantage before senior secondary board curriculum begins.',
+                    estimated_minutes: 45,
+                    difficulty: 'Intermediate',
+                    is_completed: false
+                },
+                {
+                    id: 'sch_board_balance',
+                    category: 'Study Strategy',
+                    xp_reward: 50,
+                    title: 'Board Exam Balance & Time Strategy Blueprint',
+                    description: 'Construct a realistic daily study calendar that balances Class 10 board prep with personal passions.',
+                    why_explanation_template: 'Proven to lower academic stress and cultivate sustained time-management habits.',
+                    estimated_minutes: 30,
+                    difficulty: 'Beginner',
+                    is_completed: false
+                }
+            ]);
         }
 
         function renderDashboard(dash) {
@@ -1265,13 +1343,10 @@
         async function completeQuest(activityId) {
             var token = getAuthToken();
             if (!token) {
-                showToast('Activity Completed in Preview Mode');
-                if (window.event && window.event.target) {
-                    var btn = window.event.target.closest('button');
-                    if (btn && btn.parentElement) {
-                        btn.parentElement.innerHTML = '<span class="task-completed-label"><i class="ph ph-check"></i> Completed</span>';
-                    }
-                }
+                showToast('Please sign in or register to complete quests and earn verified XP.');
+                setTimeout(function() {
+                    window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                }, 1200);
                 return;
             }
 
@@ -1296,13 +1371,10 @@
         async function completeRoadmapTask(taskId) {
             var token = getAuthToken();
             if (!token) {
-                showToast('Roadmap Task Completed in Preview Mode');
-                if (window.event && window.event.target) {
-                    var btn = window.event.target.closest('button');
-                    if (btn && btn.parentElement) {
-                        btn.parentElement.innerHTML = '<span class="task-completed-label"><i class="ph ph-check"></i> Completed</span>';
-                    }
-                }
+                showToast('Please sign in to track and record your 6-month roadmap progress.');
+                setTimeout(function() {
+                    window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                }, 1200);
                 return;
             }
 
@@ -1369,6 +1441,65 @@
         }
 
         function openRoadmapGoalModal() {
+            var goalSelect = document.getElementById('form-roadmap-goal');
+            if (goalSelect && goalSelect.children.length === 0) {
+                var goals = [
+                    'Master Foundational STEM & Algorithmic Problem Solving',
+                    'Build Industry-Grade Proof-of-Work Portfolio',
+                    'Target Competitive Technical Roles (Software / AI / Data)',
+                    'Prepare for STEM & Higher Engineering Admissions',
+                    'Strengthen Core Quantitative & System Design Foundations'
+                ];
+                goals.forEach(function(g) {
+                    var opt = document.createElement('option');
+                    opt.value = g;
+                    opt.textContent = g;
+                    goalSelect.appendChild(opt);
+                });
+            }
+
+            var careerSelect = document.getElementById('form-roadmap-career');
+            if (careerSelect && careerSelect.children.length === 0) {
+                var careers = [
+                    'Software Engineering & Systems',
+                    'AI & Machine Learning Engineering',
+                    'Cloud & DevOps Architecture',
+                    'Full Stack Web & Distributed Systems',
+                    'Data Science & Analytical Intelligence',
+                    'Foundational STEM & Computing'
+                ];
+                careers.forEach(function(c) {
+                    var opt = document.createElement('option');
+                    opt.value = c;
+                    opt.textContent = c;
+                    careerSelect.appendChild(opt);
+                });
+            }
+
+            var skillsMount = document.getElementById('roadmap-skills-chips');
+            if (skillsMount && skillsMount.children.length === 0) {
+                var defaultSkills = ['Python', 'Data Structures', 'Git & GitHub', 'REST APIs', 'SQL / PostgreSQL', 'Algorithms', 'System Design'];
+                defaultSkills.forEach(function(sk) {
+                    var chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.textContent = sk;
+                    chip.onclick = function() { toggleChip(chip); };
+                    skillsMount.appendChild(chip);
+                });
+            }
+
+            var areasMount = document.getElementById('roadmap-areas-chips');
+            if (areasMount && areasMount.children.length === 0) {
+                var defaultAreas = ['Practical Projects', 'Code Review', 'System Architecture', 'Interview Prep', 'Deep Theory'];
+                defaultAreas.forEach(function(ar) {
+                    var chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.textContent = ar;
+                    chip.onclick = function() { toggleChip(chip); };
+                    areasMount.appendChild(chip);
+                });
+            }
+
             document.getElementById('roadmap-goal-modal').classList.add('active');
         }
         function closeRoadmapGoalModal() {
@@ -1461,12 +1592,54 @@
             e.preventDefault();
             var token = getAuthToken();
             if (!token) {
-                showToast('Roadmap goals updated in preview mode.');
+                showToast('Please sign in to customize and activate your personalized roadmap.');
                 closeRoadmapGoalModal();
+                setTimeout(function() {
+                    window.location.href = '/login.html?redirect=' + encodeURIComponent(window.location.pathname);
+                }, 1200);
                 return;
             }
-            closeRoadmapGoalModal();
-            fetchRoadmap();
+
+            var primaryGoal = document.getElementById('form-roadmap-goal') ? document.getElementById('form-roadmap-goal').value : '';
+            var targetCareer = document.getElementById('form-roadmap-career') ? document.getElementById('form-roadmap-career').value : '';
+            
+            var skillChips = document.querySelectorAll('#roadmap-skills-chips .chip.selected');
+            var selectedSkills = Array.from(skillChips).map(function(c) { return c.textContent.trim(); });
+            
+            var areaChips = document.querySelectorAll('#roadmap-areas-chips .chip.selected');
+            var selectedAreas = Array.from(areaChips).map(function(c) { return c.textContent.trim(); });
+
+            var btn = document.getElementById('btn-save-roadmap');
+            if (btn) { btn.disabled = true; btn.textContent = 'Generating...'; }
+
+            try {
+                var res = await fetch('/api/v1/student/roadmap/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        primaryGoal: primaryGoal,
+                        targetCareerPath: targetCareer,
+                        targetSkills: selectedSkills,
+                        preferredDevelopmentAreas: selectedAreas
+                    })
+                });
+                var data = await res.json();
+                if (btn) { btn.disabled = false; btn.textContent = 'Activate Roadmap'; }
+                if (data.success) {
+                    showToast('Personalized 6-Month Roadmap Activated!');
+                    closeRoadmapGoalModal();
+                    fetchRoadmap();
+                    fetchDashboard();
+                } else {
+                    showToast(data.error || 'Failed to generate roadmap.');
+                }
+            } catch (err) {
+                if (btn) { btn.disabled = false; btn.textContent = 'Activate Roadmap'; }
+                showToast('Network error generating roadmap.');
+            }
         }
 
         function handlePrivacyConsentSubmit(e) {

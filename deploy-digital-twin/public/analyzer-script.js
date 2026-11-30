@@ -2864,54 +2864,41 @@
             if (DT_STATE.chatCount >= 10) awardBadge('chat_10');
             showTypingIndicator();
 
-            if (!DT_CFG.apiKey) {
-                setTimeout(function() {
-                    removeTypingIndicator();
-                    var reply = getDemoMentorReply(text);
-                    appendMsg(reply, 'bot');
-                    DT_STATE.chatHistory.push({
-                        role: 'assistant',
-                        content: reply
-                    });
-                    dtSave();
-                }, 800 + Math.random() * 700);
-                return;
-            }
-
-            fetch('https://api.anthropic.com/v1/messages', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'x-api-key': DT_CFG.apiKey,
-                        'anthropic-version': '2023-06-01',
-                        'anthropic-dangerous-direct-browser-access': 'true'
-                    },
-                    body: JSON.stringify({
-                        model: DT_CFG.model,
-                        max_tokens: 600,
-                        system: buildSystemPrompt(),
-                        messages: DT_STATE.chatHistory.slice(-10)
-                    })
+            fetch('/api/v1/ai/public-analyzer', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    max_tokens: 600,
+                    system: buildSystemPrompt(),
+                    messages: DT_STATE.chatHistory.slice(-10)
                 })
-                .then(function(r) {
-                    return r.json();
-                })
-                .then(function(d) {
-                    removeTypingIndicator();
-                    var reply = d.content && d.content[0] ? d.content[0].text : 'Could not get response. Try again.';
-                    appendMsg(reply, 'bot');
-                    DT_STATE.chatHistory.push({
-                        role: 'assistant',
-                        content: reply
-                    });
-                    dtSave();
-                })
-                .catch(function() {
-                    removeTypingIndicator();
-                    var reply = getDemoMentorReply(text);
-                    appendMsg(reply, 'bot');
-                    dtSave();
+            })
+            .then(function(r) {
+                if (!r.ok) throw new Error('AI service returned status ' + r.status);
+                return r.json();
+            })
+            .then(function(d) {
+                removeTypingIndicator();
+                var reply = d.content && d.content[0] ? d.content[0].text : (d.message || getDemoMentorReply(text));
+                appendMsg(reply, 'bot');
+                DT_STATE.chatHistory.push({
+                    role: 'assistant',
+                    content: reply
                 });
+                dtSave();
+            })
+            .catch(function() {
+                removeTypingIndicator();
+                var reply = getDemoMentorReply(text);
+                appendMsg(reply, 'bot');
+                DT_STATE.chatHistory.push({
+                    role: 'assistant',
+                    content: reply
+                });
+                dtSave();
+            });
         }
 
         function appendMsg(text, from) {
