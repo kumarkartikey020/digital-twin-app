@@ -281,7 +281,7 @@ app.use('/assets', function(req, res, next) {
         if (ext === '.js') res.setHeader('Content-Type', 'application/javascript');
         if (ext === '.css') res.setHeader('Content-Type', 'text/css');
         res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-        return res.sendFile(path.join(assetsDir, latestAsset));
+        return res.sendFile(latestAsset, { root: assetsDir });
       }
     }
   } catch (e) {
@@ -301,7 +301,7 @@ app.use('/dist', (req, res, next) => {
   try {
     if (fs.existsSync(distDir)) {
       const files = fs.readdirSync(distDir);
-      const baseMatch = req.path.match(/^\/(app|ux-engine|main|careers)\.[0-9a-f]+\.(js|css)$/);
+      const baseMatch = req.path.match(/^\/(app|ux-engine|main|careers|analytics|dtv-student-core|dtv-student)\.[0-9a-f]+\.(js|css)$/);
       if (baseMatch) {
         const prefix = baseMatch[1] + '.';
         const ext = '.' + baseMatch[2];
@@ -309,7 +309,7 @@ app.use('/dist', (req, res, next) => {
         if (latestFile) {
           // Serve latest file, prevent caching so they eventually get the right one
           res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-          return res.sendFile(path.join(distDir, latestFile));
+          return res.sendFile(latestFile, { root: distDir });
         }
       }
     }
@@ -367,7 +367,7 @@ app.use('/parent/assets', function(req, res, next) {
         if (ext === '.js') res.setHeader('Content-Type', 'application/javascript');
         if (ext === '.css') res.setHeader('Content-Type', 'text/css');
         res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-        return res.sendFile(path.join(assetsDir, latestAsset));
+        return res.sendFile(latestAsset, { root: assetsDir });
       }
     }
   } catch (err) {

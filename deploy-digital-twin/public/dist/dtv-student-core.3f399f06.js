@@ -834,7 +834,7 @@
 
             let skillsHtml = '';
             if (skills.length === 0) {
-                skillsHtml = '<p style="color:#737373; font-size:0.875rem; padding:0.75rem 0;">No demonstrated skills logged yet. Complete quests or document projects.</p>';
+                skillsHtml = '<p style="color:#737373; font-size:0.875rem; padding:0.75rem 0;"><i class="ph ph-info"></i> Not enough information yet. Complete an assessment or learning activity to build your profile.</p>';
             } else {
                 skillsHtml = skills.map(s => {
                     const prov = s.provenance_type || 'SELF_DECLARED';

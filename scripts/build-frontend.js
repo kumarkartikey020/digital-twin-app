@@ -3,18 +3,22 @@ const path = require('path');
 const crypto = require('crypto');
 
 const publicDir = path.join(__dirname, '..', 'public');
-const distDir = path.join(publicDir, 'dist');
+const deployPublicDir = path.join(__dirname, '..', 'deploy-digital-twin', 'public');
+const distDirs = [
+    path.join(publicDir, 'dist'),
+    path.join(deployPublicDir, 'dist')
+];
 
-// Ensure dist directory exists
-if (!fs.existsSync(distDir)) {
-    fs.mkdirSync(distDir, { recursive: true });
-}
-
-// Clear old hashed files in dist
-fs.readdirSync(distDir).forEach(file => {
-    if (file.endsWith('.js') || file.endsWith('.css')) {
-        fs.unlinkSync(path.join(distDir, file));
+// Ensure dist directories exist and clear old hashed files in both public and deploy-digital-twin/public
+distDirs.forEach(dir => {
+    if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
     }
+    fs.readdirSync(dir).forEach(file => {
+        if (file.endsWith('.js') || file.endsWith('.css')) {
+            fs.unlinkSync(path.join(dir, file));
+        }
+    });
 });
 
 function hashFile(filePath) {
@@ -33,9 +37,11 @@ assets.forEach(asset => {
         const ext = path.extname(asset);
         const name = path.basename(asset, ext);
         const hashedName = `${name}.${hash}${ext}`;
-        const destPath = path.join(distDir, hashedName);
         
-        fs.copyFileSync(originalPath, destPath);
+        distDirs.forEach(dir => {
+            const destPath = path.join(dir, hashedName);
+            fs.copyFileSync(originalPath, destPath);
+        });
         manifest[asset] = `/dist/${hashedName}`;
         console.log(`Hashed: ${asset} -> ${hashedName}`);
     } else {
@@ -131,18 +137,22 @@ htmlPaths.forEach(indexPath => {
     }
 });
 
-// Update Service Worker Cache Name
-const swPath = path.join(publicDir, 'service-worker.js');
-if (fs.existsSync(swPath)) {
-    let swContent = fs.readFileSync(swPath, 'utf8');
-    // Force a byte change by injecting the version as a comment if CACHE_NAME is missing
-    if (swContent.includes('const CACHE_NAME')) {
-        swContent = swContent.replace(/const CACHE_NAME = '[^']+';/, `const CACHE_NAME = 'app-cache-${buildVersion}';`);
-    } else {
-        swContent = swContent.replace(/\/\/ VERSION: .*/, '');
-        swContent += `\n// VERSION: ${buildVersion}`;
+// Update Service Worker Cache Name across both public and deploy-digital-twin/public
+const swPaths = [
+    path.join(publicDir, 'service-worker.js'),
+    path.join(deployPublicDir, 'service-worker.js')
+];
+swPaths.forEach(swPath => {
+    if (fs.existsSync(swPath)) {
+        let swContent = fs.readFileSync(swPath, 'utf8').replace(/\r\n/g, '\n');
+        if (swContent.includes('const CACHE_NAME')) {
+            swContent = swContent.replace(/const CACHE_NAME = '[^']+';/, `const CACHE_NAME = 'app-cache-${buildVersion}';`);
+        } else {
+            swContent = swContent.replace(/\n*\/\/ VERSION:.*$/m, '').trimEnd();
+            swContent += `\n\n// VERSION: ${buildVersion}\n`;
+        }
+        fs.writeFileSync(swPath, swContent, 'utf8');
+        console.log(`Updated ${path.relative(path.join(__dirname, '..'), swPath)} with version ${buildVersion}.`);
     }
-    fs.writeFileSync(swPath, swContent);
-    console.log('Updated service-worker.js with new version to force kill-switch activation.');
-}
+});
 

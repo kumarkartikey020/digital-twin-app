@@ -2876,27 +2876,44 @@
                 })
             })
             .then(function(r) {
-                if (!r.ok) throw new Error('AI service returned status ' + r.status);
-                return r.json();
+                return r.text().then(function(raw) {
+                    var body = {};
+                    try { body = JSON.parse(raw); } catch (e) {}
+                    if (!r.ok) {
+                        var errText = body.error || body.message || ('AI service returned status ' + r.status);
+                        var err = new Error(errText);
+                        err.status = r.status;
+                        throw err;
+                    }
+                    return body;
+                });
             })
             .then(function(d) {
                 removeTypingIndicator();
-                var reply = d.content && d.content[0] ? d.content[0].text : (d.message || getDemoMentorReply(text));
-                appendMsg(reply, 'bot');
+                var textReply = d && d.content && d.content[0] && d.content[0].text ? d.content[0].text : '';
+                if (!textReply) {
+                    throw new Error('AI service returned an empty response.');
+                }
+                var isSimulated = Boolean(d && (d.simulated === true || d.provider === 'simulated-fallback' || d.model === 'dtv-offline-guide-fallback'));
+                if (isSimulated && textReply.indexOf('[Simulated') !== 0) {
+                    textReply = '[Simulated Offline Guide — Live AI Unavailable]\n\n' + textReply;
+                }
+                appendMsg(textReply, 'bot');
                 DT_STATE.chatHistory.push({
                     role: 'assistant',
-                    content: reply
+                    content: textReply
                 });
                 dtSave();
             })
-            .catch(function() {
+            .catch(function(err) {
                 removeTypingIndicator();
-                var reply = getDemoMentorReply(text);
-                appendMsg(reply, 'bot');
-                DT_STATE.chatHistory.push({
-                    role: 'assistant',
-                    content: reply
-                });
+                var reason = (err && err.message) ? err.message : 'Unable to reach AI advisor.';
+                if (typeof showToast === 'function') {
+                    showToast('⚠️', reason);
+                }
+                var fallbackNotice = '⚠️ **Live AI Unavailable:** ' + reason +
+                    '\n\n**[Offline Sample Guide — Not Live AI]:**\n\n' + getDemoMentorReply(text);
+                appendMsg(fallbackNotice, 'bot');
                 dtSave();
             });
         }
@@ -2906,7 +2923,11 @@
             if (!box) return;
             var div = document.createElement('div');
             div.className = 'chat-msg ' + from;
-            div.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            var safe = String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+            div.innerHTML = safe.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
             box.appendChild(div);
             box.scrollTop = box.scrollHeight;
         }
