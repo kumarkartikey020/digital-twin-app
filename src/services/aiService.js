@@ -33,11 +33,21 @@ function resolveProvider() {
   const hasGemini = !isPlaceholderKey(geminiKey);
   const hasGroq = !isPlaceholderKey(groqKey);
   const hasOpenRouter = !isPlaceholderKey(openrouterKey);
+  const freeOnly = env.FREE_TIER_ONLY !== false;
 
-  if (env.AI_PROVIDER === 'anthropic') {
+  if (env.AI_PROVIDER === 'mock') {
+    return { provider: 'mock', key: 'mock' };
+  }
+  if (env.AI_PROVIDER === 'free') {
+    if (hasOpenRouter) return { provider: 'openrouter', key: openrouterKey };
+    if (hasGemini) return { provider: 'gemini', key: geminiKey };
+    if (hasGroq) return { provider: 'groq', key: groqKey };
+    return { provider: 'mock', key: 'mock' };
+  }
+  if (!freeOnly && env.AI_PROVIDER === 'anthropic') {
     return hasAnthropic ? { provider: 'anthropic', key: anthropicKey } : { error: 'AI_PROVIDER is anthropic but ANTHROPIC_API_KEY is missing or placeholder.' };
   }
-  if (env.AI_PROVIDER === 'openai') {
+  if (!freeOnly && env.AI_PROVIDER === 'openai') {
     return hasOpenAI ? { provider: 'openai', key: openaiKey } : { error: 'AI_PROVIDER is openai but OPENAI_API_KEY is missing or placeholder.' };
   }
   if (env.AI_PROVIDER === 'gemini') {
@@ -50,11 +60,12 @@ function resolveProvider() {
     return hasOpenRouter ? { provider: 'openrouter', key: openrouterKey } : { error: 'AI_PROVIDER is openrouter but OPENROUTER_API_KEY is missing.' };
   }
 
+  // Free-tier safe selection order (never falls back to paid OpenAI/Anthropic when FREE_TIER_ONLY is enabled)
   if (hasGemini) return { provider: 'gemini', key: geminiKey };
   if (hasGroq) return { provider: 'groq', key: groqKey };
   if (hasOpenRouter) return { provider: 'openrouter', key: openrouterKey };
-  if (hasOpenAI) return { provider: 'openai', key: openaiKey };
-  if (hasAnthropic) return { provider: 'anthropic', key: anthropicKey };
+  if (!freeOnly && hasOpenAI) return { provider: 'openai', key: openaiKey };
+  if (!freeOnly && hasAnthropic) return { provider: 'anthropic', key: anthropicKey };
 
   return { provider: 'mock', key: 'mock' };
 }
@@ -355,6 +366,10 @@ Seek out mentors, peer groups, or verified online documentation that provides pr
         })
       });
     } else if (provider === 'openrouter') {
+      const configuredModel = env.OPENROUTER_MODEL || 'openrouter/free';
+      const safeOpenRouterModel = (env.FREE_TIER_ONLY !== false && configuredModel !== 'openrouter/free' && !configuredModel.endsWith(':free'))
+        ? 'openrouter/free'
+        : configuredModel;
       upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -363,7 +378,7 @@ Seek out mentors, peer groups, or verified online documentation that provides pr
         },
         signal: controller.signal,
         body: JSON.stringify({
-          model: env.OPENROUTER_MODEL || 'google/gemma-2-9b-it:free',
+          model: safeOpenRouterModel,
           max_tokens: maxTokens,
           messages: toOpenAIMessages(system, messages)
         })

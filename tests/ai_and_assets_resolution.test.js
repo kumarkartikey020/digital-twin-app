@@ -36,7 +36,50 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
       expect(res.body.content[0].text).toContain('Python projects');
       expect(res.body.simulated).toBe(false);
       expect(JSON.stringify(res.body)).not.toMatch(/sk-ant-|AIza|gsk_/i);
+      const callArgs = fetchSpy.mock.calls[0];
+      if (callArgs && callArgs[1] && callArgs[1].body) {
+        const parsedReq = JSON.parse(callArgs[1].body);
+        if (callArgs[0].includes('openrouter.ai')) {
+          expect(parsedReq.model === 'openrouter/free' || String(parsedReq.model).endsWith(':free')).toBe(true);
+        }
+      }
       fetchSpy.mockRestore();
+    });
+
+    it('enforces FREE_TIER_ONLY guard by blocking paid OpenAI/Anthropic selection and non-:free OpenRouter models', async () => {
+      const savedProvider = env.AI_PROVIDER;
+      const savedModel = env.OPENROUTER_MODEL;
+      const savedFreeOnly = env.FREE_TIER_ONLY;
+      env.FREE_TIER_ONLY = true;
+      env.AI_PROVIDER = 'openai';
+      env.OPENROUTER_MODEL = 'google/gemini-2.5-flash';
+
+      const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
+        ok: true,
+        status: 200,
+        text: async () => JSON.stringify({
+          choices: [{ message: { content: 'Free router reply' } }],
+          model: 'openrouter/free'
+        })
+      });
+
+      try {
+        const resolved = aiService.resolveProvider();
+        expect(['openrouter', 'gemini', 'groq', 'mock']).toContain(resolved.provider);
+        expect(resolved.provider).not.toBe('openai');
+        expect(resolved.provider).not.toBe('anthropic');
+
+        if (resolved.provider === 'openrouter') {
+          await aiService.sendMessages({ messages: [{ role: 'user', content: 'Hello' }] });
+          const reqBody = JSON.parse(fetchSpy.mock.calls[0][1].body);
+          expect(reqBody.model).toBe('openrouter/free');
+        }
+      } finally {
+        env.AI_PROVIDER = savedProvider;
+        env.OPENROUTER_MODEL = savedModel;
+        env.FREE_TIER_ONLY = savedFreeOnly;
+        fetchSpy.mockRestore();
+      }
     });
 
     it('marks simulated fallback honestly when AI provider keys are unconfigured', async () => {
@@ -184,6 +227,14 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
       expect(sw1).toContain('caches.delete');
       expect(sw1).toContain('self.registration.unregister()');
       expect(sw1).not.toContain('addEventListener(\'fetch\'');
+
+      const indexHtml = fs.readFileSync(path.resolve('public/index.html'), 'utf8');
+      const blogHtml = fs.readFileSync(path.resolve('public/blog/index.html'), 'utf8');
+      const vercelJson = fs.readFileSync(path.resolve('vercel.json'), 'utf8');
+      expect(indexHtml).not.toContain('checkout.razorpay.com');
+      expect(blogHtml).not.toContain('checkout.razorpay.com');
+      expect(vercelJson).not.toContain('checkout.razorpay.com');
+      expect(vercelJson).toContain('digital-twin-verse-app.onrender.com');
     });
   });
 });
