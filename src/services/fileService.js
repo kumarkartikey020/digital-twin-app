@@ -84,11 +84,9 @@ async function uploadFile(file, user, options = {}) {
   let stored = null;
   const fileId = isPublicImage ? crypto.randomUUID() : undefined;
 
-  if (isS3Enabled()) {
-    stored = await storeS3(file, user.id);
-  } else if (isPublicImage) {
+  if (isPublicImage) {
     const { key: objectKey } = buildObjectKey(user.id, file.originalname);
-    // Persist in PostgreSQL so uploaded team images survive ephemeral host restarts, with optional local write
+    // Persist directly in PostgreSQL so Team Management uploads never depend on ephemeral disk or broken S3/R2 env configs
     try {
       await storeLocal(file, user.id);
     } catch (_localErr) {
@@ -100,6 +98,8 @@ async function uploadFile(file, user, options = {}) {
       objectKey,
       url: '/api/v1/files/public/' + fileId
     };
+  } else if (isS3Enabled()) {
+    stored = await storeS3(file, user.id);
   } else {
     stored = await storeLocal(file, user.id);
   }
@@ -113,7 +113,7 @@ async function uploadFile(file, user, options = {}) {
     url: stored.url,
     contentType: file.mimetype,
     sizeBytes: file.size,
-    fileData: isPublicImage && !isS3Enabled() ? file.buffer : null,
+    fileData: isPublicImage ? file.buffer : null,
     isPublic: isPublicImage
   });
 

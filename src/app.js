@@ -145,10 +145,10 @@ const { requirePremium } = require('./middlewares/subscription');
 if (env.FILE_STORAGE === 'local') {
   // Use authenticateOptional to identify user, then requirePremium restricts access
   app.use('/uploads', express.static(path.join(process.cwd(), env.UPLOAD_DIR)));
-  app.use('/uploads', (_req, res) => {
-    res.status(404).send('File not found.');
-  });
 }
+app.use('/uploads', (_req, res) => {
+  res.status(404).send('File not found.');
+});
 
 // Lightweight ping endpoint for external cron jobs to prevent "output too large" errors
 app.get('/ping', function(req, res) {
