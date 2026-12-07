@@ -621,6 +621,36 @@ html .dash-ov-bar label span {
 html .ov-bar-track {
     background: rgba(15, 23, 42, 0.1) !important;
 }
+html .ccard {
+    background: var(--dtv-bg-raised) !important;
+    border-color: var(--dtv-border-default) !important;
+    color: var(--dtv-text-primary) !important;
+}
+html .ccard:hover,
+html .ccard.selected {
+    background: var(--dtv-bg-surface, var(--dtv-bg-raised)) !important;
+}
+html .ccard-title {
+    color: var(--dtv-text-primary) !important;
+}
+html .ccard-desc,
+html .demand-lbl {
+    color: var(--dtv-text-secondary) !important;
+}
+html .ccard-act {
+    border-top-color: var(--dtv-border-default) !important;
+}
+html .df {
+    background: var(--dtv-bg-raised) !important;
+    border-color: var(--dtv-border-default) !important;
+    color: var(--dtv-text-secondary) !important;
+}
+html .df.on,
+html .df:hover {
+    background: var(--dtv-orange-500, #ea580c) !important;
+    border-color: var(--dtv-orange-500, #ea580c) !important;
+    color: #FFFFFF !important;
+}
 
 /* Inline Styles Overrides just in case */
 html [style*="background: rgba(255,255,255,0.03)"],

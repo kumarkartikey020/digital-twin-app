@@ -3141,11 +3141,11 @@ function renderCareers(filter) {
             var next = (typeof forceOpen === 'boolean') ? forceOpen : !isOpen;
             setCareerExplorerOpen(next, true);
             if (next) {
-                var btn = document.getElementById('career-toggle');
-                if (btn) {
-                    btn.scrollIntoView({
+                var targetEl = document.getElementById('dashboard') || document.getElementById('career-toggle');
+                if (targetEl) {
+                    targetEl.scrollIntoView({
                         behavior: 'smooth',
-                        block: 'center'
+                        block: 'start'
                     });
                 }
             }
@@ -3153,7 +3153,8 @@ function renderCareers(filter) {
         window.toggleCareerExplorer = toggleCareerExplorer;
 
         function initCareerExplorerToggle() {
-            setCareerExplorerOpen(false, false);
+            var shouldOpen = window.location.hash === '#dashboard';
+            setCareerExplorerOpen(shouldOpen, false);
         }
 
         function initStudentDashboard() {
@@ -7043,8 +7044,8 @@ async function completeSimulation(careerId) {
         function checkProtectedHashRoutes() {
             var hash = window.location.hash;
             if (hash && window.WorkspaceController) { var sections = document.querySelectorAll('section[data-workspace="auth"]'); var isAuthSection = Array.from(sections).some(s => '#' + s.id === hash); if (isAuthSection && !isLoggedIn()) { window.location.hash = ''; openLoginGate(); } }
-            var protectedPrefixes = ['#student-dashboard', '#ai-section', '#analyzer-promo', '#dashboard'];
-            var isProtected = protectedPrefixes.some(function(p) { return hash === p || hash.startswith(p + '/'); });
+            var protectedPrefixes = ['#student-dashboard', '#ai-section', '#analyzer-promo'];
+            var isProtected = protectedPrefixes.some(function(p) { return hash === p || (hash && hash.startsWith(p + '/')); });
             if (isProtected && !isLoggedIn()) {
                 window.location.hash = '';
                 showToast('🔒', 'Please sign in to access premium feature sections.');

@@ -189,7 +189,17 @@ app.get(['/institutions', '/institutions/'], (req, res) => {
 // Team Page Route
 app.get(['/team', '/team/'], (req, res) => {
   res.set('Cache-Control', 'public, max-age=3600, must-revalidate');
-  res.sendFile(path.join(publicDir, 'team', 'index.html'));
+  res.sendFile('team/index.html', { root: publicDir });
+});
+
+// Founder Page Routes
+app.get(['/founder', '/founder/'], (req, res) => {
+  res.redirect(302, '/founder/kumar-kartikey');
+});
+
+app.get(['/founder/kumar-kartikey', '/founder/kumar-kartikey/'], (req, res) => {
+  res.set('Cache-Control', 'public, max-age=3600, must-revalidate');
+  res.sendFile('founder/kumar-kartikey/index.html', { root: publicDir });
 });
 
 // Pillar Landing Page Route: Career Guidance After 12th

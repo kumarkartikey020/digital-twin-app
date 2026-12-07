@@ -29,6 +29,15 @@
       "headers": { "Location": "/" }
     },
     {
+      "src": "/founder/?$",
+      "status": 302,
+      "headers": { "Location": "/founder/kumar-kartikey" }
+    },
+    {
+      "src": "/founder/kumar-kartikey/?$",
+      "dest": "/public/founder/kumar-kartikey/index.html"
+    },
+    {
       "src": "/institutions(.*)",
       "dest": "/public/institutions/index.html"
     },

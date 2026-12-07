@@ -229,12 +229,30 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
       expect(sw1).not.toContain('addEventListener(\'fetch\'');
 
       const indexHtml = fs.readFileSync(path.resolve('public/index.html'), 'utf8');
+      const deployIndexHtml = fs.readFileSync(path.resolve('deploy-digital-twin/public/index.html'), 'utf8');
       const blogHtml = fs.readFileSync(path.resolve('public/blog/index.html'), 'utf8');
       const vercelJson = fs.readFileSync(path.resolve('vercel.json'), 'utf8');
       expect(indexHtml).not.toContain('checkout.razorpay.com');
       expect(blogHtml).not.toContain('checkout.razorpay.com');
       expect(vercelJson).not.toContain('checkout.razorpay.com');
       expect(vercelJson).toContain('digital-twin-verse-app.onrender.com');
+      expect(vercelJson).toContain('/founder/?$');
+      expect(vercelJson).toContain('/founder/kumar-kartikey/?$');
+      expect(indexHtml).toBe(deployIndexHtml);
+      expect(indexHtml).toContain('id="dashboard"');
+      expect(indexHtml).toContain('id="career-explorer-body"');
+      expect(indexHtml).toContain('id="career-grid"');
+      expect(indexHtml).toContain('href="/founder/kumar-kartikey"');
+    });
+
+    it('serves Founder routes (/founder redirect and /founder/kumar-kartikey page)', async () => {
+      const redirectRes = await request(app).get('/founder');
+      expect(redirectRes.status).toBe(302);
+      expect(redirectRes.headers.location).toBe('/founder/kumar-kartikey');
+
+      const founderRes = await request(app).get('/founder/kumar-kartikey');
+      expect(founderRes.status).toBe(200);
+      expect(founderRes.text).toContain('Kumar Kartikey');
     });
   });
 });

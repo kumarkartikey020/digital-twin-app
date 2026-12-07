@@ -12,7 +12,7 @@
 
         gtag('config', 'G-G79C8YZYXF');
     </script>
-    <script src="/dist/analytics.d7758758.js?v=31be3ccc5dfc4cb6"></script>
+    <script src="/dist/analytics.d7758758.js?v=72274fcc963ad78c"></script>
     <meta name="google-site-verification" content="JqI4ie5AN2FqEf6IiFaV1aagZj-uKcFR91x1r8khGCw">
     <meta name="msvalidate.01" content="BING_VERIFICATION_CODE_HERE">
     <meta charset="UTF-8">
@@ -114,12 +114,12 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link rel="preload" href="/dist/main.04ec0bdd.css?v=31be3ccc5dfc4cb6" as="style">
+    <link rel="preload" href="/dist/main.04ec0bdd.css?v=72274fcc963ad78c" as="style">
 
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="/dist/main.04ec0bdd.css?v=31be3ccc5dfc4cb6">
+    <link rel="stylesheet" href="/dist/main.04ec0bdd.css?v=72274fcc963ad78c">
     <link rel="stylesheet" href="/css/premium-theme.css?v=dark-fix2">
     <link rel="stylesheet" href="/css/dtv-design-system.css?v=saas-2.2">
     <link rel="stylesheet" href="/css/dtv-homepage-intelligence.css?v=p2-live">
@@ -560,10 +560,12 @@
                             <li role="none" class="dtv-dropdown-item-condensed"><a href="/institutions" role="menuitem" style="color: #60a5fa; font-weight: 700;">🏛️ For Colleges</a></li>
                             <li role="none"><a href="/genesis" role="menuitem" style="color: #f5a94e; font-weight: 600;">🧬 Diagnostic (Genesis™)</a></li>
                             <li role="none"><a href="#how" data-workspace="public" role="menuitem">How It Works</a></li>
-                            <li role="none"><a href="#dashboard" onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);}" role="menuitem">Career Explorer</a></li>
+                            <li role="none"><a href="#dashboard" onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);}" role="menuitem">🧭 Career Explorer (10,000+)</a></li>
                             <li role="none"><a href="/leaderboard.html" role="menuitem">Weekly Leaderboard</a></li>
                             <li role="none"><a href="/blog" role="menuitem">Blog &amp; Resources</a></li>
                             <li role="none"><a href="/organization" role="menuitem">Organization Workspace</a></li>
+                            <li role="none"><a href="/founder/kumar-kartikey" role="menuitem">👤 Meet the Founder</a></li>
+                            <li role="none"><a href="/team" role="menuitem">👥 About the Team</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -664,7 +666,10 @@
             <a href="/leaderboard.html" style="color: #fbbf24; font-weight: 600;" onclick="togMenu(false)"><i class="ph-fill dtv-icon ph-trophy"></i> Leaderboard</a>
             <a href="/blog" onclick="togMenu(false)">📰 Blog &amp; Resources</a>
             <a href="/organization" style="color: #4ade80; font-weight: 600;" onclick="togMenu(false)">🏢 Organization Workspace</a>
-            <a href="#how" onclick="togMenu(false)" data-workspace="public">ℹ️ How It Works</a>
+            <a href="#dashboard" onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);} togMenu(false);">🧭 Career Explorer (10,000+)</a>
+            <a href="/founder/kumar-kartikey" onclick="togMenu(false)">👤 Meet the Founder</a>
+            <a href="/team" onclick="togMenu(false)">👥 About the Team</a>
+            <a href="#how-it-works" onclick="togMenu(false)" data-workspace="public">ℹ️ How It Works</a>
 
             <div style="padding: 1rem 0 0.5rem; border-top: 1px solid var(--dtv-border-subtle, rgba(255, 255, 255, 0.08)); margin-top: 0.5rem;">
                 <p style="color: var(--dtv-text-muted); font-size: 0.85rem; margin-bottom: 0.5rem; font-weight: 600;">Select Theme</p>
@@ -1252,9 +1257,111 @@
         </section>
 
         <!-- ========================================================================
+             SECTION 7B: 10,000+ CAREER PATHS EXPLORER
+             ======================================================================== -->
+        <section id="dashboard" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-surface); border-top: 1px solid var(--dtv-border-default); border-bottom: 1px solid var(--dtv-border-default);">
+            <div class="dtv-container">
+                <div class="rv career-explorer-head">
+                    <div>
+                        <div class="dtv-kicker">10,000+ Career Paths</div>
+                        <h2 class="dtv-h2" style="margin-bottom: 0.65rem;">Explore 10,000+ Career Paths with Career Explorer</h2>
+                        <p class="dtv-body" style="max-width: 680px; margin-bottom: 0;">Browse, filter, search, and simulate 10,000+ authentic, high-growth, and emerging career trajectories — 100% free with personalized skill checklists, salary outlooks, and roadmaps.</p>
+                    </div>
+                    <button type="button" class="career-toggle dtv-btn dtv-btn-primary dtv-btn-lg" id="career-toggle"
+                        onclick="toggleCareerExplorer()" aria-expanded="false"
+                        aria-controls="career-explorer-body">
+                        <span class="career-toggle-text">Open Career Explorer</span>
+                        <span class="career-toggle-icon" aria-hidden="true">▾</span>
+                    </button>
+                </div>
+
+                <div class="career-explorer-body" id="career-explorer-body" aria-hidden="true">
+                    <!-- Session restore banner -->
+                    <div class="restore-banner" id="restore-banner">
+                        <span><i class="ph-fill dtv-icon ph-folder"></i> You have a <strong>saved session</strong> from a previous visit. Want to restore your progress?</span>
+                        <div style="display:flex;gap:.5rem;align-items:center;">
+                            <button type="button" class="restore-btn" onclick="restoreSession()">Restore</button>
+                            <button type="button" class="restore-dismiss" onclick="dismissRestore()" title="Dismiss">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Overall progress overview -->
+                    <div class="dash-overall rv" id="dash-overall">
+                        <div class="dash-ov-stat">
+                            <div class="dash-ov-n" id="ov-careers">0</div>
+                            <div class="dash-ov-l">Careers Explored</div>
+                        </div>
+                        <div class="dash-ov-stat">
+                            <div class="dash-ov-n" id="ov-skills">0</div>
+                            <div class="dash-ov-l">Skills Learned</div>
+                        </div>
+                        <div class="dash-ov-stat">
+                            <div class="dash-ov-n" id="ov-notes">0</div>
+                            <div class="dash-ov-l">Notes Saved</div>
+                        </div>
+                        <div class="dash-ov-bar">
+                            <label><span>Overall Progress</span><span id="ov-pct">0%</span></label>
+                            <div class="ov-bar-track">
+                                <div class="ov-bar-fill" id="ov-fill" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Search & Category Filters -->
+                    <div class="dash-controls rv">
+                        <div class="search-box">
+                            <span class="search-icon" aria-hidden="true"><i class="ph-fill dtv-icon ph-magnifying-glass"></i></span>
+                            <input type="text" id="career-search" class="fi search-input"
+                                placeholder="Search 10,000+ careers (e.g. UPSC, Software Developer, MBA, CA...)"
+                                oninput="handleSearchCareer(this.value)" aria-label="Search Careers">
+                            <button type="button" class="search-clear" id="search-clear" onclick="clearSearchCareer()"
+                                aria-label="Clear Search" style="display:none;">✕</button>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;">
+                            <select id="filter-salary" class="fi" onchange="filterCareersSalary(this.value)" aria-label="Filter by salary tier"
+                                style="width: auto; background: #FFFFFF; border: 1px solid var(--dtv-border-default); color: var(--dtv-text-primary); font-size: 0.85rem; padding: 0 1rem; border-radius: 6px; height: 42px;">
+                                <option value="all">All Salary Tiers</option>
+                                <option value="high">High Paying (&gt;15 LPA)</option>
+                                <option value="mid">Mid-Tier (6–15 LPA)</option>
+                                <option value="entry">Entry-Level (&lt;6 LPA)</option>
+                            </select>
+                            <select id="filter-remote" class="fi" onchange="filterCareersRemote(this.value)" aria-label="Filter by work mode"
+                                style="width: auto; background: #FFFFFF; border: 1px solid var(--dtv-border-default); color: var(--dtv-text-primary); font-size: 0.85rem; padding: 0 1rem; border-radius: 6px; height: 42px;">
+                                <option value="all">Any Work Mode</option>
+                                <option value="remote">Remote Friendly</option>
+                                <option value="growth">High Growth Rate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div class="dash-controls rv" style="margin-top: 0.5rem; padding-top: 0;">
+                        <div class="dash-filters" style="width: 100%; justify-content: center;">
+                            <button type="button" class="df on" onclick="filterCareer(this,'all')">All Careers</button>
+                            <button type="button" class="df" id="btn-rec-for-me" onclick="filterCareer(this,'recommended')"
+                                style="background: linear-gradient(90deg, rgba(232, 140, 42, 0.1), rgba(245, 158, 11, 0.15)) !important; border: 1px solid rgba(245, 158, 11, 0.3) !important; color: #f59e0b !important; font-weight: 700;">✨ Recommended for Me</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Technology &amp; IT')">Technology</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Business &amp; Management')">Business &amp; Management</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Creative &amp; Design')">Creative</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Engineering &amp; Hardware')">Engineering</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Healthcare &amp; Medicine')">Healthcare</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Government, Law &amp; Defense')">Govt &amp; Law</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Science &amp; Research')">Science &amp; Research</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Education &amp; Coaching')">Education</button>
+                            <button type="button" class="df" onclick="filterCareer(this,'Emerging &amp; Diverse Fields')">Emerging Fields</button>
+                        </div>
+                    </div>
+
+                    <div class="career-grid rv" id="career-grid" role="region" aria-label="Career Opportunities"></div>
+                    <div class="career-detail" id="career-detail" role="region" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================
              SECTION 8: FINAL CTA
              ======================================================================== -->
-        <section id="cta" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-surface); border-top: 1px solid var(--dtv-border-default);">
+        <section id="cta" class="sec" style="padding: 5rem 0; background: var(--dtv-bg-primary);">
             <div class="dtv-container" style="text-align: center; max-width: 760px; margin: 0 auto;">
                 <h2 class="dtv-h1" style="margin-bottom: 1rem;">Start Building Your Living Digital Twin Today</h2>
                 <p class="dtv-lead" style="margin-bottom: 2.5rem;">Join students across India taking control of their cognitive potential, verified skills, and career clarity.</p>
@@ -1300,6 +1407,7 @@
                             <li><a href="/student-dashboard.html#skills-section" style="color: #94A3B8; text-decoration: none;">Skill Gap Radar</a></li>
                             <li><a href="/student-dashboard.html#learning-section" style="color: #94A3B8; text-decoration: none;">Learning Roadmap</a></li>
                             <li><a href="/student-portfolio" style="color: #94A3B8; text-decoration: none;">Proof of Work Portfolio</a></li>
+                            <li><a href="#dashboard" onclick="if(typeof toggleCareerExplorer === 'function'){toggleCareerExplorer(true);}" style="color: #94A3B8; text-decoration: none;">10,000+ Career Explorer</a></li>
                             <li><a href="/capacity-connect" style="color: #94A3B8; text-decoration: none;">Opportunity Matching</a></li>
                         </ul>
                     </div>
@@ -1321,6 +1429,8 @@
                     <div>
                         <h4 style="font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #F8FAFC; margin-bottom: 1.25rem;">Resources &amp; Trust</h4>
                         <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><a href="/founder/kumar-kartikey" style="color: #94A3B8; text-decoration: none;">Meet the Founder</a></li>
+                            <li><a href="/team" style="color: #94A3B8; text-decoration: none;">About the Team</a></li>
                             <li><a href="/blog" style="color: #94A3B8; text-decoration: none;">Blog &amp; Knowledge Base</a></li>
                             <li><a href="/leaderboard.html" style="color: #94A3B8; text-decoration: none;">Weekly Leaderboard</a></li>
                             <li><a href="/privacy.html" style="color: #94A3B8; text-decoration: none;">Privacy Policy</a></li>
@@ -1690,9 +1800,9 @@
 
 
 
-    <script defer="" src="/dist/careers.e4a25189.js?v=31be3ccc5dfc4cb6"></script>
-    <script defer="" src="/dist/app.dd86b3a2.js?v=31be3ccc5dfc4cb6"></script>
-    <script defer="" src="/dist/ux-engine.f675feed.js?v=31be3ccc5dfc4cb6"></script>
+    <script defer="" src="/dist/careers.e4a25189.js?v=72274fcc963ad78c"></script>
+    <script defer="" src="/dist/app.a9b147ac.js?v=72274fcc963ad78c"></script>
+    <script defer="" src="/dist/ux-engine.f675feed.js?v=72274fcc963ad78c"></script>
 
 
     <!-- PROBLEM INSIGHT MODAL -->
