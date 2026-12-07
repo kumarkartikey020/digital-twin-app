@@ -10,4 +10,4 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// VERSION: 72274fcc963ad78c
+// VERSION: 363753b8ce141fe8

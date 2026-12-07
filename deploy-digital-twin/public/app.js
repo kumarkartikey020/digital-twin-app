@@ -171,6 +171,7 @@
                             Object.assign(APP_DATA.userData, json.user);
                             try { localStorage.setItem('dt_user', JSON.stringify(APP_DATA.userData)); } catch(e) {}
                             if (typeof updateSubscriptionTracker === 'function') updateSubscriptionTracker();
+                            if (typeof updateAuthNav === 'function') updateAuthNav();
                             if (typeof window.renderAll === 'function') window.renderAll();
                         }
                     }).catch(function(e) { logClientError('Auth fetch failed', e); });
@@ -4319,6 +4320,11 @@ function renderCareers(filter) {
             ensureAuthDefaults();
             APP_DATA.userData.loggedIn = !!value;
             APP_DATA.userData.loggedInAt = value ? new Date().toISOString() : null;
+            if (value && APP_DATA.userData.token) {
+                try { localStorage.setItem('dt_user', JSON.stringify(APP_DATA.userData)); } catch (e) {}
+            } else if (!value) {
+                try { localStorage.removeItem('dt_user'); } catch (e) {}
+            }
             syncData();
             updateAuthNav();
         }
@@ -4374,23 +4380,35 @@ function renderCareers(filter) {
         }
 
         async function openAdminDashboard() {
+            var newWin = window.open('', '_blank');
+            if (newWin) {
+                newWin.document.open();
+                newWin.document.write('<!DOCTYPE html><html><body style="background:#070a13;color:#e2e8f0;font-family:sans-serif;padding:32px;">Loading Developer DB...</body></html>');
+                newWin.document.close();
+            }
             try {
+                var token = (APP_DATA && APP_DATA.userData && APP_DATA.userData.token) || '';
                 var res = await fetch('/dashboard', {
-                    headers: { 'Authorization': 'Bearer ' + (APP_DATA.userData.token || '') }
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'X-Auth-Token': 'Bearer ' + token
+                    }
                 });
                 if (!res.ok) {
+                    if (newWin) newWin.close();
                     showToast('🚫', 'Failed to open Developer DB. Ensure you are an Admin.');
                     return;
                 }
                 var html = await res.text();
-                var newWin = window.open('', '_blank');
                 if (newWin) {
+                    newWin.document.open();
                     newWin.document.write(html);
                     newWin.document.close();
                 } else {
                     showToast('⚠️', 'Please allow popups to view the dashboard.');
                 }
             } catch (err) {
+                if (newWin) newWin.close();
                 showToast('❌', 'Error fetching Developer DB.');
             }
         }

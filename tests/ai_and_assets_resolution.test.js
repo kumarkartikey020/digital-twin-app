@@ -4,6 +4,7 @@ const request = require('supertest');
 const app = require('../src/app');
 const env = require('../src/config/env');
 const aiService = require('../src/services/aiService');
+const { pool } = require('../src/db');
 
 describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, Assets & Service Worker', () => {
   afterEach(() => {
@@ -243,6 +244,8 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
       expect(indexHtml).toContain('id="career-explorer-body"');
       expect(indexHtml).toContain('id="career-grid"');
       expect(indexHtml).toContain('href="/founder/kumar-kartikey"');
+      expect(indexHtml).toContain('id="nav-account-admindb"');
+      expect(indexHtml).toContain('id="mob-admindb"');
     });
 
     it('serves Founder routes (/founder redirect and /founder/kumar-kartikey page)', async () => {
@@ -253,6 +256,39 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
       const founderRes = await request(app).get('/founder/kumar-kartikey');
       expect(founderRes.status).toBe(200);
       expect(founderRes.text).toContain('Kumar Kartikey');
+    });
+
+    it('protects /dashboard and /dashboard/team for admin only and includes Manage Team controls', async () => {
+      const ts = Date.now();
+      const studentRes = await request(app)
+        .post('/api/v1/auth/signup')
+        .send({ email: `student.devdb_${ts}@gmail.com`, password: 'SecurePassword!123', name: 'Student User' });
+      expect(studentRes.status).toBe(201);
+      const studentToken = studentRes.body.accessToken;
+
+      const adminSignup = await request(app)
+        .post('/api/v1/auth/signup')
+        .send({ email: `admin.devdb_${ts}@gmail.com`, password: 'AdminPassword!123', name: 'Admin User' });
+      expect(adminSignup.status).toBe(201);
+      await pool.query('UPDATE users SET role = $1 WHERE id = $2', ['admin', adminSignup.body.user.id]);
+      const adminToken = adminSignup.body.accessToken;
+
+      await request(app).get('/dashboard').set('Accept', 'application/json').expect(401);
+      await request(app).get('/dashboard').set('Authorization', `Bearer ${studentToken}`).expect(403);
+      await request(app).get('/dashboard/team').set('Authorization', `Bearer ${studentToken}`).expect(403);
+
+      const dashRes = await request(app)
+        .get('/dashboard')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .expect(200);
+      expect(dashRes.text).toContain("goTo('/dashboard/team')");
+      expect(dashRes.text).toContain('Manage Team');
+
+      const teamRes = await request(app)
+        .get('/dashboard/team')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .expect(200);
+      expect(teamRes.text).toContain('Team Management');
     });
   });
 });
