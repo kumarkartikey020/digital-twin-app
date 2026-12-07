@@ -94,7 +94,7 @@ app.use(helmet({
       scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdn.tailwindcss.com", "https://cdn.jsdelivr.net", "https://unpkg.com"],
       fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net", "https://unpkg.com"],
-      imgSrc: ["'self'", "data:", "blob:", "https://www.google-analytics.com", "https://images.unsplash.com", "https://*.digitaltwinvrs.com", "https://digitaltwinvrs.com"],
+      imgSrc: ["'self'", "data:", "blob:", "https:"],
       connectSrc: ["'self'", "https://www.google-analytics.com", "https://*.analytics.google.com", "https://cdn.jsdelivr.net", "https://unpkg.com", "wss:"],
       frameSrc: ["'self'"],
       mediaSrc: ["'self'", "data:", "blob:"],
@@ -145,6 +145,9 @@ const { requirePremium } = require('./middlewares/subscription');
 if (env.FILE_STORAGE === 'local') {
   // Use authenticateOptional to identify user, then requirePremium restricts access
   app.use('/uploads', express.static(path.join(process.cwd(), env.UPLOAD_DIR)));
+  app.use('/uploads', (_req, res) => {
+    res.status(404).send('File not found.');
+  });
 }
 
 // Lightweight ping endpoint for external cron jobs to prevent "output too large" errors

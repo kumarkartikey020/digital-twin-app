@@ -11,17 +11,33 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'];
-    const allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.pdf', '.doc', '.docx', '.txt'];
-    const ext = path.extname(file.originalname).toLowerCase();
-    
-    if (allowedMimeTypes.includes(file.mimetype) && allowedExtensions.includes(ext)) {
+    const allowedMimeTypes = [
+      'image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif', 'image/avif',
+      'application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'text/plain'
+    ];
+    const allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.jfif', '.pdf', '.doc', '.docx', '.txt'];
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    const mime = (file.mimetype || '').toLowerCase();
+
+    if (allowedMimeTypes.includes(mime) && allowedExtensions.includes(ext)) {
       cb(null, true);
     } else {
-      cb(new Error('SECURITY ALERT: Invalid file type or extension detected. Only Images, PDFs, Docs, and TXT files are allowed.'), false);
+      cb(new Error('Invalid file type or extension. Allowed images: JPG, PNG, WEBP, GIF, AVIF.'), false);
     }
   }
 });
+
+const uploadSingle = (req, res, next) => {
+  upload.single('file')(req, res, (err) => {
+    if (err) {
+      const msg = err.code === 'LIMIT_FILE_SIZE'
+        ? 'File is too large (maximum 10 MB).'
+        : (err.message || 'File upload failed.');
+      return res.status(400).json({ success: false, error: msg, message: msg });
+    }
+    return next();
+  });
+};
 
 const fileIdSchema = Joi.object({
   params: Joi.object({
@@ -53,7 +69,9 @@ const fileIdSchema = Joi.object({
  *       201:
  *         description: File uploaded
  */
-router.post('/upload', authenticate, upload.single('file'), fileController.upload);
+router.post('/upload', authenticate, uploadSingle, fileController.upload);
+
+router.get('/public/:id', validate(fileIdSchema), fileController.getPublicImage);
 
 /**
  * @openapi

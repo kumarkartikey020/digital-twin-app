@@ -10,7 +10,8 @@ function escapeHtml(unsafe) {
     .replace(/'/g, "&#039;");
 }
 
-function renderDashboard(data) {
+function renderDashboard(data, cspNonce = '') {
+  const nonceAttr = cspNonce ? ` nonce="${escapeHtml(cspNonce)}"` : '';
   const {
     users = [],
     orders = [],
@@ -58,7 +59,7 @@ function renderDashboard(data) {
       <td id="status-${escapeHtml(u.id)}"><span style="padding:3px 8px;border-radius:12px;background:${u.isActive ? 'rgba(46,204,113,0.2)' : 'rgba(231,76,60,0.2)'};color:${u.isActive ? '#2ecc71' : '#e74c3c'};">${u.isActive ? 'Active' : 'Blocked'}</span></td>
       <td>${escapeHtml(u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '')}</td>
       <td>
-        <button id="btn-${escapeHtml(u.id)}" onclick="toggleStatus('${escapeHtml(u.id)}', ${!u.isActive})" style="background:${u.isActive ? '#e74c3c' : '#2ecc71'};color:white;border:none;padding:6px 12px;cursor:pointer;border-radius:6px;font-weight:bold;">
+        <button id="btn-${escapeHtml(u.id)}" type="button" data-toggle-user="${escapeHtml(u.id)}" data-next-active="${!u.isActive}" style="background:${u.isActive ? '#e74c3c' : '#2ecc71'};color:white;border:none;padding:6px 12px;cursor:pointer;border-radius:6px;font-weight:bold;">
           ${u.isActive ? 'Block' : 'Unblock'}
         </button>
       </td>
@@ -92,8 +93,8 @@ function renderDashboard(data) {
   <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G79C8YZYXF"></script>
-    <script>
+    <script async${nonceAttr} src="https://www.googletagmanager.com/gtag/js?id=G-G79C8YZYXF"></script>
+    <script${nonceAttr}>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
@@ -153,9 +154,9 @@ function renderDashboard(data) {
         <p>Verified Product Funnel, Acquisition & Retention Telemetry</p>
       </div>
       <div>
-        <button onclick="goTo('/dashboard/team')" style="background: #3b82f6; color: white; border: none; padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; margin-right: 10px;">Manage Team</button>
+        <button type="button" data-goto="/dashboard/team" style="background: #3b82f6; color: white; border: none; padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; margin-right: 10px;">Manage Team</button>
         <span class="badge-verified">● Live Database Telemetry</span>
-        <button onclick="goTo('/dashboard')" style="background: rgba(255,255,255,0.08); color: white; border: 1px solid var(--border-subtle); padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 10px;">Refresh</button>
+        <button type="button" data-goto="/dashboard" style="background: rgba(255,255,255,0.08); color: white; border: 1px solid var(--border-subtle); padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; margin-left: 10px;">Refresh</button>
       </div>
     </div>
 
@@ -300,91 +301,7 @@ function renderDashboard(data) {
       </table>
     </div>
 
-    <script>
-      function getAdminToken() {
-        var userStr = localStorage.getItem('dt_user') || sessionStorage.getItem('dt_appdata_v3');
-        var token = '';
-        if (userStr) {
-          try {
-            var data = JSON.parse(userStr);
-            if (data.token) token = data.token;
-            else if (data.userData && data.userData.token) token = data.userData.token;
-          } catch(e) {}
-        }
-        if (!token && window.opener && window.opener.APP_DATA && window.opener.APP_DATA.userData) {
-          token = window.opener.APP_DATA.userData.token || '';
-        }
-        return token;
-      }
-
-      function goTo(url) {
-        var token = getAdminToken();
-        fetch(url, {
-          headers: {
-            'Authorization': 'Bearer ' + token,
-            'X-Auth-Token': 'Bearer ' + token
-          }
-        })
-        .then(function(res) {
-          if (!res.ok) {
-            alert('Failed to load: ' + res.statusText);
-            return null;
-          }
-          return res.text();
-        })
-        .then(function(html) {
-          if (html) {
-            document.open();
-            document.write(html);
-            document.close();
-            window.history.pushState({}, '', url);
-          }
-        })
-        .catch(function() {
-          alert('Network error loading ' + url);
-        });
-      }
-
-      async function toggleStatus(userId, makeActive) {
-        if (!confirm(makeActive ? 'Unblock this user?' : 'Block this user?')) return;
-        const btn = document.getElementById('btn-' + userId);
-        const originalText = btn.innerText;
-        btn.innerText = 'Wait...';
-        btn.disabled = true;
-
-        var token = getAdminToken();
-
-        try {
-          const res = await fetch('/api/v1/users/' + userId + '/status', {
-            method: 'PATCH',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + token,
-              'X-Auth-Token': 'Bearer ' + token
-            },
-            body: JSON.stringify({ isActive: makeActive })
-          });
-          
-          if (res.ok) {
-            const statusTd = document.getElementById('status-' + userId);
-            statusTd.innerHTML = '<span style="padding:3px 8px;border-radius:12px;background:' + (makeActive ? 'rgba(46,204,113,0.2)' : 'rgba(231,76,60,0.2)') + ';color:' + (makeActive ? '#2ecc71' : '#e74c3c') + ';">' + (makeActive ? 'Active' : 'Blocked') + '</span>';
-            btn.innerText = makeActive ? 'Block' : 'Unblock';
-            btn.style.background = makeActive ? '#e74c3c' : '#2ecc71';
-            btn.setAttribute('onclick', "toggleStatus('" + userId + "', " + !makeActive + ")");
-            btn.disabled = false;
-          } else {
-            const data = await res.json();
-            alert('Error: ' + (data.error || data.message || 'Failed'));
-            btn.innerText = originalText;
-            btn.disabled = false;
-          }
-        } catch(e) {
-          alert('Network Error');
-          btn.innerText = originalText;
-          btn.disabled = false;
-        }
-      }
-    </script>
+    <script src="/js/dashboard-admin.js?v=1"></script>
   </body>
   </html>`;
 }
@@ -456,7 +373,7 @@ const index = async function(req, res, next) {
   try {
     const data = await fetchAnalyticsData();
     res.set('Content-Type', 'text/html; charset=utf-8');
-    res.send(renderDashboard(data));
+    res.send(renderDashboard(data, res.locals.cspNonce || ''));
   } catch (err) {
     next(err);
   }

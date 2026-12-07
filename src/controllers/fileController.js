@@ -8,10 +8,28 @@ const upload = asyncHandler(async function(req, res) {
     throw new ApiError(400, 'File is required.');
   }
 
-  const uploaded = await fileService.uploadFile(req.file, req.user);
+  const isPublicTeamScope = (req.query && req.query.scope === 'team') || (req.body && req.body.scope === 'team');
+  const uploaded = await fileService.uploadFile(req.file, req.user, {
+    isPublicImage: isPublicTeamScope
+  });
   res.status(201).json({
     file: uploaded
   });
+});
+
+const getPublicImage = asyncHandler(async function(req, res) {
+  const record = await fileModel.findPublicById(req.params.id);
+  if (!record || !record.is_public || !record.file_data || !record.content_type || !record.content_type.toLowerCase().startsWith('image/')) {
+    throw new ApiError(404, 'Image not found.');
+  }
+
+  res.set({
+    'Content-Type': record.content_type,
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    'X-Content-Type-Options': 'nosniff',
+    'Cross-Origin-Resource-Policy': 'cross-origin'
+  });
+  res.send(record.file_data);
 });
 
 const getById = asyncHandler(async function(req, res) {
@@ -37,5 +55,6 @@ const getById = asyncHandler(async function(req, res) {
 
 module.exports = {
   upload,
+  getPublicImage,
   getById
 };

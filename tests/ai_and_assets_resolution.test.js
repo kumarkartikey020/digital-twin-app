@@ -281,7 +281,7 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
         .get('/dashboard')
         .set('Authorization', `Bearer ${adminToken}`)
         .expect(200);
-      expect(dashRes.text).toContain("goTo('/dashboard/team')");
+      expect(dashRes.text).toContain('data-goto="/dashboard/team"');
       expect(dashRes.text).toContain('Manage Team');
 
       const teamRes = await request(app)
@@ -289,6 +289,75 @@ describe('Final Acceptance Blocker Resolution — AI Routing, Fallback Honesty, 
         .set('Authorization', `Bearer ${adminToken}`)
         .expect(200);
       expect(teamRes.text).toContain('Team Management');
+      expect(teamRes.text).toContain('id="team-members-data"');
+      expect(teamRes.text).toContain('/js/team-admin.js');
+    });
+
+    it('persists admin team image uploads in PostgreSQL and prevents student scope=team abuse', async () => {
+      const ts = Date.now();
+      const studentRes = await request(app)
+        .post('/api/v1/auth/signup')
+        .send({ email: `student.upload_${ts}@gmail.com`, password: 'SecurePassword!123', name: 'Upload Student' });
+      expect(studentRes.status).toBe(201);
+      const studentToken = studentRes.body.accessToken;
+
+      const adminRes = await request(app)
+        .post('/api/v1/auth/signup')
+        .send({ email: `admin.upload_${ts}@gmail.com`, password: 'AdminPassword!123', name: 'Upload Admin' });
+      expect(adminRes.status).toBe(201);
+      await pool.query('UPDATE users SET role = $1 WHERE id = $2', ['admin', adminRes.body.user.id]);
+      const adminToken = adminRes.body.accessToken;
+
+      // Minimal valid 1x1 PNG buffer
+      const pngBuffer = Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+        'base64'
+      );
+
+      // Student cannot create public Postgres-served team assets
+      const studentUpload = await request(app)
+        .post('/api/v1/files/upload?scope=team')
+        .set('Authorization', `Bearer ${studentToken}`)
+        .attach('file', pngBuffer, { filename: 'student.png', contentType: 'image/png' })
+        .expect(201);
+      expect(studentUpload.body.file.url).not.toContain('/api/v1/files/public/');
+      await request(app).get(`/api/v1/files/public/${studentUpload.body.file.id}`).expect(404);
+
+      // Admin team photo upload persists in PostgreSQL and is publicly servable via /api/v1/files/public/:id
+      const adminUpload = await request(app)
+        .post('/api/v1/files/upload?scope=team')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .attach('file', pngBuffer, { filename: 'founder.png', contentType: 'image/png' })
+        .expect(201);
+      expect(adminUpload.body.file.url).toBe(`/api/v1/files/public/${adminUpload.body.file.id}`);
+
+      const publicImgRes = await request(app)
+        .get(adminUpload.body.file.url)
+        .expect(200);
+      expect(publicImgRes.headers['content-type']).toContain('image/png');
+      expect(Buffer.from(publicImgRes.body).equals(pngBuffer)).toBe(true);
+
+      // Save team member with uploaded image + skills
+      const createMember = await request(app)
+        .post('/api/v1/team')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          name: 'Test Team Member',
+          role: 'Lead Engineer',
+          imageUrl: adminUpload.body.file.url,
+          skills: ['Node.js', 'PostgreSQL']
+        })
+        .expect(201);
+      expect(createMember.body.member.image_url).toBe(adminUpload.body.file.url);
+      expect(createMember.body.member.skills).toEqual(['Node.js', 'PostgreSQL']);
+
+      // Cleanup created team member and verify missing /uploads returns 404 (not SPA HTML)
+      await request(app)
+        .delete(`/api/v1/team/${createMember.body.member.id}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .expect(204);
+
+      await request(app).get('/uploads/does-not-exist.png').expect(404);
     });
   });
 });

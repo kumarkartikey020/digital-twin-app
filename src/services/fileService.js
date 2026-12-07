@@ -8,7 +8,7 @@ const fileModel = require('../models/fileModel');
 
 function buildObjectKey(userId, filename) {
   let ext = path.extname(filename || '').toLowerCase();
-  const allowedExts = ['.jpg', '.jpeg', '.png', '.gif', '.pdf', '.doc', '.docx', '.txt', '.webp'];
+  const allowedExts = ['.jpg', '.jpeg', '.png', '.gif', '.pdf', '.doc', '.docx', '.txt', '.webp', '.avif', '.jfif'];
   let isSafeExt = allowedExts.includes(ext);
   if (!isSafeExt) {
     ext = '.bin'; // Neutralize arbitrary executable extensions to prevent Remote Code Execution
@@ -68,26 +68,53 @@ async function storeS3(file, userId) {
   };
 }
 
-async function uploadFile(file, user) {
+async function uploadFile(file, user, options = {}) {
   if (!file) {
     throw new Error('File payload missing.');
   }
 
+  const isPublicImage = Boolean(
+    options.isPublicImage &&
+    user &&
+    user.role === 'admin' &&
+    file.mimetype &&
+    file.mimetype.toLowerCase().startsWith('image/')
+  );
+
   let stored = null;
+  const fileId = isPublicImage ? crypto.randomUUID() : undefined;
+
   if (isS3Enabled()) {
     stored = await storeS3(file, user.id);
+  } else if (isPublicImage) {
+    const { key: objectKey } = buildObjectKey(user.id, file.originalname);
+    // Persist in PostgreSQL so uploaded team images survive ephemeral host restarts, with optional local write
+    try {
+      await storeLocal(file, user.id);
+    } catch (_localErr) {
+      // Non-fatal on read-only/ephemeral hosts because file_data in PostgreSQL is the primary source
+    }
+    stored = {
+      storageProvider: 'postgres',
+      bucket: null,
+      objectKey,
+      url: '/api/v1/files/public/' + fileId
+    };
   } else {
     stored = await storeLocal(file, user.id);
   }
 
   const record = await fileModel.create({
+    id: fileId,
     userId: user.id,
     storageProvider: stored.storageProvider,
     bucket: stored.bucket,
     objectKey: stored.objectKey,
     url: stored.url,
     contentType: file.mimetype,
-    sizeBytes: file.size
+    sizeBytes: file.size,
+    fileData: isPublicImage && !isS3Enabled() ? file.buffer : null,
+    isPublic: isPublicImage
   });
 
   return {
